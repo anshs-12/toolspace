@@ -8,9 +8,8 @@ import SiteHeader from '@/components/SiteHeader';
 import { Footer } from '@/components/Landing';
 import { McpCell } from '@/components/McpCell';
 import { Sidebar, TOOL_ONLY_GROUPS, type ToolPageId } from '@/components/ToolShell';
-import { BentoTool, SectionCard } from '@/components/ToolCards';
+import { BentoTool } from '@/components/ToolCards';
 import { sectionPathFor } from '@/sections/landings';
-import { VISUALS } from '@/components/visuals';
 import { openToolSearch, useModKey } from '@/lib/toolSearch';
 import PixelField from './PixelField';
 import { ToolRunsCounter } from './ToolRunsCounter';
@@ -116,19 +115,7 @@ function BlockHeading({ id, kicker, title, children }: { id: string; kicker: str
   );
 }
 
-/** Which of the three reviewed fixes a preview route is showing. Nothing here changes the live home. */
-export type HomePreview = {
-  /** Fix 1: the three benefit cards, as one line inside the hero, or moved below the tool grid. */
-  benefits?: 'cards' | 'inline' | 'below';
-  /** Fix 2: the Every section block as a compact directory instead of feature cards. */
-  directory?: boolean;
-  /** Fix 3: every bento card illustrated, or every one uniformly compact. */
-  bento?: 'mixed' | 'illustrated' | 'compact';
-  /** Fix 1 also needs the hero to give back some height, or nothing fits above the fold. */
-  compactHero?: boolean;
-};
-
-/** The tic tac toe invitation, kept in one place because the compact hero moves it. */
+/** The tic tac toe invitation, below the tools. */
 function TicTacToeStrip() {
   return (
     <p className="mt-4 flex justify-center">
@@ -146,7 +133,7 @@ function TicTacToeStrip() {
   );
 }
 
-/** The three benefit cards, in whichever place the variant asks for. */
+/** The three benefit cards, under the tool grid. */
 function Promises() {
   return (
     <ul id="why" className="mt-3 grid grid-cols-1 gap-3 md:grid-cols-3" aria-label="Why toolspace">
@@ -161,16 +148,6 @@ function Promises() {
       ))}
     </ul>
   );
-}
-
-/** The illustrations a fully illustrated bento cycles through, so no two neighbours repeat. */
-const ILLUSTRATION_CYCLE = ['braces', 'pages', 'pixels', 'transform', 'lines', 'split', 'swatch'];
-
-/** The bento cells for a variant: mixed as drawn, every card illustrated, or every card compact. */
-function bentoCells(cells: BentoCell[], style: NonNullable<HomePreview['bento']>): BentoCell[] {
-  if (style === 'illustrated') return cells.map((c, i) => ({ ...c, size: 'wide' as const, visual: c.visual ?? ILLUSTRATION_CYCLE[i % ILLUSTRATION_CYCLE.length] }));
-  if (style === 'compact') return cells.map((c) => ({ ...c, size: 'sm' as const, visual: undefined }));
-  return cells;
 }
 
 /** Every section and every tool as a plain directory: same links, a fraction of the weight. */
@@ -206,11 +183,7 @@ function Directory() {
 }
 
 /** The home page: the sidebar, a pixel-field hero, the popular tools as a bento, then every section. */
-export default function HomeApp({ preview }: { preview?: HomePreview } = {}) {
-  const benefits = preview?.benefits ?? 'cards';
-  const directory = preview?.directory ?? false;
-  const bentoStyle = preview?.bento ?? 'mixed';
-  const compactHero = preview?.compactHero ?? false;
+export default function HomeApp() {
   const { resolved, setChoice: setTheme } = useTheme();
   const [showMoreBadges, setShowMoreBadges] = useState(false);
   const mod = useModKey();
@@ -224,15 +197,15 @@ export default function HomeApp({ preview }: { preview?: HomePreview } = {}) {
       <div className="page-wide tool-shell">
         <Sidebar current="home" />
         <main id="top" className="min-w-0 pt-5 lg:pl-8" data-clarity-unmask="True">
-          <section className="hero-card isolate" style={compactHero ? ({ ['--hero-max' as string]: '62px' } as React.CSSProperties) : undefined}>
+          <section className="hero-card isolate" style={{ ['--hero-max' as string]: '62px' } as React.CSSProperties}>
             <PixelField theme={resolved} />
-            <div className={compactHero ? 'relative flex flex-col items-center px-5 py-9 text-center sm:px-10 sm:py-11' : 'relative flex flex-col items-center px-5 py-16 text-center sm:px-10 sm:py-20'}>
+            <div className="relative flex flex-col items-center px-5 py-9 text-center sm:px-10 sm:py-11">
               <p className="inline-flex items-center gap-2.5 rounded-full border bg-background/80 px-4 py-2 text-[clamp(15px,1.3vw,18px)] font-semibold tracking-[-0.01em] text-foreground backdrop-blur-sm">
                 <span className="inline-block size-2.5 bg-[var(--sky)]" aria-hidden="true" />
                 No sign-up <span className="text-[var(--sky)]" aria-hidden="true">·</span> No ads
               </p>
               <h1
-                className={`${compactHero ? 'mt-5' : 'mt-6'} max-w-[17ch] text-balance text-[clamp(34px,5.2vw,var(--hero-max,70px))] leading-[1] font-semibold tracking-[-0.05em]`}
+                className="mt-5 max-w-[17ch] text-balance text-[clamp(34px,5.2vw,var(--hero-max,70px))] leading-[1] font-semibold tracking-[-0.05em]"
               >
                 Everyday dev tools, without the upload.
                 <span className="mt-[0.22em] flex flex-wrap justify-center gap-x-[0.24em] gap-y-[0.1em] text-[0.6em] tracking-[-0.04em]">
@@ -248,11 +221,11 @@ export default function HomeApp({ preview }: { preview?: HomePreview } = {}) {
                 </span>
               </h1>
               <p
-                className={`${compactHero ? 'mt-4' : 'mt-6'} max-w-[54ch] text-[clamp(15px,1.3vw,17.5px)] leading-relaxed text-muted-foreground`}
+                className="mt-4 max-w-[54ch] text-[clamp(15px,1.3vw,17.5px)] leading-relaxed text-muted-foreground"
               >
                 Format JSON and code, diff files, and edit PDFs, images, audio and video, right on your own machine, with nothing to install.
               </p>
-              <div className={compactHero ? 'mt-6 flex w-full max-w-[520px] flex-col gap-3 sm:flex-row' : 'mt-8 flex w-full max-w-[520px] flex-col gap-3 sm:flex-row'}>
+              <div className="mt-6 flex w-full max-w-[520px] flex-col gap-3 sm:flex-row">
                 <button
                   type="button"
                   onClick={openToolSearch}
@@ -269,43 +242,25 @@ export default function HomeApp({ preview }: { preview?: HomePreview } = {}) {
                   Browse the tools <ArrowRight className="size-4" aria-hidden="true" />
                 </a>
               </div>
-              {benefits === 'inline' && (
-                <ul className="mt-7 flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5 text-[13px] text-muted-foreground" aria-label="Why toolspace">
-                  {PROMISES.map(({ Icon, title, lead, accent }, i) => (
-                    <li key={title} className="inline-flex items-center gap-2">
-                      {i > 0 && <span aria-hidden="true" className="mr-1 text-foreground/25">·</span>}
-                      <Icon className="size-3.5 text-[var(--sky-ink)]" aria-hidden="true" />
-                      <span>
-                        {lead} <em className="not-italic font-semibold text-foreground/85">{accent}</em>
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-              )}
-              {!compactHero && <ToolRunsCounter />}
             </div>
           </section>
 
-          {benefits === 'cards' && <Promises />}
 
-          {!compactHero && <TicTacToeStrip />}
 
           <section className="mt-16" aria-labelledby="popular-heading">
             <BlockHeading id="popular-heading" kicker="Start here" title="Popular tools" />
             <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-              {bentoCells(bento, bentoStyle).map((b) => (
-                <BentoTool key={b.id} id={b.id} size={b.size} visual={b.visual ? VISUALS[b.visual] : undefined} />
+              {bento.map((b) => (
+                <BentoTool key={b.id} id={b.id} size="sm" />
               ))}
             </div>
           </section>
 
-          {benefits === 'below' && <Promises />}
-          {compactHero && (
-            <div className="mt-6 flex flex-col items-center gap-3">
-              <ToolRunsCounter />
-              <TicTacToeStrip />
-            </div>
-          )}
+          <Promises />
+          <div className="mt-6 flex flex-col items-center gap-3">
+            <ToolRunsCounter />
+            <TicTacToeStrip />
+          </div>
 
           <section id="tools" className="mt-16 scroll-mt-20" aria-labelledby="tools-heading">
             <BlockHeading id="tools-heading" kicker="Browse" title="Every section">
@@ -319,16 +274,7 @@ export default function HomeApp({ preview }: { preview?: HomePreview } = {}) {
                 <kbd className="rounded border bg-[var(--bg-subtle)] px-1 font-mono text-[10.5px]">{mod} K</kbd>
               </button>
             </BlockHeading>
-            {directory ? (
-              <Directory />
-            ) : (
-              /* Columns, not a grid: the cards differ in height, so they stack like a masonry wall */
-              <div className="mt-6 columns-1 gap-3 md:columns-2 2xl:columns-3">
-                {TOOL_ONLY_GROUPS.map((g) => (
-                  <SectionCard key={g.label} label={g.label} ids={g.ids} className="mb-3 break-inside-avoid" />
-                ))}
-              </div>
-            )}
+            <Directory />
             <McpCell />
             <p className="mt-4 flex flex-wrap items-center gap-2 text-[13px]">
               <a href={pageById('changelog').path} className="rounded-full border px-3 py-1.5 text-muted-foreground transition-colors hover:text-foreground">
