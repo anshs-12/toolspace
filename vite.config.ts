@@ -467,6 +467,7 @@ export default defineConfig(async () => ({
         // Landing previews: built so they can be looked at, kept out of PAGES so they
         // never reach the sitemap, the sidebar, the catalog or the live landing.
         ...Object.fromEntries(['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i'].map((d) => [`preview-${d}`, path.resolve(__dirname, `preview/${d}/index.html`)])),
+        ...Object.fromEntries(['home-1a', 'home-1b', 'home-2', 'home-3a', 'home-3b'].map((d) => [`preview-${d}`, path.resolve(__dirname, `preview/${d}/index.html`)])),
       },
     },
   },
