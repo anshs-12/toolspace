@@ -25,9 +25,9 @@ export const BADGES: Badge[] = [
   { name: 'ShinyLaunch', href: 'https://shinylaunch.com/product/toolspace', logo: '/badges/shinylaunch.png' },
   { name: 'LaunchClash', href: 'https://launchclash.com/product/toolspace', logo: '/badges/launchclash.png' },
   { name: 'What\'s New Today', href: 'https://whatisnew.today/p/toolspace?ref=badge', logo: '/badges/whatisnewtoday.svg' },
-  { name: 'Startup Fast', href: 'https://startupfa.st', logo: '/badges/startupfast.png' },
-  { name: 'DeepLaunch', href: 'https://deeplaunch.io', logo: '/badges/deeplaunch.png' },
-  { name: 'Twelve Tools', href: 'https://twelve.tools/toolspace-tech', logo: '/badges/twelvetools.svg', more: true },
   { name: 'Post Your Build Ideas', href: 'https://postyourbuildideas.com/launches/toolspace-7295', logo: '/badges/postyourbuildideas.svg', more: true },
   { name: 'TechTools Launchpad', href: 'https://techtools.cz/tools/launchpad/?tool=12519', logo: '/badges/techtools.svg', more: true },
+  { name: 'MCP Shelf', href: 'https://mcpshelf.co/community/toolspace', logo: '/badges/mcpshelf.png', more: true },
+  { name: 'Peerlist', href: 'https://peerlist.io/asyncneuron/project/toolspace', logo: '/badges/peerlist.png', more: true },
+  { name: 'AllMCPs', href: 'https://allmcps.com/mcp/toolspace', logo: '/badges/allmcps.png', more: true },
 ];
