@@ -27,6 +27,7 @@ export const CHANGES: Change[] = [
       'Generate has its own page, and every section page now says what its tools are for and answers the usual questions.',
       'The tic tac toe page explains who you are playing, how a match goes and what is kept.',
       'Moving a line on a PDF page no longer damages curly quotes and dashes elsewhere on that page.',
+      'Two guides: how to tell whether an online tool keeps what you paste, and how to redact a PDF so the text cannot be recovered.',
       'Worked examples on the tool pages that had none.',
     ],
   },

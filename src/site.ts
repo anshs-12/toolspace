@@ -45,6 +45,8 @@ export type PageId =
   | 'guide-compare-files'
   | 'guide-json-errors'
   | 'guide-pdf-tools'
+  | 'guide-safe-paste'
+  | 'guide-redact-pdf'
   | 'changelog'
   | 'web-tools'
   | 'json-tools'
@@ -417,6 +419,28 @@ export const PAGES: Page[] = [
     blurb: 'The whole PDF list, grouped by the job you have.',
     priority: 0.8,
     lastmod: '2026-12-13',
+  },
+  {
+    id: 'guide-safe-paste',
+    path: '/guides/safe-to-paste-online/',
+    title: 'Is it safe to paste JSON into an online formatter?',
+    description:
+      'Two big JSON formatters exposed 80,000 saved pastes. How to tell in a minute if a tool keeps your data, and what to do if you pasted a secret.',
+    name: 'Pasting data online safely',
+    blurb: 'How to tell whether an online tool sends your data away.',
+    priority: 0.7,
+    lastmod: '2026-12-25',
+  },
+  {
+    id: 'guide-redact-pdf',
+    path: '/guides/redact-pdf-properly/',
+    title: 'How to redact a PDF so the text cannot be recovered',
+    description:
+      'A black box hides words without removing them. What real PDF redaction does, how to check a file yourself, and where else a name can hide.',
+    name: 'Redacting a PDF properly',
+    blurb: 'Why a black box is not enough, and how to check.',
+    priority: 0.7,
+    lastmod: '2026-12-25',
   },
   {
     id: 'case-converter',
@@ -1732,6 +1756,8 @@ export const TOOL_PAGES = PAGES.filter((p) => p.id !== 'home');
 /** Search words per page, for the command palette. */
 export const KEYWORDS: Partial<Record<PageId, string[]>> = {
   'guide-pdf-tools': ['pdf tools', 'free pdf tools', 'online pdf tools', 'all pdf tools', 'pdf tools list'],
+  'guide-safe-paste': ['is it safe to use online json formatter', 'online json formatter security', 'json formatter without upload', 'safe json formatter', 'paste api key online'],
+  'guide-redact-pdf': ['how to redact a pdf', 'black out text in pdf permanently', 'can redacted pdf be unredacted', 'remove hidden text from pdf'],
   'home': [
     'all tools',
     'home'

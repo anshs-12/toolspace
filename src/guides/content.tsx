@@ -650,6 +650,171 @@ df.to_csv("data.csv", index=False, encoding="utf-8-sig")`}</Code>
       </>
     ),
   },
+  'guide-safe-paste': {
+    ...GUIDE_META['guide-safe-paste'],
+    body: (
+      <>
+        <p>
+          Safe if the tool does the work in your browser and keeps nothing. Risky if it sends the text to a server, and worse
+          if it saves it behind a link. Most pages look the same from the outside, so here is how to find out which kind you
+          have in front of you.
+        </p>
+
+        <h2>What went wrong at two popular formatters</h2>
+        <p>
+          In November 2025 the security company watchTowr{' '}
+          <a href="https://labs.watchtowr.com/stop-putting-your-passwords-into-random-websites-yes-seriously-you-are-the-problem/" target="_blank" rel="noopener noreferrer">
+            published what it had collected
+          </a>{' '}
+          from the save feature of JSONFormatter and CodeBeautify: more than 80,000 saved pieces of text, going back five
+          years on the first and one year on the second. Among them were passwords, cloud keys, private keys and personal
+          details. Nobody broke in. Saving a snippet made a link, the links were listed on a public “Recent Links” page, and
+          anyone could walk through them.
+        </p>
+        <p>
+          The researchers also saved a fake cloud key that was set to expire after 24 hours. Someone tried to use it 48 hours
+          after it was saved, so somebody was already collecting.{' '}
+          <a href="https://thehackernews.com/2025/11/years-of-jsonformatter-and-codebeautify.html" target="_blank" rel="noopener noreferrer">
+            The Hacker News
+          </a>{' '}
+          reported at the time that both sites had switched saving off.
+        </p>
+
+        <h2>Check a tool in one minute</h2>
+        <ol>
+          <li>
+            <strong>Open the network panel first.</strong> Press F12, choose Network, and clear the list.
+          </li>
+          <li>
+            <strong>Paste something harmless and recognisable</strong>, such as <code>{'{"test": "purple-giraffe"}'}</code>, and
+            use the tool.
+          </li>
+          <li>
+            <strong>Look at the new requests.</strong> Open any POST and read its payload. If your giraffe is in it, the text
+            left your computer.
+          </li>
+          <li>
+            <strong>Go offline and try again.</strong> A tool that still works with the network off does its work on your
+            machine.
+          </li>
+        </ol>
+        <p>
+          A request that does not contain your text can still be there: page counts and fonts are common. What matters is
+          whether the text you typed is inside one.
+        </p>
+
+        <h2>Signs that a tool keeps what you paste</h2>
+        <ul>
+          <li>A Save button that gives you a short link. A short link cannot hold your text, so a server does.</li>
+          <li>A list of recent or popular snippets from other people.</li>
+          <li>An expiry setting. Something has to be stored before it can expire.</li>
+          <li>A file size limit or a queue, which usually means an upload.</li>
+        </ul>
+
+        <h2>If you already pasted a secret</h2>
+        <ol>
+          <li>Change or revoke it now. Deleting the snippet does not undo a copy somebody made.</li>
+          <li>Look at the access log of whatever it opens, from the moment you pasted it.</li>
+          <li>Delete the saved snippet if the site lets you, and tell your security team if it was a work key.</li>
+        </ol>
+        <p>
+          A JSON Web Token counts as a secret until it expires: whoever has it can use it. The same goes for a session cookie or
+          a signed URL.
+        </p>
+
+        <h2>How toolspace handles it</h2>
+        <p>
+          The tools here run in the page. Format a file with the network panel open and you will not find your text in any
+          request. Two things are worth knowing. Most pages keep your last input in your own browser so it is there when you come
+          back, and “Forget input” clears it; the pages for tokens, passwords and redaction never keep it. And a share link
+          holds your text inside the link itself, after the #, a part browsers do not send to the server. Anyone you give the
+          link to can read it, so do not share one that contains a secret.
+        </p>
+        <p>
+          The one exception is the <a href="/mcp/">MCP endpoint</a> for AI clients: text an agent sends there is processed
+          on a server for that request and not stored. The code for all of it is{' '}
+          <a href={REPO_URL} target="_blank" rel="noopener noreferrer">
+            open source
+          </a>
+          .
+        </p>
+        <ToolLink id="json-formatter" />
+        <ToolLink id="jwt-decoder" />
+      </>
+    ),
+  },
+  'guide-redact-pdf': {
+    ...GUIDE_META['guide-redact-pdf'],
+    body: (
+      <>
+        <p>
+          To redact a PDF, the characters have to be deleted from the file. Drawing a black rectangle over them does not do
+          that: the page then has the words and a rectangle on top, and anyone can select the words, copy them and paste them
+          somewhere else.
+        </p>
+
+        <h2>Why a black box is not enough</h2>
+        <p>
+          A PDF page is a list of drawing instructions: put this text here, draw this line there. An editor’s rectangle,
+          highlighter or white box adds one more instruction to the end of the list. The text instruction before it is
+          untouched, and copying, searching and screen readers all use the text, not the picture on your screen.
+        </p>
+
+        <h2>Check any redacted file yourself</h2>
+        <ol>
+          <li>Open the PDF, press Ctrl+A or Cmd+A, copy, and paste into a plain text editor. Read what comes out.</li>
+          <li>Search the PDF for a word you removed.</li>
+          <li>Look at the document properties: the title and author often carry a name.</li>
+          <li>Open the bookmarks, comments and attachments, if there are any.</li>
+        </ol>
+        <p>If a removed word shows up in any of these, the file is not redacted, whatever it looks like.</p>
+
+        <h2>Places a name hides besides the page</h2>
+        <ul>
+          <li>
+            <strong>Metadata.</strong> Title, author, subject and keywords, sometimes twice.
+          </li>
+          <li>
+            <strong>Earlier versions.</strong> Many editors save by adding to the end of the file, so the old page is still in
+            there.
+          </li>
+          <li>
+            <strong>Accessibility tags.</strong> They can hold the text of a line in words, separate from the page.
+          </li>
+          <li>
+            <strong>Comments, form fields and bookmarks.</strong> A bookmark repeats a heading; a field keeps its value.
+          </li>
+          <li>
+            <strong>Attachments and thumbnails.</strong> Some files carry the document they were made from.
+          </li>
+        </ul>
+
+        <h2>Three ways that work</h2>
+        <p>
+          <strong>Use a tool that removes the text.</strong> It should delete the characters, clean the places above, and tell
+          you when it cannot. Redact PDF on this site does that in your browser, so the document is not uploaded to anyone in
+          order to protect it. It then opens the result with a second PDF reader and offers the download only if the words are
+          gone.
+        </p>
+        <ToolLink id="redact-pdf" />
+        <p>
+          <strong>Turn the page into a picture with the boxes in it.</strong> A picture holds no text, so nothing can be copied
+          out. The cost is that nobody can search or select the rest of the page either. This is the right way for scans.
+        </p>
+        <p>
+          <strong>Remove it in the original document</strong> and export a new PDF. If you have the Word file, this is the
+          cleanest of the three. Replace the words, do not just colour them.
+        </p>
+
+        <h2>What a black bar still tells people</h2>
+        <p>
+          The length of the bar hints at the length of the word, and the sentence around it can give away the rest: “the CEO,
+          ████, said” hides nothing. Cover a little more than the word itself, take out titles and dates that point to one
+          person, and check that the same name is not still on another page.
+        </p>
+      </>
+    ),
+  },
   'changelog': {
     ...GUIDE_META['changelog'],
     body: (

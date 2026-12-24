@@ -137,7 +137,7 @@ Last updated: ${today}
 }
 
 export function llmsTxt(): string {
-  const guides: PageId[] = ['guide-compare-json', 'guide-json-to-csv', 'guide-compare-files', 'guide-json-errors', 'guide-pdf-tools'];
+  const guides: PageId[] = ['guide-compare-json', 'guide-json-to-csv', 'guide-compare-files', 'guide-json-errors', 'guide-pdf-tools', 'guide-safe-paste', 'guide-redact-pdf'];
   return `# ${SITE_NAME}
 
 > ${SITE_DESCRIPTION}
@@ -181,7 +181,7 @@ ${mcpSection()}
 
 /** Order for llms-full.txt: core pages, guides, tools by category. */
 function fullOrder(): PageId[] {
-  const order: PageId[] = ['home', 'about', 'contact', 'privacy', 'terms', 'guide-compare-json', 'guide-json-to-csv', 'guide-compare-files', 'guide-json-errors', 'guide-pdf-tools', ...TOOL_ONLY_GROUPS.flatMap((g) => g.ids)];
+  const order: PageId[] = ['home', 'about', 'contact', 'privacy', 'terms', 'guide-compare-json', 'guide-json-to-csv', 'guide-compare-files', 'guide-json-errors', 'guide-pdf-tools', 'guide-safe-paste', 'guide-redact-pdf', ...TOOL_ONLY_GROUPS.flatMap((g) => g.ids)];
   // Anything not placed above (a page added later) still goes in, at the end
   for (const p of PAGES) if (!order.includes(p.id)) order.push(p.id);
   return [...new Set(order)];

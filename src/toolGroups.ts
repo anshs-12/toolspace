@@ -22,7 +22,7 @@ export const TOOL_GROUPS: { label: string; ids: ToolPageId[] }[] = [
   { label: 'Business', ids: ['startup-metrics'] },
   { label: 'Code', ids: ['code-beautifier', 'regex-tester', 'markdown-preview', 'latex-editor', 'cron-generator', 'chmod-calculator'] },
   { label: 'Formatters', ids: ['sql-formatter', 'python-formatter', 'javascript-beautifier', 'java-beautifier', 'html-beautifier', 'css-beautifier', 'xml-formatter'] },
-  { label: 'Guides', ids: ['guide-compare-json', 'guide-json-to-csv', 'guide-compare-files', 'guide-json-errors', 'guide-pdf-tools', 'changelog'] },
+  { label: 'Guides', ids: ['guide-compare-json', 'guide-json-to-csv', 'guide-compare-files', 'guide-json-errors', 'guide-pdf-tools', 'guide-safe-paste', 'guide-redact-pdf', 'changelog'] },
 ];
 
 /** The category a page belongs to, if any. */

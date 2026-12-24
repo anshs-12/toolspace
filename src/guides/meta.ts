@@ -1,6 +1,6 @@
 /** Titles and dates of guides and other text pages, kept free of React so the build config can read them. */
 
-export type GuideId = 'guide-compare-json' | 'guide-json-to-csv' | 'guide-compare-files' | 'guide-json-errors' | 'guide-pdf-tools' | 'changelog' | 'about' | 'contact' | 'mcp' | 'privacy' | 'terms';
+export type GuideId = 'guide-compare-json' | 'guide-json-to-csv' | 'guide-compare-files' | 'guide-json-errors' | 'guide-pdf-tools' | 'guide-safe-paste' | 'guide-redact-pdf' | 'changelog' | 'about' | 'contact' | 'mcp' | 'privacy' | 'terms';
 
 export { CONTACT_EMAIL } from '../site';
 
@@ -33,6 +33,18 @@ export const GUIDE_META: Record<GuideId, { h1: string; lede: string; published: 
     h1: 'Every PDF tool on toolspace, grouped by the job you have',
     lede: 'Every PDF job this site does, run inside the browser tab: no upload, no account, nothing kept. Here is the whole list, sorted by what you are trying to do.',
     published: '2026-12-13',
+    kind: 'guide',
+  },
+  'guide-safe-paste': {
+    h1: 'Is it safe to paste JSON, tokens or code into an online formatter?',
+    lede: 'It depends on where the work happens. How to tell in a minute whether a tool sends your data away, and what to do if you already pasted a secret.',
+    published: '2026-12-25',
+    kind: 'guide',
+  },
+  'guide-redact-pdf': {
+    h1: 'How to redact a PDF so the text cannot be recovered',
+    lede: 'A black box drawn over a name hides it from your eyes and leaves it in the file. What real redaction does, how to check it, and the places a name hides besides the page.',
+    published: '2026-12-25',
     kind: 'guide',
   },
   'changelog': {

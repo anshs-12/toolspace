@@ -153,7 +153,7 @@ function structuredData(page: Page): HtmlTagDescriptor {
       description: page.description,
       url,
       datePublished: guide.published,
-      dateModified: guide.published,
+      dateModified: page.lastmod ?? guide.published,
       author: ORGANIZATION,
       publisher: ORGANIZATION,
       mainEntityOfPage: url,

@@ -70,7 +70,7 @@ export interface WorkedExample {
   note?: string;
 }
 
-export type ToolId = Exclude<PageId, 'home' | 'diff-checker' | 'json-diff' | 'guide-compare-json' | 'guide-json-to-csv' | 'guide-compare-files' | 'guide-json-errors' | 'guide-pdf-tools' | 'changelog' | 'about' | 'contact' | 'mcp' | 'privacy' | 'terms' | 'tic-tac-toe' | 'pdf-tools' | 'image-tools' | 'web-tools' | 'json-tools' | 'text-tools' | 'encode-tools' | 'formatters-tools' | 'design-tools' | 'audio-tools' | 'video-tools' | 'code-tools' | 'generate-tools'>;
+export type ToolId = Exclude<PageId, 'home' | 'diff-checker' | 'json-diff' | 'guide-compare-json' | 'guide-json-to-csv' | 'guide-compare-files' | 'guide-json-errors' | 'guide-pdf-tools' | 'guide-safe-paste' | 'guide-redact-pdf' | 'changelog' | 'about' | 'contact' | 'mcp' | 'privacy' | 'terms' | 'tic-tac-toe' | 'pdf-tools' | 'image-tools' | 'web-tools' | 'json-tools' | 'text-tools' | 'encode-tools' | 'formatters-tools' | 'design-tools' | 'audio-tools' | 'video-tools' | 'code-tools' | 'generate-tools'>;
 
 export const TOOL_CONTENT: Record<ToolId, ToolContent> = {
   ...NEW_TOOL_CONTENT,
@@ -107,7 +107,7 @@ export const TOOL_CONTENT: Record<ToolId, ToolContent> = {
       { title: 'RFC 8259: The JSON Data Interchange Format', url: 'https://datatracker.ietf.org/doc/html/rfc8259', about: 'the JSON standard the formatter and validator follow' },
       { title: 'JSON.parse() on MDN', url: 'https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/parse', about: 'how browsers read JSON, and the rules it shares with this page' },
     ],
-    related: ['json-validator', 'json-viewer', 'json-diff', 'json-to-typescript', 'guide-json-errors'],
+    related: ['guide-safe-paste', 'json-validator', 'json-viewer', 'json-diff', 'json-to-typescript', 'guide-json-errors'],
   },
   'json-validator': {
     h1: 'JSON validator',
@@ -380,7 +380,7 @@ export const TOOL_CONTENT: Record<ToolId, ToolContent> = {
       { title: 'RFC 7515: JSON Web Signature (JWS)', url: 'https://datatracker.ietf.org/doc/html/rfc7515', about: 'how the signature is made and checked' },
       { title: 'RFC 8725: JWT Best Current Practices', url: 'https://datatracker.ietf.org/doc/html/rfc8725', about: 'the algorithm and validation mistakes listed above' },
     ],
-    related: ['base64', 'unix-timestamp', 'hash-generator', 'json-formatter'],
+    related: ['guide-safe-paste', 'base64', 'unix-timestamp', 'hash-generator'],
   },
   'regex-tester': {
     h1: 'Regex tester',
