@@ -57,6 +57,7 @@ import pdf_to_image from './pdf-to-image';
 import add_page_numbers from './add-page-numbers';
 import watermark_pdf from './watermark-pdf';
 import crop_pdf from './crop-pdf';
+import redact_pdf from './redact-pdf';
 import resize_pdf from './resize-pdf';
 import pdf_metadata from './pdf-metadata';
 import pdf_to_text from './pdf-to-text';
@@ -149,6 +150,7 @@ export const NEW_TOOL_CONTENT = {
   'add-page-numbers': add_page_numbers,
   'watermark-pdf': watermark_pdf,
   'crop-pdf': crop_pdf,
+  'redact-pdf': redact_pdf,
   'resize-pdf': resize_pdf,
   'pdf-metadata': pdf_metadata,
   'pdf-to-text': pdf_to_text,

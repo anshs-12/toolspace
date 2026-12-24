@@ -39,6 +39,11 @@ const PDF_HUB: { h: string; note: string; ids: PageId[] }[] = [
     ids: ['crop-pdf', 'autocrop-pdf', 'resize-pdf', 'resize-pdf-to-size'],
   },
   {
+    h: 'Take something out for good',
+    note: 'Redact PDF removes the words under a box from the file itself, opens the result to check they are gone, and says so page by page. A white cover, a crop or a black rectangle drawn in an editor only hides them.',
+    ids: ['redact-pdf'],
+  },
+  {
     h: 'Get the content out',
     note: 'Text and pictures leave a PDF in different ways. If the page is a scan rather than a digital PDF, none of these has text to take until OCR has run over it.',
     ids: ['pdf-to-text', 'pdf-to-markdown', 'pdf-to-image', 'extract-images-pdf', 'ocr-pdf'],

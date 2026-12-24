@@ -18,13 +18,14 @@ export const SECTION_COPY: Record<SectionPageId, SectionCopy> = {
     intro: [
       'Most PDF jobs are small: put three files in one, send only page four, turn a scan the right way up, get a file under an upload limit. Each of those has its own page here, and most of them open the same workspace, so once a file is open you can reorder it, type on it and number it without starting again.',
       'Merging, splitting and reordering copy the pages as they are, so text stays selectable and pictures keep their quality. Compressing and turning a PDF grey are different: they redraw each page as a picture, which makes the text stop being selectable. The page says so before you save.',
-      'White cover paints over a part of the page and leaves the text underneath in the file. It hides the words from a reader, not from anyone who copies the text out, so do not use it for anything secret.',
+      'White cover paints over a part of the page and leaves the text underneath in the file. When the words themselves have to go, use Redact PDF, which takes them out of the page and checks the result before it offers a download.',
     ],
     faq: [
       { q: 'Is my PDF uploaded?', a: 'No. The file is opened, changed and saved by your browser, on your device. You can check it yourself: open the network panel of your browser, use a tool, and no request carries your file.' },
       { q: 'Can I edit text that is already in the PDF?', a: 'You can move a line of text to another place on the page, and it stays real, searchable text. You cannot retype a line in place. To change a word, cover the old one with white and type the new one on top, knowing that the old word is still in the file underneath.' },
       { q: 'Does it work on a scanned PDF?', a: 'Yes for anything that treats a page as a whole: merge, split, rotate, crop, compress. A scan is a picture, so there is no text to copy or move until you run it through the OCR page, which reads English print on your device.' },
       { q: 'Is there a page limit?', a: 'No limit is set. What stops a very large file is the memory your browser gives one tab. Tools that only move pages around go much further than the ones that redraw every page, such as compress or PDF to image.' },
+      { q: 'How do I black out text so it cannot be recovered?', a: 'Use Redact PDF. It rewrites the page without the characters under your boxes, clears the metadata and older versions, and then reads the new file back to make sure. A black or white rectangle drawn over the text does none of that: the words can still be copied out from underneath.' },
       { q: 'Can I open a password-protected PDF?', a: 'No. A PDF that needs a password to open is refused with a message. Remove the password in the program that set it, then bring the file here.' },
     ],
   },

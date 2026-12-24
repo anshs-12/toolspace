@@ -122,6 +122,7 @@ export type PageId =
   | 'add-page-numbers'
   | 'watermark-pdf'
   | 'crop-pdf'
+  | 'redact-pdf'
   | 'resize-pdf'
   | 'pdf-metadata'
   | 'trim-audio'
@@ -1135,6 +1136,17 @@ export const PAGES: Page[] = [
     lastmod: '2026-12-11',
   },
   {
+    id: 'redact-pdf',
+    path: '/redact-pdf/',
+    title: 'Redact PDF - remove the text, not just hide it | toolspace',
+    description:
+      'Black out names and numbers in a PDF and take the text out of the file, then see it checked. Free, no sign-up, and the file never leaves your browser.',
+    name: 'Redact PDF',
+    blurb: 'Take text out of a PDF, not just cover it.',
+    priority: 0.9,
+    lastmod: '2026-12-25',
+  },
+  {
     id: 'crop-pdf',
     path: '/crop-pdf/',
     title: 'Crop PDF - trim a margin off every page | toolspace',
@@ -1974,6 +1986,15 @@ export const KEYWORDS: Partial<Record<PageId, string[]>> = {
     'confidential watermark pdf',
     'draft stamp pdf',
     'put logo on every pdf page'
+  ],
+  'redact-pdf': [
+    'redact pdf',
+    'black out text in pdf',
+    'remove text from pdf',
+    'pdf redaction',
+    'hide sensitive information pdf',
+    'censor pdf',
+    'delete name from pdf',
   ],
   'crop-pdf': [
     'crop pdf',

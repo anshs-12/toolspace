@@ -124,6 +124,7 @@ const TOOL_LOADERS = {
   'pdf-to-image': () => import('./PdfToImageTool'),
   'add-page-numbers': () => import('./AddPageNumbersTool'),
   'watermark-pdf': () => import('./WatermarkPdfTool'),
+  'redact-pdf': () => import('./RedactPdfTool'),
   'crop-pdf': () => import('./CropPdfTool'),
   'resize-pdf': () => import('./ResizePdfTool'),
   'pdf-metadata': () => import('./PdfMetadataTool'),
