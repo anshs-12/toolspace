@@ -21,7 +21,7 @@ const content: ToolContent = {
     input: 'photo-example.jpg · 2400 × 1600 · 1.64 MB',
     outputLabel: 'after',
     output: 'under 500 KB: 491.7 KB · 2400 × 1600 · quality 77%\nunder 100 KB:  98.7 KB · 1653 × 1102 · quality 64%\nunder 50 KB:   49.8 KB · 1169 × 779  · quality 76%',
-    note: 'Measured in Chrome 159. Each browser has its own JPG encoder, so yours may differ slightly, but never goes over the limit.',
+    note: 'Measured in Chrome 159. Safari makes bigger JPG files, so there the 50 KB version came out at 684 × 456. No browser goes over the limit.',
   },
   mistakes: [
     { title: 'Sending the whole photo', body: 'If the form wants a face or a signature, crop to it first. Every kilobyte then goes to the part that matters.' },

@@ -954,14 +954,14 @@ const user = JSON.parse(body);`}</Code>
         </ol>
         <ToolLink id="image-to-size" />
         <p>
-          As a guide, our detailed 2400 × 1600 test photo came out at 1653 × 1102 pixels for 100 KB, 1169 × 779 for 50 KB and 739
-          × 493 for 20 KB, which is still plenty for a passport-style photo.
+          As a guide, in Chrome our detailed 2400 × 1600 test photo came out at 1653 × 1102 pixels for 100 KB, 1169 × 779 for 50 KB and 739
+          × 493 for 20 KB, which is still plenty for a passport-style photo. Safari’s JPG files are bigger, so if a small limit costs too much detail there, try Chrome.
         </p>
 
         <h2>A scanned PDF</h2>
         <p>
           A scan is a photo of each page, usually at a far higher resolution than anyone needs to read it. Drawing the pages
-          again at a lower one is what makes it small. A two-page test scan of 1.3 MB became:
+          again at a lower one is what makes it small. In Chrome, a two-page test scan of 1.3 MB became:
         </p>
         <div className="table-box" tabIndex={0} role="region" aria-label="A scan at different limits">
           <table>

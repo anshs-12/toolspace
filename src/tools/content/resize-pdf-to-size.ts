@@ -20,7 +20,7 @@ const content: ToolContent = {
     input: 'scan-example.pdf · 2 pages · 1.3 MB',
     outputLabel: 'after',
     output: 'under 500 KB: 464 KB · 150 dpi · quality 70\nunder 200 KB: 116 KB · 120 dpi · quality 50\nunder 100 KB:  61 KB · 100 dpi · quality 40',
-    note: 'Measured in Chrome 159. Other browsers encode pictures a little differently, so their sizes vary slightly.',
+    note: 'Measured in Chrome 159. Other browsers save pictures differently, so the sizes and settings there will not be the same.',
   },
   mistakes: [
     { title: 'Using it on a form', body: 'Fields and links do not survive. Use compress or extract pages if the document has to stay interactive.' },
