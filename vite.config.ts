@@ -412,6 +412,17 @@ function writeServiceWorker(outDir: string) {
 }
 
 /**
+ * Moves the stylesheet and the theme script ahead of the module scripts in <head>. The page is readable as soon
+ * as those two are there, but listed after the scripts they queue behind them on a slow connection.
+ */
+function paintFirst(html: string): string {
+  const needed = [html.match(/<link rel="stylesheet"[^>]*>/)?.[0], html.match(/<script src="\/theme-init\.js"><\/script>/)?.[0]].filter((tag) => tag !== undefined);
+  const rest = needed.reduce((out, tag) => out.replace(tag, ''), html);
+  const at = rest.search(/<script type="module"|<link rel="modulepreload"/);
+  return at < 0 ? html : rest.slice(0, at) + needed.join('') + rest.slice(at);
+}
+
+/**
  * After the client build, server-renders every page (src/prerender.tsx) into its HTML, so crawlers get the heading, how-to and FAQ without running JS.
  * The browser then renders the page fresh over it.
  */
@@ -435,8 +446,10 @@ function prerender(): Plugin {
         ssr: { noExternal: true },
         build: { ssr: path.resolve(__dirname, 'src/prerender.tsx'), outDir: ssrDir, emptyOutDir: true },
       });
-      const { render, siteFiles, LLMS_FULL_LIMIT } = (await import(pathToFileURL(path.join(ssrDir, 'prerender.js')).href)) as {
+      const { render, pageData, usesWorkspace, siteFiles, LLMS_FULL_LIMIT } = (await import(pathToFileURL(path.join(ssrDir, 'prerender.js')).href)) as {
         render: (page: PageId) => string;
+        pageData: (page: PageId) => string;
+        usesWorkspace: (page: PageId) => boolean;
         siteFiles: (today: string) => Record<string, string>;
         LLMS_FULL_LIMIT: number;
       };
@@ -449,12 +462,24 @@ function prerender(): Plugin {
       }
       const full = files['llms-full.txt']!.length;
       if (full > LLMS_FULL_LIMIT) this.warn(`llms-full.txt is ${full} characters, over the ${LLMS_FULL_LIMIT} agents handle well`);
+      // Asked for from the HTML, so they arrive with the scripts and not after them: the text font every page
+      // uses, and the PDF editor on the pages that open it
+      const assets = fs.readdirSync(path.resolve(outDir, 'assets'));
+      const asset = (pattern: RegExp): string => {
+        const found = assets.filter((name) => pattern.test(name));
+        if (found.length !== 1) throw new Error(`prerender: ${found.length} files in assets/ match ${pattern}, expected one`);
+        return `/assets/${found[0]}`;
+      };
+      const fontTag = `<link rel="preload" as="font" type="font/woff2" crossorigin href="${asset(/^geist-latin-wght-normal-.*\.woff2$/)}">`;
+      const workspaceTag = `<link rel="modulepreload" crossorigin href="${asset(/^PdfWorkspace-.*\.js$/)}">`;
       for (const page of PAGES) {
         const file = path.resolve(outDir, htmlFile(page));
         const html = fs.readFileSync(file, 'utf8');
+        const head = fontTag + (usesWorkspace(page.id) ? workspaceTag : '') + '</head>';
         const empty = `<div id="root" data-page="${page.id}"></div>`;
         if (!html.includes(empty)) throw new Error(`prerender: no empty #root in ${file}`);
-        fs.writeFileSync(file, html.replace(empty, `<div id="root" data-page="${page.id}">${render(page.id)}</div>`));
+        // A function, so a "$" in a page's text is not read as a replacement pattern
+        fs.writeFileSync(file, paintFirst(html).replace('</head>', head).replace(empty, () => `<div id="root" data-page="${page.id}">${render(page.id)}</div>${pageData(page.id)}`));
       }
       fs.rmSync(ssrDir, { recursive: true, force: true });
       writeServiceWorker(outDir);

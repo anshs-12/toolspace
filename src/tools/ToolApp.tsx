@@ -7,15 +7,16 @@ import { TooltipProvider } from '@/components/ui/tooltip';
 import SiteHeader from '@/components/SiteHeader';
 import ToolShell, { ToolGuide } from '@/components/ToolShell';
 import { Footer } from '@/components/Landing';
-import { TOOL_CONTENT, type ToolId } from './content';
+import type { ToolContent, ToolId } from './content';
 import { useSavedStatus } from './saved';
-import PdfWorkspace, { type WorkspaceStart } from '@/components/pdf/PdfWorkspace';
+import type PdfWorkspaceView from '@/components/pdf/PdfWorkspace';
+import type { WorkspaceStart } from '@/components/pdf/PdfWorkspace';
 
 /**
  * The PDF tool pages the workspace already covers: the page keeps its own title,
  * description and copy, and the workspace opens on that tool's action.
  */
-const WORKSPACE_PAGES: Partial<Record<ToolId, WorkspaceStart>> = {
+export const WORKSPACE_PAGES: Partial<Record<ToolId, WorkspaceStart>> = {
   'merge-pdf': 'merge',
   'split-pdf': 'split',
   'organize-pdf': 'reorder',
@@ -167,7 +168,8 @@ const TOOLS = Object.fromEntries(
 ) as Record<ToolId, React.LazyExoticComponent<ComponentType>>;
 
 const pageToolId = typeof document === 'undefined' ? undefined : (document.getElementById('root')?.dataset.page ?? undefined);
-const pageToolLoader = pageToolId ? (TOOL_LOADERS as Record<string, (() => Promise<unknown>) | undefined>)[pageToolId] : undefined;
+// The workspace pages never show their old single tool, so its chunk is not fetched for them
+const pageToolLoader = pageToolId && !(pageToolId in WORKSPACE_PAGES) ? (TOOL_LOADERS as Record<string, (() => Promise<unknown>) | undefined>)[pageToolId] : undefined;
 if (pageToolLoader) void pageToolLoader();
 
 /** Keeps a failing tool from blanking the page: shows what happened and a way back. */
@@ -204,11 +206,16 @@ function LinkNotice() {
 }
 
 /** Layout shared by the tool pages: sidebar, compact heading, the tool, then how-to and FAQ. */
-export default function ToolApp({ page }: { page: PageId }) {
+export default function ToolApp({ page, content, PdfWorkspace }: {
+  page: PageId;
+  /** This page's own text: the other pages' text is not part of the script. */
+  content: ToolContent;
+  /** The PDF editor, handed in only on the pages that open it. */
+  PdfWorkspace?: typeof PdfWorkspaceView;
+}) {
   const { resolved, setChoice: setTheme } = useTheme();
   const id = page as ToolId;
   const Tool = TOOLS[id];
-  const content = TOOL_CONTENT[id];
   const workspaceStart = WORKSPACE_PAGES[id];
 
   return (
@@ -220,7 +227,7 @@ export default function ToolApp({ page }: { page: PageId }) {
         description={content.lede}
         editing={content.editing}
         tool={
-          workspaceStart ? (
+          workspaceStart && PdfWorkspace ? (
             <ToolErrorBoundary>
               <Suspense fallback={<div className="grid min-h-[480px] place-items-center text-sm text-muted-foreground">Loading…</div>}>
                 {WORKSPACE_MODES.has(workspaceStart) ? <PdfWorkspace operation={workspaceStart as 'rotate' | 'delete' | 'reorder'} /> : <PdfWorkspace startWith={workspaceStart} />}

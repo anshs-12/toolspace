@@ -6,7 +6,7 @@ import { Switch } from '@/components/ui/switch';
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group';
 import CodeEditor, { type CodeEditorHandle } from './CodeEditor';
 import { InputActions, JsonStatusLine, OutputActions, Panel, byteLength, formatBytes, useJsonInput } from './shared';
-import { EXAMPLE_JSON } from './content';
+import { EXAMPLE_JSON } from './exampleJson';
 import ToolBar from './ToolBar';
 import { useSaved } from './saved';
 

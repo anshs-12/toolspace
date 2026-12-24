@@ -1,7 +1,6 @@
-import React from 'react';
-import ReactDOM from 'react-dom/client';
 import '@fontsource-variable/geist';
 import '@fontsource-variable/geist-mono';
+import { mount } from '@/lib/mount';
 import { decodeHash } from '@/lib/share';
 import HomeApp from './HomeApp';
 import '@/index.css';
@@ -10,9 +9,5 @@ import '@/index.css';
 if (decodeHash(window.location.hash)) {
   window.location.replace(`/diff-checker/${window.location.hash}`);
 } else {
-  ReactDOM.createRoot(document.getElementById('root')!).render(
-    <React.StrictMode>
-      <HomeApp />
-    </React.StrictMode>,
-  );
+  mount(document.getElementById('root')!, <HomeApp />);
 }

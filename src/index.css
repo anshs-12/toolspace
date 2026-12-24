@@ -4,6 +4,18 @@
 /* data-theme is always set to the resolved theme (see public/theme-init.js) */
 @custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
 
+/* Shown until Geist has loaded: a font the device already has, scaled to Geist's width and
+   height, so the lines break in the same places and nothing moves when Geist takes over */
+@font-face {
+  font-family: 'Geist Stand-in';
+  src: local('Arial'), local('Roboto'), local('Liberation Sans');
+  font-weight: 100 900;
+  size-adjust: 105.5%;
+  ascent-override: 95.3%;
+  descent-override: 28%;
+  line-gap-override: 0%;
+}
+
 /* ─────────────────────────────────────────────────────────────
    Tokens: neutral black & white; red and green only mean removed/added
    ───────────────────────────────────────────────────────────── */
@@ -21,7 +33,7 @@
 
   --text: #141413;
   --text-muted: #4c4b45;
-  --text-faint: #7d7b72;
+  --text-faint: #69675f;
 
   --brand: #0a0a0a;
   --brand-fg: #ffffff;
@@ -85,7 +97,7 @@
 
   --text: #dcdcd8;
   --text-muted: #9a9a96;
-  --text-faint: #6c6d6a;
+  --text-faint: #8b8c89;
 
   --brand: #dcdcd8;
   --brand-fg: #17181a;
@@ -114,7 +126,7 @@
 }
 
 @theme inline {
-  --font-sans: 'Geist Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-sans: 'Geist Variable', 'Geist Stand-in', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-mono: 'Geist Mono Variable', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
 
   --radius-sm: calc(var(--radius) - 4px);

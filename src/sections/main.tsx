@@ -1,7 +1,6 @@
-import React from 'react';
-import ReactDOM from 'react-dom/client';
 import '@fontsource-variable/geist';
 import '@fontsource-variable/geist-mono';
+import { mount } from '@/lib/mount';
 import SectionLanding from './SectionLanding';
 import { readPage } from '@/variant';
 import '@/index.css';
@@ -9,8 +8,4 @@ import '@/index.css';
 // Entry for the section landing pages (/pdf-tools/, /image-tools/ ...)
 const root = document.getElementById('root')!;
 
-ReactDOM.createRoot(root).render(
-  <React.StrictMode>
-    <SectionLanding page={readPage(root)} />
-  </React.StrictMode>,
-);
+mount(root, <SectionLanding page={readPage(root)} />);

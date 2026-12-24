@@ -10,7 +10,7 @@ import { Button } from '@/components/ui/button';
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group';
 import CodeEditor, { type CodeEditorHandle } from './CodeEditor';
 import { IconButton, InputActions, JsonStatusLine, Panel, copyText, downloadFile, useJsonInput } from './shared';
-import { EXAMPLE_JSON } from './content';
+import { EXAMPLE_JSON } from './exampleJson';
 import ToolBar from './ToolBar';
 import { useSaved } from './saved';
 

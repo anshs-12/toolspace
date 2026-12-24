@@ -5,7 +5,7 @@ import { jsonStats, stringifyJson } from '@/lib/jsonTools';
 import { Button } from '@/components/ui/button';
 import CodeEditor, { type CodeEditorHandle } from './CodeEditor';
 import { IconButton, InputActions, JsonStatusLine, Panel, byteLength, copyText, formatBytes, useJsonInput } from './shared';
-import { EXAMPLE_JSON } from './content';
+import { EXAMPLE_JSON } from './exampleJson';
 import ToolBar from './ToolBar';
 
 /** An example with a typical mistake (a trailing comma), to show what an error looks like. */
