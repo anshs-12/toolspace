@@ -1,20 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { TOOL_RUNS_PATH } from '@/lib/toolRuns';
-
-const REFRESH_MS = 60_000;
-
-/** The total from /tool-runs.json, or null when it can't be read. */
-async function readRuns(): Promise<{ n: number; sample: boolean } | null> {
-  try {
-    const r = await fetch(TOOL_RUNS_PATH, { credentials: 'omit', cache: 'no-store' });
-    if (!r.ok) return null;
-    const body = (await r.json()) as { runs?: unknown; sample?: unknown };
-    const n = body.runs;
-    return typeof n === 'number' && Number.isInteger(n) && n >= 0 ? { n, sample: body.sample === true } : null;
-  } catch {
-    return null;
-  }
-}
+import { useToolRuns } from '@/lib/toolRunsClient';
 
 /** Counts from the number on screen to the new one, quickly; straight to it when motion is reduced. */
 function useCountUp(target: number | null): number | null {
@@ -48,30 +33,10 @@ function useCountUp(target: number | null): number | null {
  * nothing at all if the count can't be read, so it never shows a made-up figure.
  */
 export function ToolRunsCounter() {
-  const [runs, setRuns] = useState<number | null>(null);
-  // Only the local dev server answers a sample (vite.config.ts); it is labelled, never passed off as live
-  const [sample, setSample] = useState(false);
+  const got = useToolRuns();
+  const runs = got?.n ?? null;
+  const sample = got?.sample ?? false;
   const shown = useCountUp(runs);
-
-  useEffect(() => {
-    let alive = true;
-    const load = () => {
-      if (document.visibilityState !== 'visible') return;
-      void readRuns().then((got) => {
-        if (!alive || !got) return;
-        setRuns(got.n);
-        setSample(got.sample);
-      });
-    };
-    load();
-    const timer = window.setInterval(load, REFRESH_MS);
-    document.addEventListener('visibilitychange', load);
-    return () => {
-      alive = false;
-      window.clearInterval(timer);
-      document.removeEventListener('visibilitychange', load);
-    };
-  }, []);
 
   if (shown === null) return <div className="run-counter-slot" />;
   return (

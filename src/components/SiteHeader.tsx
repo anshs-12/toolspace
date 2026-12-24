@@ -20,6 +20,7 @@ import { PixelGlyph } from '@/components/PixelGlyph';
 import { TOOL_SEARCH_EVENT } from '@/lib/toolSearch';
 import { GitHubIcon, LogoMark } from './Icons';
 import { formatStars, useRepoStars } from '@/lib/repoStars';
+import { useToolRuns } from '@/lib/toolRunsClient';
 
 const SITE_LINKS: PageId[] = ['home', 'about', 'contact', 'mcp', 'changelog', 'tic-tac-toe'];
 
@@ -53,6 +54,27 @@ function ThemeSwitch({ resolved, onChange }: { resolved: ResolvedTheme; onChange
       </TooltipTrigger>
       <TooltipContent>{label}</TooltipContent>
     </Tooltip>
+  );
+}
+
+/**
+ * Every tool run so far, from the same endpoint as the home page's counter. Absent rather than wrong:
+ * nothing until there is a real number, and nothing for 0 or when the count can't be read. It shares
+ * the search button's space, so nothing else in the header moves when it arrives.
+ */
+function RunsPill() {
+  const runs = useToolRuns();
+  const short = formatStars(runs?.n);
+  if (!runs || !short) return null;
+  return (
+    <span
+      role="img"
+      className="runs-pill inline-flex h-8 shrink-0 items-center rounded-full border bg-card px-2 font-mono text-[12px] whitespace-nowrap text-muted-foreground max-sm:order-first max-sm:text-[11px] max-[379px]:hidden"
+      aria-label={runs.sample ? `Sample figure: ${runs.n.toLocaleString('en-US')} tool runs` : `${runs.n.toLocaleString('en-US')} tool runs so far, counted by Umami`}
+      title={runs.sample ? 'Sample figure, shown by the dev server only' : 'Tool runs so far, counted by Umami'}
+    >
+      {short} {runs.sample ? 'sample runs' : 'runs'}
+    </span>
   );
 }
 
@@ -156,19 +178,23 @@ const SiteHeader: React.FC<SiteHeaderProps> = ({ current, app = false, resolvedT
           ))}
         </nav>
 
-        <button
-          type="button"
-          onClick={() => setPaletteOpen(true)}
-          aria-label="Search tools"
-          aria-keyshortcuts="Meta+K Control+K"
-          className="group ml-auto inline-flex h-10 items-center gap-2.5 rounded-full border bg-card px-3 text-[14px] text-muted-foreground transition-all hover:border-[var(--line-strong)] hover:text-foreground sm:w-60 lg:w-72"
-        >
-          <Search className="size-4" aria-hidden="true" />
-          <span className="hidden sm:inline">Search tools…</span>
-          <kbd className="ml-auto hidden items-center gap-0.5 rounded-full border bg-background px-2 py-0.5 font-mono text-[11px] sm:inline-flex">
-            {mod} K
-          </kbd>
-        </button>
+        {/* The search and the run count share one fixed width, so the count arriving moves nothing around it */}
+        <div className="group/find ml-auto flex items-center gap-2 max-sm:gap-1.5 sm:w-60 lg:w-[234px] xl:w-72">
+          <button
+            type="button"
+            onClick={() => setPaletteOpen(true)}
+            aria-label="Search tools"
+            aria-keyshortcuts="Meta+K Control+K"
+            className="group inline-flex h-10 min-w-0 items-center gap-2.5 rounded-full border bg-card px-3 text-[14px] whitespace-nowrap group-has-[.runs-pill]/find:gap-2 text-muted-foreground transition-all hover:border-[var(--line-strong)] hover:text-foreground sm:flex-1"
+          >
+            <Search className="size-4 shrink-0" aria-hidden="true" />
+            <span className="hidden min-w-0 truncate sm:inline">Search tools…</span>
+            <kbd className="ml-auto hidden shrink-0 items-center gap-0.5 rounded-full border bg-background px-2 py-0.5 font-mono text-[11px] sm:inline-flex sm:max-xl:group-has-[.runs-pill]/find:hidden">
+              {mod} K
+            </kbd>
+          </button>
+          <RunsPill />
+        </div>
 
         <Tooltip>
           <TooltipTrigger asChild>
