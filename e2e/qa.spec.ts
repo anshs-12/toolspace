@@ -47,15 +47,15 @@ test.describe('phone width', () => {
 });
 
 test('guides and tools carry a breadcrumb in their structured data', async ({ request }) => {
-  for (const [path, name] of [
+  for (const [path, ...trail] of [
     ['/guides/compare-json-files/', 'Comparing JSON files'],
-    ['/json-viewer/', 'JSON viewer'],
+    ['/json-viewer/', 'JSON tools', 'JSON viewer'],
   ]) {
     const html = await (await request.get(path)).text();
     const ld = JSON.parse(/<script type="application\/ld\+json">(.*?)<\/script>/.exec(html)![1]!);
     const crumb = ld['@graph'].find((g: { '@type': string }) => g['@type'] === 'BreadcrumbList');
-    expect(crumb.itemListElement.map((i: { name: string }) => i.name)).toEqual(['toolspace', name]);
-    expect(crumb.itemListElement[1].item).toMatch(new RegExp(`${path}$`));
+    expect(crumb.itemListElement.map((i: { name: string }) => i.name)).toEqual(['toolspace', ...trail]);
+    expect(crumb.itemListElement.at(-1).item).toMatch(new RegExp(`${path}$`));
   }
 });
 
@@ -91,7 +91,7 @@ test('real icon files and the manifest are linked, served and allowed by the sec
 test('home page shows the "featured on" badges, linking out in a new tab', async ({ page }) => {
   await page.goto('/');
   // Same size for every badge, logos served from this site
-  await expect(page.getByRole('link', { name: 'Featured on Twelve Tools' })).toHaveCount(0);
+  await expect(page.getByRole('link', { name: 'Featured on MCP Shelf' })).toHaveCount(0);
   await page.getByRole('button', { name: 'More', exact: true }).click();
   const sizes = await page.getByRole('list', { name: 'Featured on' }).getByRole('link').evaluateAll((els) => els.map((e) => `${e.getBoundingClientRect().width}x${e.getBoundingClientRect().height}`));
   expect(new Set(sizes).size).toBe(1);
@@ -108,14 +108,13 @@ test('home page shows the "featured on" badges, linking out in a new tab', async
   await expect(badges.getByRole('link', { name: 'Featured on FindAlternate' })).toHaveAttribute('href', 'https://www.findalternate.com/toolspace');
   await expect(badges.getByRole('link', { name: 'Featured on ScrollLaunch' })).toHaveAttribute('href', /^https:\/\/www\.scrolllaunch\.com\/products\/toolspace/);
   await expect(badges.getByRole('link', { name: "Featured on What's New Today" })).toHaveAttribute('href', 'https://whatisnew.today/p/toolspace?ref=badge');
-  await expect(badges.getByRole('link', { name: 'Featured on DeepLaunch' })).toHaveAttribute('href', 'https://deeplaunch.io');
   await expect(badges.getByRole('link', { name: 'Featured on CodeHype' })).toHaveAttribute('href', /^https:\/\/www\.codehype\.ai\/product\/toolspace/);
   // Every badge is shown
-  for (const name of ['Startup Benchmarks', 'Million Dot Homepage', 'ShinyLaunch', 'LaunchClash', 'Startup Fast']) {
+  for (const name of ['Startup Benchmarks', 'Million Dot Homepage', 'ShinyLaunch', 'LaunchClash']) {
     await expect(badges.getByRole('link', { name: `Featured on ${name}` })).toHaveCount(1);
   }
   // Newer listings sit behind a More button
-  await expect(badges.getByRole('link', { name: 'Featured on Twelve Tools' })).toHaveAttribute('href', 'https://twelve.tools/toolspace-tech');
+  for (const name of ['MCP Shelf', 'Peerlist', 'AllMCPs']) await expect(badges.getByRole('link', { name: `Featured on ${name}` })).toHaveCount(1);
   await expect(badges.getByRole('link', { name: 'Featured on Post Your Build Ideas' })).toHaveCount(1);
   await expect(badges.getByRole('link', { name: 'Featured on TechTools Launchpad' })).toHaveCount(1);
   await expect(page.getByRole('button', { name: 'More', exact: true })).toHaveCount(0);
