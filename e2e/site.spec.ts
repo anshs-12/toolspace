@@ -36,8 +36,10 @@ test('home page lists every section as a card, and long ones open on request', a
   await pdf.getByRole('button', { name: 'More PDF tools' }).click();
   await expect(hidden).toBeVisible();
   // Sections without their own page have no "Open" link
+  const business = page.locator('#tools section', { has: page.getByRole('heading', { name: 'Business', exact: true }) });
+  await expect(business.getByRole('link', { name: /Open the/ })).toHaveCount(0);
   const generate = page.locator('#tools section', { has: page.getByRole('heading', { name: 'Generate', exact: true }) });
-  await expect(generate.getByRole('link', { name: /Open the/ })).toHaveCount(0);
+  await expect(generate.getByRole('link', { name: 'Open the Generate section' })).toHaveAttribute('href', '/generate-tools/');
 });
 
 test('home page shows the popular tools as a bento that changes between visits', async ({ page }) => {

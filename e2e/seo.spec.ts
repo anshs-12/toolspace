@@ -90,6 +90,38 @@ test.describe('search and sharing', () => {
     });
   }
 
+  for (const [path, h1, type, trail] of [
+    ['/pdf-tools/', 'PDF', 'CollectionPage', 2],
+    ['/generate-tools/', 'Generate', 'CollectionPage', 2],
+    ['/tic-tac-toe/', 'Tic tac toe', 'SoftwareApplication', 2],
+    ['/merge-pdf/', 'Merge PDF', 'SoftwareApplication', 3],
+  ] as const) {
+    test(`${path} ships its copy, questions and matching page data in the static HTML`, async ({ request }) => {
+      const html = await (await request.get(path)).text();
+      expect(html).toMatch(new RegExp(`<h1[^>]*>${h1}`));
+      const ld = JSON.parse(/<script type="application\/ld\+json">(.*?)<\/script>/.exec(html)![1]!);
+      const of = (t: string) => ld['@graph'].find((g: { '@type': string }) => g['@type'] === t);
+      expect(of(type)).toBeTruthy();
+      // The trail in the data is the one the page shows: home, the section, the page
+      expect(of('BreadcrumbList').itemListElement).toHaveLength(trail);
+      const text = html.replace(/&#x27;/g, "'").replace(/&amp;/g, '&');
+      expect(of('FAQPage').mainEntity.length).toBeGreaterThanOrEqual(4);
+      for (const q of of('FAQPage').mainEntity) {
+        expect(text).toContain(q.name);
+        expect(text).toContain(q.acceptedAnswer.text);
+      }
+    });
+  }
+
+  test('a section page still opens on its tools', async ({ page }) => {
+    await page.goto('/generate-tools/');
+    const card = page.getByRole('region', { name: 'Most used' }).getByRole('link').first();
+    await expect(card).toHaveAttribute('href', '/qr-code-generator/');
+    expect((await card.boundingBox())!.y).toBeLessThan(900);
+    const about = page.getByRole('heading', { name: 'What these are for' });
+    expect((await about.boundingBox())!.y).toBeGreaterThan((await card.boundingBox())!.y);
+  });
+
   test('links shared before the move still open in the diff checker', async ({ page, context }) => {
     await context.grantPermissions(['clipboard-read', 'clipboard-write']);
     await page.goto('/diff-checker/');

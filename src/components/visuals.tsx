@@ -34,6 +34,35 @@ export const VISUALS: Record<string, ReactNode> = {
       <path d="M60 32h4M70 32h-4" stroke="currentColor" strokeOpacity="0.4" strokeWidth="1.5" />
     </svg>
   ),
+  // Generate: a code being filled in square by square, and the sparks of the ones to come
+  generate: (
+    <svg viewBox="0 0 220 140" className="h-full w-full" aria-hidden="true" fill="none">
+      {[
+        [40, 28],
+        [92, 28],
+        [40, 80],
+      ].map(([x, y]) => (
+        <g key={`${x}-${y}`}>
+          <rect x={x} y={y} width="32" height="32" rx="5" stroke="currentColor" strokeWidth="1.5" />
+          <rect x={x! + 10} y={y! + 10} width="12" height="12" rx="2" fill="currentColor" fillOpacity="0.55" />
+        </g>
+      ))}
+      {[
+        [92, 80, 0.6],
+        [104, 80, 0.3],
+        [116, 92, 0.6],
+        [92, 104, 0.3],
+        [104, 104, 0.6],
+      ].map(([x, y, o]) => (
+        <rect key={`${x}-${y}`} x={x} y={y} width="8" height="8" rx="1.5" fill="currentColor" fillOpacity={o} />
+      ))}
+      <rect x="116" y="104" width="8" height="8" rx="1.5" stroke="currentColor" strokeOpacity="0.45" strokeDasharray="2 2" />
+      <path d="M170 34v20M160 44h20" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+      <path d="M190 72v12M184 78h12" stroke="currentColor" strokeOpacity="0.5" strokeWidth="1.5" strokeLinecap="round" />
+      <path d="M160 94v14M153 101h14" stroke="currentColor" strokeOpacity="0.35" strokeWidth="1.5" strokeLinecap="round" />
+    </svg>
+  ),
+
   // JSON: the braces a document hangs on, with its keys between them
   braces: (
     <svg viewBox="0 0 220 140" className="h-full w-full" aria-hidden="true" fill="none">

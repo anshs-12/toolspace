@@ -5,16 +5,18 @@ import { TooltipProvider } from '@/components/ui/tooltip';
 import SiteHeader from '@/components/SiteHeader';
 import { Footer } from '@/components/Landing';
 import { McpCell } from '@/components/McpCell';
-import { GROUP_COLORS, Sidebar, TOOL_GROUPS, type ToolPageId } from '@/components/ToolShell';
+import { FaqList, GROUP_COLORS, Sidebar, TOOL_GROUPS, type ToolPageId } from '@/components/ToolShell';
 import { pageById, type PageId } from '@/site';
 import { useTheme } from '@/lib/theme';
 import { cn } from '@/lib/utils';
 import { SECTION_LANDINGS, isSectionPage } from './landings';
+import { SECTION_COPY } from './copy';
 
 export default function SectionLanding({ page }: { page: PageId }) {
   const { resolved, setChoice: setTheme } = useTheme();
   if (!isSectionPage(page)) return null;
   const landing = SECTION_LANDINGS[page];
+  const copy = SECTION_COPY[page];
   const group = TOOL_GROUPS.find((g) => g.label === landing.group)!;
   const colour = GROUP_COLORS[group.label];
   const [large, ...small] = landing.featured as unknown as ToolPageId[];
@@ -90,6 +92,24 @@ export default function SectionLanding({ page }: { page: PageId }) {
               {rest.map((id) => (
                 <ToolTile key={id} id={id} />
               ))}
+            </div>
+          </section>
+
+          {/* Under the tools, so the page still opens on them: what the section is for, then the questions */}
+          <section id="about-section" className="mt-16 grid grid-cols-1 items-start gap-x-10 gap-y-12 lg:grid-cols-2">
+            <div>
+              <p className="kicker">About</p>
+              <h2 className="mt-2 text-[clamp(22px,2.4vw,28px)] font-bold tracking-[-0.035em]">What these are for</h2>
+              <div className="mt-5 flex max-w-[68ch] flex-col gap-4 text-[15px] leading-relaxed text-muted-foreground">
+                {copy.intro.map((text) => (
+                  <p key={text}>{text}</p>
+                ))}
+              </div>
+            </div>
+            <div>
+              <p className="kicker">FAQ</p>
+              <h2 className="mt-2 text-[clamp(22px,2.4vw,28px)] font-bold tracking-[-0.035em]">Questions</h2>
+              <FaqList faq={copy.faq} className="mt-5" />
             </div>
           </section>
           {/* The endpoint, one quiet row under the grid: findable from every section */}

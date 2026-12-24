@@ -235,6 +235,24 @@ h1 {
 .tally div:first-child dd { color: var(--x); }
 .tally div:nth-child(2) dd { color: var(--o); }
 
+/* What the game is, under the board */
+.game-about { margin-top: 64px; padding-top: 32px; border-top: 1px solid var(--line); }
+.game-about h2 { margin: 36px 0 0; font-size: 20px; font-weight: 700; letter-spacing: -0.03em; }
+.game-about h2:first-child { margin-top: 0; }
+.game-about p { margin: 10px 0 0; color: var(--muted); }
+.game-steps { margin: 12px 0 0; padding: 0; list-style: none; counter-reset: step; }
+.game-steps li { position: relative; padding: 12px 0 12px 34px; border-bottom: 1px solid var(--line); counter-increment: step; }
+.game-steps li::before { content: counter(step); position: absolute; left: 4px; top: 12px; color: var(--x); font-weight: 700; font-variant-numeric: tabular-nums; }
+.game-steps strong { display: block; font-weight: 650; }
+.game-steps span { color: var(--muted); font-size: 14px; }
+.game-faq { margin-top: 8px; }
+.game-faq details { border-bottom: 1px solid var(--line); }
+.game-faq summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 13px 0; font-weight: 650; cursor: pointer; list-style: none; }
+.game-faq summary::-webkit-details-marker { display: none; }
+.game-faq summary::after { content: '+'; flex: none; color: var(--muted); font-size: 18px; line-height: 1; }
+.game-faq details[open] summary::after { content: '−'; }
+.game-faq p { margin: 0; padding-bottom: 14px; font-size: 14px; }
+
 @media (max-width: 480px) {
   .game-back { display: none; }
   .cell { border-radius: 14px; }

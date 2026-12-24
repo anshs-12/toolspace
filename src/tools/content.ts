@@ -70,7 +70,7 @@ export interface WorkedExample {
   note?: string;
 }
 
-export type ToolId = Exclude<PageId, 'home' | 'diff-checker' | 'json-diff' | 'guide-compare-json' | 'guide-json-to-csv' | 'guide-compare-files' | 'guide-json-errors' | 'guide-pdf-tools' | 'changelog' | 'about' | 'contact' | 'mcp' | 'privacy' | 'terms' | 'tic-tac-toe' | 'pdf-tools' | 'image-tools' | 'web-tools' | 'json-tools' | 'text-tools' | 'encode-tools' | 'formatters-tools' | 'design-tools' | 'audio-tools' | 'video-tools' | 'code-tools'>;
+export type ToolId = Exclude<PageId, 'home' | 'diff-checker' | 'json-diff' | 'guide-compare-json' | 'guide-json-to-csv' | 'guide-compare-files' | 'guide-json-errors' | 'guide-pdf-tools' | 'changelog' | 'about' | 'contact' | 'mcp' | 'privacy' | 'terms' | 'tic-tac-toe' | 'pdf-tools' | 'image-tools' | 'web-tools' | 'json-tools' | 'text-tools' | 'encode-tools' | 'formatters-tools' | 'design-tools' | 'audio-tools' | 'video-tools' | 'code-tools' | 'generate-tools'>;
 
 export const TOOL_CONTENT: Record<ToolId, ToolContent> = {
   ...NEW_TOOL_CONTENT,

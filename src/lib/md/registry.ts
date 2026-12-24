@@ -13,6 +13,8 @@ import { GUIDES, type GuideId } from '@/guides/content';
 import { GUIDE_META } from '@/guides/meta';
 import { TOOL_GROUPS, TOOL_ONLY_GROUPS } from '@/components/ToolShell';
 import { SECTION_LANDINGS, isSectionPage } from '@/sections/landings';
+import { SECTION_COPY } from '@/sections/copy';
+import { GAME_ABOUT, GAME_FAQ, GAME_STEPS } from '@/game/copy';
 import { POPULAR, PROMISES } from '@/home/HomeApp';
 import { BADGES } from '@/home/badges';
 import { absoluteUrl, blocks, codeBlock, escapeText, link, plain } from './format';
@@ -41,6 +43,10 @@ const sources = (items: { title: string; url: string; about: string }[] | undefi
 
 const steps = (items: { title: string; body: string }[]) => items.map((s, i) => `${i + 1}. **${plain(s.title)}:** ${plain(s.body)}`).join('\n');
 
+/** Said on every tool page; llms-full.txt says it once at the top instead (compactMarkdown). */
+const INTERACTIVE = (page: Page) =>
+  `This is an interactive tool that runs in the browser: ${link(`open the ${page.name}`, page.path)} to use it. Nothing typed into it is uploaded.`;
+
 /** A tool page: what it does, a worked example, common mistakes, how to use it, questions. */
 function toolPage(id: ToolId, page: Page): MarkdownPage {
   const c: ToolContent = TOOL_CONTENT[id];
@@ -49,7 +55,7 @@ function toolPage(id: ToolId, page: Page): MarkdownPage {
     summary: page.description,
     body: blocks(
       plain(c.lede),
-      `This is an interactive tool that runs in the browser: ${link(`open the ${page.name}`, page.path)} to use it. Nothing typed into it is uploaded.`,
+      INTERACTIVE(page),
       c.example &&
         blocks(
           '## Worked example',
@@ -77,7 +83,7 @@ function diffPage(variant: 'text' | 'json', page: Page): MarkdownPage {
     summary: page.description,
     body: blocks(
       plain(c.description),
-      `This is an interactive tool that runs in the browser: ${link(`open the ${page.name}`, page.path)} to use it. Nothing typed into it is uploaded.`,
+      INTERACTIVE(page),
       c.example &&
         blocks(
           '## Worked example',
@@ -111,15 +117,27 @@ function guidePage(id: GuideId): MarkdownPage {
 /** A section landing: what the section is for, then every tool in it. */
 function sectionPage(page: Page): MarkdownPage {
   const landing = isSectionPage(page.id) ? SECTION_LANDINGS[page.id] : null;
+  const copy = isSectionPage(page.id) ? SECTION_COPY[page.id] : null;
   const group = landing ? TOOL_GROUPS.find((g) => g.label === landing.group) : undefined;
   const label = landing?.label.toLowerCase() ?? page.name.toLowerCase();
   return {
     title: `${landing?.label ?? page.name} tools`,
     summary: landing?.tagline ?? page.description,
     body: blocks(
-      group ? `${group.ids.length} ${label} tools, all running in your browser.` : '',
+      'Every tool here runs in your browser.',
       group ? blocks(`## Every ${label} tool`, group.ids.map(listItem).join('\n')) : '',
+      copy && blocks('## What these are for', ...copy.intro.map(plain)),
+      copy && blocks('## Questions', faq(copy.faq)),
     ),
+  };
+}
+
+/** The online game: what it is, how a match goes, questions. */
+function gamePage(page: Page): MarkdownPage {
+  return {
+    title: page.name,
+    summary: page.description,
+    body: blocks(GAME_ABOUT, blocks('## How it works', steps(GAME_STEPS)), blocks('## Questions', faq(GAME_FAQ))),
   };
 }
 
@@ -144,7 +162,7 @@ const isTool = (id: PageId): id is ToolId => id in TOOL_CONTENT;
 /** One renderer per page id. */
 export const RENDERERS: Record<PageId, Renderer> = Object.fromEntries(
   PAGES.map((p): [PageId, Renderer] => {
-    if (p.id === 'tic-tac-toe') return [p.id, page => ({ title: page.name, summary: page.description, body: 'Select Find a match to play a random opponent. Put three of your marks in a row to win. Select Play again to offer a rematch, or Next to look for someone else. Only country flags are shown; no names, accounts or chat.' })];
+    if (p.id === 'tic-tac-toe') return [p.id, gamePage];
     if (p.id === 'home') return [p.id, homePage];
     if (p.id === 'diff-checker') return [p.id, (page) => diffPage('text', page)];
     if (p.id === 'json-diff') return [p.id, (page) => diffPage('json', page)];
@@ -170,6 +188,17 @@ export function renderMarkdown(id: PageId, today: string): string {
     md.body,
     related.length > 0 && blocks('## Related', related.map((r) => `- ${link(pageById(r).name, pageById(r).path)}`).join('\n')),
   )}\n`;
+}
+
+/**
+ * A page for llms-full.txt, where every page is in one file: the same text without the parts that only
+ * help when a page is read on its own (the line saying a tool is interactive, and the links to related
+ * pages), so the whole file stays small enough to load.
+ */
+export function compactMarkdown(id: PageId, today: string): string {
+  return renderMarkdown(id, today)
+    .replace(`${INTERACTIVE(pageById(id))}\n\n`, '')
+    .replace(/\n+## Related\n\n(?:- .*\n)+$/, '\n');
 }
 
 export interface MarkdownRoute {

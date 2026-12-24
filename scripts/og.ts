@@ -2,7 +2,8 @@
  * Renders a 1200x630 link-preview card for every page into public/og/<id>.png.
  *
  * Run it by hand after adding a page or changing a title:
- *   npx vite-node scripts/og.ts
+ *   npx vite-node scripts/og.ts                 every page
+ *   npx vite-node scripts/og.ts merge-pdf mcp   only these
  * The PNGs are committed, so the build never needs a browser or an image
  * library: the site just serves the files. Dev-only; not part of `npm run build`.
  */
@@ -113,12 +114,15 @@ function cardHtml(title: string, kicker: string, description: string, accent: st
 </html>`;
 }
 
-const browser = await chromium.launch();
+const only = process.argv.slice(2).filter((a) => !a.endsWith('og.ts'));
+// The installed Chrome, as in playwright.config.ts, so no browser download is needed
+const browser = await chromium.launch({ channel: process.env.PW_CHANNEL ?? 'chrome' });
 const page = await browser.newPage({ viewport: { width: WIDTH, height: HEIGHT }, deviceScaleFactor: 1 });
 mkdirSync(OUT, { recursive: true });
 
 let count = 0;
 for (const entry of PAGES) {
+  if (only.length && !only.includes(entry.id)) continue;
   const title = entry.title;
   const kicker = SPECIAL_KICKER[entry.id] ?? GROUP_OF[entry.id] ?? (entry.id.startsWith('guide-') ? 'guide' : 'tool');
   const accent = ACCENT[kicker] ?? ACCENT.Guides!;

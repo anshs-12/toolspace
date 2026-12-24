@@ -17,7 +17,7 @@ import { MCP_PATH } from '@/mcp/server';
 import { TOOLS } from '@/mcp/tools';
 import { changelogFeed } from '@/lib/changelog';
 import { link } from './format';
-import { listMarkdownRoutes, renderMarkdown } from './registry';
+import { compactMarkdown, listMarkdownRoutes, renderMarkdown } from './registry';
 import { CATALOG_PATH, markdownFile, markdownPath } from './negotiate';
 
 /** The site in a few sentences, shared by llms.txt, llms-full.txt and ai.txt. */
@@ -160,7 +160,7 @@ ${mdLink('changelog', 'Changelog')}
 ${guides.map((id) => mdLink(id)).join('\n')}
 
 ## Sections
-${(['pdf-tools', 'image-tools', 'web-tools', 'json-tools', 'text-tools', 'encode-tools', 'formatters-tools', 'design-tools', 'audio-tools', 'video-tools', 'code-tools'] as PageId[]).map((id) => mdLink(id)).join('\n')}
+${(['pdf-tools', 'image-tools', 'web-tools', 'json-tools', 'text-tools', 'encode-tools', 'formatters-tools', 'design-tools', 'audio-tools', 'video-tools', 'code-tools', 'generate-tools'] as PageId[]).map((id) => mdLink(id)).join('\n')}
 
 ${TOOL_ONLY_GROUPS.map((g) => `## Tools: ${g.label}\n${g.ids.map((id) => mdLink(id)).join('\n')}`).join('\n\n')}
 
@@ -191,13 +191,14 @@ function fullOrder(): PageId[] {
 export const LLMS_FULL_LIMIT = 500_000;
 
 export function llmsFullTxt(today: string): string {
-  const parts = fullOrder().map((id) => `<!-- source: ${SITE_URL}${pageById(id).path} -->\n${renderMarkdown(id, today)}`);
+  const parts = fullOrder().map((id) => `<!-- source: ${SITE_URL}${pageById(id).path} -->\n${compactMarkdown(id, today)}`);
   return `# ${SITE_NAME} - full content
 
 > ${SITE_DESCRIPTION}
 
 Generated: ${today}
 Pages: every page of the site (${parts.length}); the list with descriptions is at ${SITE_URL}/llms.txt.
+Every tool page is an interactive tool that runs in the browser at its canonical URL; nothing typed into it is uploaded.
 
 ---
 ${mcpSection()}

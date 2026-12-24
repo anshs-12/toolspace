@@ -3,6 +3,7 @@ import { ArrowLeft, Moon, Sun } from 'lucide-react';
 import { LogoMark } from '@/components/Icons';
 import { useTheme } from '@/lib/theme';
 import { PRESENCE_PATH, SOCKET_PATH, type Command, type Mark, type Update } from './protocol';
+import { GAME_ABOUT, GAME_FAQ, GAME_STEPS } from './copy';
 import { activeLabel, showsBadge, timeoutLabel } from './labels';
 
 // Local icons from flag-icons, MIT license in public/game/flags/LICENSE.txt.
@@ -281,6 +282,18 @@ export default function TicTacToe() {
         </dl>
       )}
       <noscript>Turn on JavaScript to play.</noscript>
+      <section className="game-about" aria-labelledby="about-heading">
+        <h2 id="about-heading">What this is</h2>
+        <p>{GAME_ABOUT}</p>
+        <h2>How it works</h2>
+        <ol className="game-steps">
+          {GAME_STEPS.map((step) => <li key={step.title}><strong>{step.title}</strong><span>{step.body}</span></li>)}
+        </ol>
+        <h2>Questions</h2>
+        <div className="game-faq">
+          {GAME_FAQ.map(({ q, a }) => <details key={q}><summary>{q}</summary><p>{a}</p></details>)}
+        </div>
+      </section>
     </main>
   </>;
 }

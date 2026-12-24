@@ -101,6 +101,15 @@ export const SECTION_LANDINGS = {
     layout: 'tall' as const,
     layoutNote: undefined,
   },
+  'generate-tools': {
+    group: 'Generate',
+    label: 'Generate',
+    tagline:
+      'Make a QR code for a link or a Wi-Fi network, a strong password, a batch of UUIDs, or rows of test data. Passwords and UUIDs come from your browser’s own secure random generator, and everything is made on your device; nothing is uploaded.',
+    featured: ['qr-code', 'password-generator', 'uuid-generator'],
+    visual: 'generate',
+    layout: 'tall' as const,
+  },
   'image-tools': {
     group: 'Image',
     label: 'Image',

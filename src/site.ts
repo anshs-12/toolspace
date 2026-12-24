@@ -55,6 +55,7 @@ export type PageId =
   | 'audio-tools'
   | 'video-tools'
   | 'code-tools'
+  | 'generate-tools'
   | 'case-converter'
   | 'title-case'
   | 'word-counter'
@@ -204,7 +205,7 @@ export const PAGES: Page[] = [
     description: 'Play tic tac toe against a random stranger. See only their country flag, play again if you both agree, or go next. No names, chat or sign-up.',
     name: 'Tic tac toe',
     blurb: 'Play a round against a random stranger, no chat or account.',
-    lastmod: '2026-12-13',
+    lastmod: '2026-12-25',
     priority: 0.7,
   },
   {
@@ -260,7 +261,7 @@ export const PAGES: Page[] = [
     name: 'i18n JSON checker',
     blurb: 'Find missing keys across locale files and sync them.',
     priority: 0.8,
-    lastmod: '2026-11-27',
+    lastmod: '2026-12-25',
   },
   {
     id: 'json-to-csv',
@@ -271,7 +272,7 @@ export const PAGES: Page[] = [
     name: 'JSON to CSV',
     blurb: 'Turn a JSON array into a spreadsheet-ready CSV file.',
     priority: 0.8,
-    lastmod: '2026-11-26',
+    lastmod: '2026-12-25',
   },
   {
     id: 'csv-to-json',
@@ -548,7 +549,7 @@ export const PAGES: Page[] = [
     name: 'UUID generator',
     blurb: 'Generate UUIDs and GUIDs in bulk, v4 or v7.',
     priority: 0.7,
-    lastmod: '2026-11-21',
+    lastmod: '2026-12-25',
   },
   {
     id: 'hash-generator',
@@ -614,7 +615,7 @@ export const PAGES: Page[] = [
     name: 'Color palette generator',
     blurb: 'Build palettes from one color, copy as CSS.',
     priority: 0.7,
-    lastmod: '2026-11-04',
+    lastmod: '2026-12-25',
   },
   {
     id: 'contrast-checker',
@@ -647,7 +648,7 @@ export const PAGES: Page[] = [
     name: 'Image compressor',
     blurb: 'Shrink images without uploading them.',
     priority: 0.7,
-    lastmod: '2026-11-21',
+    lastmod: '2026-12-25',
   },
   {
     id: 'exif-remover',
@@ -669,7 +670,7 @@ export const PAGES: Page[] = [
     name: 'Image resizer',
     blurb: 'Resize images to exact dimensions.',
     priority: 0.7,
-    lastmod: '2026-11-14',
+    lastmod: '2026-12-25',
   },
   {
     id: 'favicon-generator',
@@ -680,7 +681,7 @@ export const PAGES: Page[] = [
     name: 'Favicon generator',
     blurb: 'Favicon.ico and app icons from one image.',
     priority: 0.7,
-    lastmod: '2026-11-04',
+    lastmod: '2026-12-25',
   },
   {
     id: 'svg-optimizer',
@@ -691,7 +692,7 @@ export const PAGES: Page[] = [
     name: 'SVG optimizer',
     blurb: 'Clean up and minify SVG files.',
     priority: 0.6,
-    lastmod: '2026-11-04',
+    lastmod: '2026-12-25',
   },
   {
     id: 'json-to-typescript',
@@ -878,7 +879,7 @@ export const PAGES: Page[] = [
     name: 'HTTP status codes',
     blurb: 'What each HTTP status code means.',
     priority: 0.6,
-    lastmod: '2026-11-21',
+    lastmod: '2026-12-25',
   },
   {
     id: 'subnet-calculator',
@@ -911,7 +912,7 @@ export const PAGES: Page[] = [
     name: 'Java beautifier',
     blurb: 'Format and indent Java code.',
     priority: 0.6,
-    lastmod: '2026-11-04',
+    lastmod: '2026-12-25',
   },
   {
     id: 'javascript-beautifier',
@@ -955,7 +956,7 @@ export const PAGES: Page[] = [
     name: 'Python formatter',
     blurb: 'Format Python in the Black style.',
     priority: 0.6,
-    lastmod: '2026-11-04',
+    lastmod: '2026-12-25',
   },
   {
     id: 'sql-formatter',
@@ -1527,7 +1528,7 @@ export const PAGES: Page[] = [
     name: 'JSON tools',
     blurb: 'Format, check and convert JSON without leaving the browser.',
     priority: 0.7,
-    lastmod: '2026-12-15',
+    lastmod: '2026-12-25',
   },
   {
     id: 'text-tools',
@@ -1538,7 +1539,7 @@ export const PAGES: Page[] = [
     name: 'Text tools',
     blurb: 'Count, clean and reshape text.',
     priority: 0.7,
-    lastmod: '2026-12-15',
+    lastmod: '2026-12-25',
   },
   {
     id: 'formatters-tools',
@@ -1549,7 +1550,7 @@ export const PAGES: Page[] = [
     name: 'Formatter tools',
     blurb: 'SQL, Python, JS, Java, HTML, CSS and XML, laid out consistently.',
     priority: 0.7,
-    lastmod: '2026-12-16',
+    lastmod: '2026-12-25',
   },
   {
     id: 'design-tools',
@@ -1560,7 +1561,7 @@ export const PAGES: Page[] = [
     name: 'Design tools',
     blurb: 'Colour conversion, gradients, palettes, contrast and sizing.',
     priority: 0.7,
-    lastmod: '2026-12-16',
+    lastmod: '2026-12-25',
   },
   {
     id: 'audio-tools',
@@ -1571,7 +1572,7 @@ export const PAGES: Page[] = [
     name: 'Audio tools',
     blurb: 'Trim, fade, normalise, respeed, convert to WAV and draw the waveform.',
     priority: 0.7,
-    lastmod: '2026-12-16',
+    lastmod: '2026-12-25',
   },
   {
     id: 'video-tools',
@@ -1582,7 +1583,7 @@ export const PAGES: Page[] = [
     name: 'Video tools',
     blurb: 'GIF, stills, a square sticker, and a trimmed or smaller copy.',
     priority: 0.7,
-    lastmod: '2026-12-16',
+    lastmod: '2026-12-25',
   },
   {
     id: 'code-tools',
@@ -1593,7 +1594,18 @@ export const PAGES: Page[] = [
     name: 'Code tools',
     blurb: 'Beautify code, test regexes, preview Markdown, cron and chmod.',
     priority: 0.7,
-    lastmod: '2026-12-16',
+    lastmod: '2026-12-25',
+  },
+  {
+    id: 'generate-tools',
+    path: '/generate-tools/',
+    title: 'Generate tools - QR codes, passwords, UUIDs | toolspace',
+    description:
+      'Make QR codes, strong passwords, UUIDs and test data in your browser. Passwords and IDs use its secure random generator, and nothing leaves the page.',
+    name: 'Generate tools',
+    blurb: 'QR codes, passwords, UUIDs and mock data, made on your device.',
+    priority: 0.85,
+    lastmod: '2026-12-25',
   },
   {
     id: 'encode-tools',
@@ -1604,7 +1616,7 @@ export const PAGES: Page[] = [
     name: 'Encoding tools',
     blurb: 'Base64, JWT, hashes and number bases.',
     priority: 0.7,
-    lastmod: '2026-12-15',
+    lastmod: '2026-12-25',
   },
   {
     id: 'web-tools',
@@ -1615,7 +1627,7 @@ export const PAGES: Page[] = [
     name: 'Web tools',
     blurb: 'Tags, crawler files and headers, for a site search engines read cleanly.',
     priority: 0.7,
-    lastmod: '2026-12-15',
+    lastmod: '2026-12-25',
   },
   {
     id: 'changelog',
@@ -1689,7 +1701,7 @@ export const PAGES: Page[] = [
     name: 'PDF tools',
     blurb: 'Every PDF tool, in one place.',
     priority: 0.8,
-    lastmod: '2026-12-15',
+    lastmod: '2026-12-25',
   },
   {
     id: 'image-tools',
@@ -1699,7 +1711,7 @@ export const PAGES: Page[] = [
     name: 'Image tools',
     blurb: 'Every image tool, in one place.',
     priority: 0.8,
-    lastmod: '2026-12-15',
+    lastmod: '2026-12-25',
   },
 ];
 

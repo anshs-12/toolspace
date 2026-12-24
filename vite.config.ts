@@ -13,6 +13,10 @@ import { markdownPath } from './src/lib/md/negotiate';
 import { TOOL_CONTENT } from './src/tools/content';
 import { DIFF_CONTENT } from './src/components/diffContent';
 import { GUIDE_META } from './src/guides/meta';
+import { SECTION_COPY } from './src/sections/copy';
+import { SECTION_LANDINGS, isSectionPage, sectionPathFor } from './src/sections/landings';
+import { GAME_FAQ } from './src/game/copy';
+import { groupOf, TOOL_GROUPS } from './src/toolGroups';
 
 /** The HTML file that serves a page: "/" → index.html, "/x/" → x/index.html. */
 const require_ = createRequire(import.meta.url);
@@ -103,14 +107,37 @@ const ORGANIZATION = {
   sameAs: [REPO_URL],
 };
 
-/** Home → page, for the breadcrumb search results show under the title. */
+/** Home → section → page, the same trail the page shows, for the breadcrumb under a search result. */
 function breadcrumb(page: Page): object {
+  const group = groupOf(page.id);
+  const section = sectionPathFor(group);
+  const trail = [
+    { name: 'toolspace', path: '/' },
+    ...(section && section !== page.path ? [{ name: PAGES.find((p) => p.path === section)!.name, path: section }] : []),
+    { name: page.name, path: page.path },
+  ];
   return {
     '@type': 'BreadcrumbList',
-    itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'toolspace', item: `${SITE_URL}/` },
-      { '@type': 'ListItem', position: 2, name: page.name, item: `${SITE_URL}${page.path}` },
-    ],
+    itemListElement: trail.map((step, i) => ({ '@type': 'ListItem', position: i + 1, name: step.name, item: `${SITE_URL}${step.path}` })),
+  };
+}
+
+/** A section page is a list of tools, not an app: a CollectionPage naming each one. */
+function collection(page: Page, group: string): object {
+  const ids = TOOL_GROUPS.find((g) => g.label === group)!.ids;
+  return {
+    '@type': 'CollectionPage',
+    name: page.name,
+    url: `${SITE_URL}${page.path}`,
+    description: page.description,
+    isPartOf: { '@type': 'WebSite', name: SITE_NAME, url: `${SITE_URL}/` },
+    mainEntity: {
+      '@type': 'ItemList',
+      itemListElement: ids.map((id, i) => {
+        const tool = PAGES.find((p) => p.id === id)!;
+        return { '@type': 'ListItem', position: i + 1, name: tool.name, url: `${SITE_URL}${tool.path}` };
+      }),
+    },
   };
 }
 
@@ -131,6 +158,8 @@ function structuredData(page: Page): HtmlTagDescriptor {
       publisher: ORGANIZATION,
       mainEntityOfPage: url,
     });
+  } else if (isSectionPage(page.id)) {
+    graph.push(collection(page, SECTION_LANDINGS[page.id].group));
   } else {
     const sources = isToolPage(page.id)
       ? TOOL_CONTENT[page.id].sources
@@ -154,7 +183,11 @@ function structuredData(page: Page): HtmlTagDescriptor {
     ? TOOL_CONTENT[page.id].faq
     : page.id === 'diff-checker' || page.id === 'json-diff'
       ? DIFF_CONTENT[page.id === 'json-diff' ? 'json' : 'text'].faq
-      : null;
+      : isSectionPage(page.id)
+        ? SECTION_COPY[page.id].faq
+        : page.id === 'tic-tac-toe'
+          ? GAME_FAQ
+          : null;
   if (faq) {
     graph.push({
       '@type': 'FAQPage',

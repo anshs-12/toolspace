@@ -114,8 +114,9 @@ import { cn } from '@/lib/utils';
 import { PixelGlyph } from '@/components/PixelGlyph';
 import { sectionPathFor } from '@/sections/landings';
 import { pageById, REPO_URL, type PageId } from '@/site';
+import { groupOf, TOOL_GROUPS, TOOL_ONLY_GROUPS, type ToolPageId } from '@/toolGroups';
 
-export type ToolPageId = Exclude<PageId, 'home' | 'pdf-tools' | 'image-tools' | 'web-tools' | 'json-tools' | 'text-tools' | 'encode-tools' | 'formatters-tools' | 'design-tools' | 'audio-tools' | 'video-tools' | 'code-tools'>;
+export { groupOf, TOOL_GROUPS, TOOL_ONLY_GROUPS, type ToolPageId };
 
 export const TOOL_ICONS: Record<ToolPageId, typeof Columns2> = {
   'tic-tac-toe': LayoutGrid,
@@ -246,25 +247,6 @@ export const TOOL_ICONS: Record<ToolPageId, typeof Columns2> = {
   contact: Mail,
 };
 
-export const TOOL_GROUPS: { label: string; ids: ToolPageId[] }[] = [
-  // Within each group, the most searched-for tool comes first
-  { label: 'Compare', ids: ['diff-checker', 'json-diff'] },
-  { label: 'JSON', ids: ['json-formatter', 'json-validator', 'i18n-json-checker', 'json-to-csv', 'csv-to-json', 'json-to-yaml', 'json-viewer', 'json-to-typescript', 'yaml-validator', 'jsonpath-tester'] },
-  { label: 'Encode', ids: ['base64', 'unix-timestamp', 'jwt-decoder', 'url-encoder', 'hash-generator', 'number-base-converter', 'html-entities'] },
-  { label: 'Text', ids: ['word-counter', 'case-converter', 'title-case', 'lorem-ipsum', 'line-cleaner', 'slug-generator', 'list-to-sql', 'email-extractor'] },
-  { label: 'Generate', ids: ['qr-code', 'password-generator', 'uuid-generator', 'mock-json'] },
-  { label: 'Design', ids: ['color-converter', 'css-gradient', 'color-palette', 'contrast-checker', 'aspect-ratio', 'px-to-rem'] },
-  { label: 'Image', ids: ['image-compressor', 'image-resizer', 'exif-remover', 'favicon-generator', 'svg-optimizer'] },
-  { label: 'Video', ids: ['video-to-gif', 'video-to-sticker', 'video-to-frames', 'trim-video', 'compress-video'] },
-  { label: 'Audio', ids: ['trim-audio', 'fade-audio', 'normalise-audio', 'audio-speed', 'audio-to-wav', 'audio-waveform'] },
-  { label: 'PDF', ids: ['merge-pdf', 'split-pdf', 'organize-pdf', 'delete-pdf-pages', 'add-page-numbers', 'header-footer-pdf', 'watermark-pdf', 'crop-pdf', 'resize-pdf', 'compress-pdf', 'grayscale-pdf', 'pdf-metadata', 'pdf-to-text', 'rotate-pdf', 'image-to-pdf', 'pdf-to-image', 'pdf-page-counter', 'sign-pdf', 'flatten-pdf', 'n-up-pdf', 'extract-images-pdf', 'fill-pdf-form', 'extract-pages', 'image-watermark', 'annotate-pdf', 'ocr-pdf', 'compare-pdf', 'remove-blank-pages', 'autocrop-pdf', 'pdf-to-markdown', 'add-form-field', 'split-pdf-bookmarks', 'resize-pdf-to-size', 'rotate-pages'] },
-  { label: 'Web', ids: ['meta-tag-generator', 'robots-txt', 'llms-txt', 'sitemap-xml', 'serp-preview', 'json-ld', 'utm-builder', 'ab-test', 'csp-builder', 'spf-dmarc', 'http-status', 'subnet-calculator', 'user-agent-parser'] },
-  { label: 'Business', ids: ['startup-metrics'] },
-  { label: 'Code', ids: ['code-beautifier', 'regex-tester', 'markdown-preview', 'latex-editor', 'cron-generator', 'chmod-calculator'] },
-  { label: 'Formatters', ids: ['sql-formatter', 'python-formatter', 'javascript-beautifier', 'java-beautifier', 'html-beautifier', 'css-beautifier', 'xml-formatter'] },
-  { label: 'Guides', ids: ['guide-compare-json', 'guide-json-to-csv', 'guide-compare-files', 'guide-json-errors', 'guide-pdf-tools', 'changelog'] },
-];
-
 /**
  * A color per category, for icons (sidebar, cards, palette). Full class names
  * so Tailwind keeps them; dark mode gets lighter text on a translucent tile.
@@ -305,14 +287,6 @@ export const GROUP_ICONS: Record<string, typeof Columns2> = {
   Formatters: AlignLeft,
   Guides: BookOpen,
 };
-
-/** The category a page belongs to, if any. */
-export function groupOf(id: PageId): string | undefined {
-  return TOOL_GROUPS.find((g) => g.ids.includes(id as ToolPageId))?.label;
-}
-
-/** Groups of tools (everything but the guides). */
-export const TOOL_ONLY_GROUPS = TOOL_GROUPS.filter((g) => g.label !== 'Guides');
 
 const SideLink: React.FC<{
   href: string;
@@ -628,6 +602,26 @@ export default function ToolShell({
   );
 }
 
+/**
+ * Questions and answers, on tool pages and section pages. Closed until asked for: the answers are here
+ * for whoever wants them, but they don't push the page down for everyone who came to use the tool.
+ */
+export function FaqList({ faq, className }: { faq: { q: string; a: string }[]; className?: string }) {
+  return (
+    <div className={cn('ruled', className)}>
+      {faq.map(({ q, a }) => (
+        <details key={q} className="group">
+          <summary className="flex cursor-pointer list-none items-center justify-between gap-3 py-4 text-[15px] font-semibold transition-colors marker:content-none hover:text-[var(--sky-ink)] [&::-webkit-details-marker]:hidden">
+            {q}
+            <ChevronDown className="size-4 shrink-0 text-muted-foreground transition-transform duration-200 group-open:rotate-180" aria-hidden="true" />
+          </summary>
+          <p className="max-w-[80ch] pb-4 text-[14px] leading-relaxed text-muted-foreground">{a}</p>
+        </details>
+      ))}
+    </div>
+  );
+}
+
 /** How-it-works steps and FAQ, compact, under a tool. */
 export function ToolGuide({
   steps,
@@ -718,19 +712,7 @@ export function ToolGuide({
         <div>
           <p className="kicker">FAQ</p>
           <h2 className="mt-2 text-[22px] font-bold tracking-[-0.03em]">Questions</h2>
-          {/* Closed until asked for: the answers are here for whoever wants them, but
-              they don't push the page down for everyone who just came to use the tool. */}
-          <div className="ruled mt-5">
-            {faq.map(({ q, a }) => (
-              <details key={q} className="group">
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-3 py-4 text-[15px] font-semibold transition-colors marker:content-none hover:text-[var(--sky-ink)] [&::-webkit-details-marker]:hidden">
-                  {q}
-                  <ChevronDown className="size-4 shrink-0 text-muted-foreground transition-transform duration-200 group-open:rotate-180" aria-hidden="true" />
-                </summary>
-                <p className="max-w-[80ch] pb-4 text-[14px] leading-relaxed text-muted-foreground">{a}</p>
-              </details>
-            ))}
-          </div>
+          <FaqList faq={faq} className="mt-5" />
         </div>
       </section>
       {sources && sources.length > 0 && (
