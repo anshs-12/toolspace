@@ -8,9 +8,12 @@ import { Button } from '@/components/ui/button';
 import { IconButton, StatusLine, downloadFile } from './shared';
 import ToolBar from './ToolBar';
 import PdfDrop from './pdfDrop';
+import { Choice } from './imageShared';
 import { useSaved } from './saved';
 import { useToolRun } from '@/lib/analytics';
-import { samplePdf } from './pdfSample';
+import { sampleScanPdf } from './pdfSample';
+
+const LIMITS = ['100 KB', '200 KB', '500 KB', '1 MB', '2 MB'];
 
 export default function ResizeToSizePdfTool() {
   const [file, setFile] = useState<File | null>(null);
@@ -41,6 +44,11 @@ export default function ResizeToSizePdfTool() {
   };
 
   const limit = parseSize(target);
+  /** Another limit makes the last result an answer to a different question. */
+  const aim = (next: string) => {
+    setTarget(next);
+    setResult(null);
+  };
   const reached = result && limit ? fits({ ...result.best, bytes: result.bytes.length }, limit) : false;
 
   const go = async () => {
@@ -64,7 +72,7 @@ export default function ResizeToSizePdfTool() {
       <ToolBar
         onExample={async () => {
           try {
-            await take(await samplePdf('sample.pdf', 3));
+            await take(await sampleScanPdf());
           } catch {
             toast.error('Couldn’t build the sample PDF');
           }
@@ -91,13 +99,14 @@ export default function ResizeToSizePdfTool() {
               Get it under
               <input
                 value={target}
-                onChange={(e) => setTarget(e.target.value)}
+                onChange={(e) => aim(e.target.value)}
                 aria-label="Target size"
                 placeholder="500 KB"
                 className="h-9 w-[140px] rounded-lg border bg-background px-2 text-center font-mono text-[14px] outline-none focus-visible:border-ring"
               />
             </label>
-            <Button size="sm" onClick={() => void go()} disabled={busy || !limit}>
+            <Choice label="Common limits" value={target} onChange={aim} options={LIMITS.map((value) => ({ value, label: value }))} disabled={busy} />
+            <Button size="sm" onClick={() => void go()} disabled={busy || !limit || !bytes || bytes.length <= limit}>
               Try it
             </Button>
             <Button
@@ -115,6 +124,8 @@ export default function ResizeToSizePdfTool() {
           <StatusLine tone={result && !reached ? 'warn' : 'muted'}>
             {busy
               ? 'Trying smaller settings until it fits…'
+              : limit && bytes && bytes.length <= limit
+                ? `This file is ${showSize(file.size)}, already under ${target}. Upload it as it is: nothing here would make it better.`
               : !limit
                 ? 'Type a size like 500 KB or 2 MB.'
                 : !result

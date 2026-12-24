@@ -114,7 +114,7 @@ export const SECTION_LANDINGS = {
     group: 'Image',
     label: 'Image',
     tagline: 'Compress, resize and convert images in the browser. No upload, no quality guesswork, no sign-up.',
-    featured: ['image-compressor', 'image-resizer', 'exif-remover'],
+    featured: ['image-compressor', 'image-to-size', 'image-resizer'],
     visual: 'pixels',
     /** Two small cards on top, one wide card underneath with the drawing beside the text. */
     layout: 'wide' as const,

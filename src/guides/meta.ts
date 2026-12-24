@@ -1,6 +1,6 @@
 /** Titles and dates of guides and other text pages, kept free of React so the build config can read them. */
 
-export type GuideId = 'guide-compare-json' | 'guide-json-to-csv' | 'guide-compare-files' | 'guide-json-errors' | 'guide-pdf-tools' | 'guide-safe-paste' | 'guide-redact-pdf' | 'changelog' | 'about' | 'contact' | 'mcp' | 'privacy' | 'terms';
+export type GuideId = 'guide-compare-json' | 'guide-json-to-csv' | 'guide-compare-files' | 'guide-json-errors' | 'guide-pdf-tools' | 'guide-safe-paste' | 'guide-redact-pdf' | 'guide-json-errors-list' | 'guide-upload-limits' | 'guide-diffchecker' | 'changelog' | 'about' | 'contact' | 'mcp' | 'privacy' | 'terms';
 
 export { CONTACT_EMAIL } from '../site';
 
@@ -44,6 +44,24 @@ export const GUIDE_META: Record<GuideId, { h1: string; lede: string; published: 
   'guide-redact-pdf': {
     h1: 'How to redact a PDF so the text cannot be recovered',
     lede: 'A black box drawn over a name hides it from your eyes and leaves it in the file. What real redaction does, how to check it, and the places a name hides besides the page.',
+    published: '2026-12-25',
+    kind: 'guide',
+  },
+  'guide-json-errors-list': {
+    h1: 'JSON.parse error messages, and what each one means',
+    lede: 'The exact words Chrome, Node and Safari use for broken JSON, what is really wrong each time, and the fix. Starting with the most common: Unexpected token <.',
+    published: '2026-12-25',
+    kind: 'guide',
+  },
+  'guide-upload-limits': {
+    h1: 'How to get a PDF or photo under 100 KB, 200 KB or 500 KB',
+    lede: 'Application forms reject files that are too big, often without saying what to do about it. How to get under the limit and stay readable, without sending your documents to another website first.',
+    published: '2026-12-25',
+    kind: 'guide',
+  },
+  'guide-diffchecker': {
+    h1: 'A free Diffchecker alternative, compared fairly',
+    lede: 'Which features are limited on the free Diffchecker plan, what toolspace does without a limit, and the jobs where Diffchecker is the better choice.',
     published: '2026-12-25',
     kind: 'guide',
   },

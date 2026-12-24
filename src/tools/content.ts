@@ -38,7 +38,7 @@ export interface WorkedExample {
   note?: string;
 }
 
-export type ToolId = Exclude<PageId, 'home' | 'diff-checker' | 'json-diff' | 'guide-compare-json' | 'guide-json-to-csv' | 'guide-compare-files' | 'guide-json-errors' | 'guide-pdf-tools' | 'guide-safe-paste' | 'guide-redact-pdf' | 'changelog' | 'about' | 'contact' | 'mcp' | 'privacy' | 'terms' | 'tic-tac-toe' | 'pdf-tools' | 'image-tools' | 'web-tools' | 'json-tools' | 'text-tools' | 'encode-tools' | 'formatters-tools' | 'design-tools' | 'audio-tools' | 'video-tools' | 'code-tools' | 'generate-tools'>;
+export type ToolId = Exclude<PageId, 'home' | 'diff-checker' | 'json-diff' | 'guide-compare-json' | 'guide-json-to-csv' | 'guide-compare-files' | 'guide-json-errors' | 'guide-pdf-tools' | 'guide-safe-paste' | 'guide-redact-pdf' | 'guide-json-errors-list' | 'guide-upload-limits' | 'guide-diffchecker' | 'changelog' | 'about' | 'contact' | 'mcp' | 'privacy' | 'terms' | 'tic-tac-toe' | 'pdf-tools' | 'image-tools' | 'web-tools' | 'json-tools' | 'text-tools' | 'encode-tools' | 'formatters-tools' | 'design-tools' | 'audio-tools' | 'video-tools' | 'code-tools' | 'generate-tools'>;
 
 export const TOOL_CONTENT: Record<ToolId, ToolContent> = {
   ...NEW_TOOL_CONTENT,
@@ -110,7 +110,7 @@ export const TOOL_CONTENT: Record<ToolId, ToolContent> = {
       { title: 'RFC 8259: The JSON Data Interchange Format', url: 'https://datatracker.ietf.org/doc/html/rfc8259', about: 'the JSON standard, which defines what valid JSON is' },
       { title: 'JSON.parse() on MDN', url: 'https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/parse', about: 'the browser parser that applies the same rules' },
     ],
-    related: ['json-formatter', 'yaml-validator', 'json-viewer', 'json-diff', 'guide-json-errors'],
+    related: ['guide-json-errors-list', 'json-formatter', 'yaml-validator', 'json-viewer', 'json-diff', 'guide-json-errors'],
   },
   'json-to-csv': {
     h1: 'JSON to CSV converter',

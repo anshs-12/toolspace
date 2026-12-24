@@ -2,7 +2,7 @@
  * Markdown from the site's own static markup: the guides, about and contact
  * pages are written as JSX, rendered with renderToStaticMarkup, and converted
  * here. It handles the elements those pages use (headings, paragraphs, lists,
- * links, code, emphasis, details/summary); controls (buttons, SVG icons) are
+ * links, code, emphasis, tables, details/summary); controls (buttons, SVG icons) are
  * left out because they do nothing in a text version.
  */
 import { absoluteUrl, codeBlock, escapeText, inlineCode } from './format';
@@ -136,6 +136,21 @@ function block(n: Node, depth: number): string[] {
         return `${marker} ${first.replace(/\n/g, `\n${indent}`)}${more}`;
       });
       return lines.length ? [lines.join('\n')] : [];
+    }
+    case 'table': {
+      const rows: Node[] = [];
+      const find = (node: Node) => {
+        for (const c of node.children) if (typeof c !== 'string') c.tag === 'tr' ? rows.push(c) : find(c);
+      };
+      find(n);
+      // A "|" would end the cell, and a cell is one line
+      const line = (cells: string[]) => `| ${cells.join(' | ')} |`;
+      const lines = rows.map((row) =>
+        line(row.children.filter((c): c is Node => typeof c !== 'string').map((cell) => inline(cell.children).trim().replace(/\s*\n\s*/g, ' ').replace(/\|/g, '\\|'))),
+      );
+      if (!lines.length) return [];
+      const width = rows[0]!.children.filter((c) => typeof c !== 'string').length;
+      return [[lines[0], line(Array<string>(width).fill('---')), ...lines.slice(1)].join('\n')];
     }
     case 'blockquote':
       return blockList(n.children, depth).map((b) => b.replace(/^/gm, '> '));

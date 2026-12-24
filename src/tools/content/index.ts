@@ -20,6 +20,7 @@ import color_palette from './color-palette';
 import contrast_checker from './contrast-checker';
 import aspect_ratio from './aspect-ratio';
 import image_compressor from './image-compressor';
+import image_to_size from './image-to-size';
 import image_resizer from './image-resizer';
 import favicon_generator from './favicon-generator';
 import svg_optimizer from './svg-optimizer';
@@ -113,6 +114,7 @@ export const NEW_TOOL_CONTENT = {
   'contrast-checker': contrast_checker,
   'aspect-ratio': aspect_ratio,
   'image-compressor': image_compressor,
+  'image-to-size': image_to_size,
   'image-resizer': image_resizer,
   'favicon-generator': favicon_generator,
   'svg-optimizer': svg_optimizer,

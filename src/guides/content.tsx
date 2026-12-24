@@ -17,6 +17,34 @@ export interface Guide {
 const Code: React.FC<{ children: string }> = ({ children }) => <pre>{children}</pre>;
 
 
+/** Broken text, then what Chrome 159 and Safari 27.2 really say about it (a test checks the Chrome wording against V8). */
+export const JSON_MESSAGES: [wrote: string, chrome: string, safari: string, fix: string][] = [
+  ['{"a": 1,}', 'Expected double-quoted property name in JSON at position 8', 'Property name must be a string literal', 'Remove the comma before }.'],
+  ['[1, 2,]', 'Unexpected token \']\', "[1, 2,]" is not valid JSON', 'Unexpected comma at the end of array expression', 'Remove the comma before ].'],
+  ["{'a': 1}", "Expected property name or '}' in JSON at position 1", "Single quotes (') are not allowed in JSON", 'Use double quotes.'],
+  ['{a: 1}', "Expected property name or '}' in JSON at position 1", "Expected '}'", 'Put the key in double quotes.'],
+  ['{"a": 1 "b": 2}', "Expected ',' or '}' after property value in JSON at position 8", "Expected '}'", 'Add the missing comma.'],
+  ['{"a":1}{"b":2}', 'Unexpected non-whitespace character after JSON at position 7', 'Unable to parse JSON string', 'Two documents in one. Parse each line on its own, or put them in an array.'],
+  ['{"p": "C:\\dir"}', 'Bad escaped character in JSON at position 10', 'Invalid escape character d', 'Double the backslash.'],
+  ['{"a": "hel', 'Unterminated string in JSON at position 10', 'Unterminated string', 'A closing quote is missing, or the text was cut off.'],
+  ['{"a": NaN}', 'Unexpected token \'N\', "{"a": NaN}" is not valid JSON', 'Unexpected identifier "NaN"', 'Use null. JSON has no NaN.'],
+  ['{"a": 01}', 'Unexpected number in JSON at position 7', "Expected '}'", 'Drop the leading zero, or make it a string.'],
+];
+
+/** From diffchecker.com/pricing on 25 December 2026, beside what the diff checker here does. */
+const DIFF_FEATURES: [feature: string, theirs: string, ours: string][] = [
+  ['Side-by-side view', 'Included', 'Included'],
+  ['Unified view', '5 tries a month', 'Included'],
+  ['Character-level differences', '10 tries a month', 'Included'],
+  ['Hide whitespace changes', '5 tries a month', 'Included'],
+  ['Ignore lines by your own rules', '5 tries a month', 'Included'],
+  ['Syntax highlighting', '5 tries a month', 'Included'],
+  ['Hide unchanged lines', '5 tries a month', 'Included'],
+  ['Merge changes', '10 tries a month', 'Included'],
+  ['Export as PDF', '5 tries a month', 'Included, through the print dialog'],
+  ['AI summary of changes', '5 full summaries a month', 'Not available'],
+];
+
 /**
  * The PDF hub page: every PDF tool in one place, grouped by the job the reader
  * has. Entries are page ids so names, paths and one-line blurbs stay the ones
@@ -811,6 +839,276 @@ df.to_csv("data.csv", index=False, encoding="utf-8-sig")`}</Code>
           The length of the bar hints at the length of the word, and the sentence around it can give away the rest: “the CEO,
           ████, said” hides nothing. Cover a little more than the word itself, take out titles and dates that point to one
           person, and check that the same name is not still on another page.
+        </p>
+      </>
+    ),
+  },
+  'guide-json-errors-list': {
+    ...GUIDE_META['guide-json-errors-list'],
+    body: (
+      <>
+        <p>
+          Every message below was produced by giving the same broken text to <code>JSON.parse</code> in Chrome 159 and Safari
+          27.2. Node, Edge and other Chromium browsers use the same engine as Chrome, so they word it the same way, though
+          older versions say less.
+        </p>
+
+        <h2>Unexpected token '&lt;', "&lt;!DOCTYPE "... is not valid JSON</h2>
+        <p>
+          <strong>You asked for JSON and got a web page.</strong> The <code>&lt;</code> is the first character of an HTML
+          document. Your JSON is not broken; the wrong thing came back. Usually it is one of these:
+        </p>
+        <ul>
+          <li>The address is wrong, and the server answered with its “not found” page or the app’s own start page.</li>
+          <li>You are signed out, and the request was sent on to a login page.</li>
+          <li>The server crashed and sent its error page.</li>
+          <li>In development, the request went to the front-end server instead of the API.</li>
+        </ul>
+        <p>Look at what came back before parsing it:</p>
+        <Code>{`const res = await fetch('/api/user');
+const body = await res.text();
+if (!res.ok || !res.headers.get('content-type')?.includes('json')) {
+  throw new Error(\`Expected JSON, got \${res.status}: \${body.slice(0, 200)}\`);
+}
+const user = JSON.parse(body);`}</Code>
+        <p>The first 200 characters nearly always name the culprit. Safari says “Unrecognized token '&lt;'” for the same thing.</p>
+
+        <h2>Unexpected end of JSON input</h2>
+        <p>
+          <strong>The text stopped too early, or there was none.</strong> An empty response is the most common cause: a 204
+          answer, a request that failed, or an empty file. If the text is only cut off, the download or the copy was
+          incomplete. Safari says “Unexpected EOF”.
+        </p>
+
+        <h2>"[object Object]" is not valid JSON</h2>
+        <p>
+          <strong>It was already an object.</strong> <code>JSON.parse</code> turned it into the words “[object Object]” and
+          tried to read those. Remove the extra <code>JSON.parse</code>: <code>await res.json()</code> has already done it. The
+          same happens when an object is put into <code>localStorage</code> without <code>JSON.stringify</code>.
+        </p>
+
+        <h2>"undefined" is not valid JSON</h2>
+        <p>
+          <strong>The variable was empty.</strong> A misspelt property, or a value that had not arrived yet. A missing{' '}
+          <code>localStorage</code> key gives <code>null</code>, which parses without an error, so look elsewhere.
+        </p>
+
+        <h2>The rest, side by side</h2>
+        <div className="table-box" tabIndex={0} role="region" aria-label="JSON error messages by browser">
+          <table>
+            <thead>
+              <tr>
+                <th>What you wrote</th>
+                <th>Chrome, Edge, Node</th>
+                <th>Safari</th>
+                <th>Fix</th>
+              </tr>
+            </thead>
+            <tbody>
+              {JSON_MESSAGES.map(([wrote, chrome, safari, fix]) => (
+                <tr key={wrote}>
+                  <td>
+                    <code>{wrote}</code>
+                  </td>
+                  <td>{chrome}</td>
+                  <td>{safari}</td>
+                  <td>{fix}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        <h2>What “position 8” means</h2>
+        <p>
+          It counts characters from the start, and the first one is 0. Newer versions add the line and column, which start at 1.
+          The position is where the parser gave up, not where the mistake is: for a trailing comma it points at the bracket after
+          the comma. Look just before it.
+        </p>
+        <p>
+          For a long file, let a validator take you there. This one shows the line, says what it expected and works on your own
+          machine, so an API response with customer data in it stays with you:
+        </p>
+        <ToolLink id="json-validator" />
+        <p>
+          For what JSON allows and why, see <a href={pageById('guide-json-errors').path}>how to fix invalid JSON</a>.
+        </p>
+      </>
+    ),
+  },
+  'guide-upload-limits': {
+    ...GUIDE_META['guide-upload-limits'],
+    body: (
+      <>
+        <p>
+          For a photo or a signature, use a tool that aims at a size and saves a JPG. For a scanned PDF, lower the resolution of
+          its pages. For a PDF made from a document, export it again instead of compressing it. Which one you have decides
+          everything, so start there.
+        </p>
+
+        <h2>A photo or a signature</h2>
+        <ol>
+          <li>Crop to what the form asks for. A face against a wall needs far fewer kilobytes than the whole room.</li>
+          <li>If the form gives exact pixels, resize to them.</li>
+          <li>Set the limit and save as JPG.</li>
+        </ol>
+        <ToolLink id="image-to-size" />
+        <p>
+          As a guide, our detailed 2400 × 1600 test photo came out at 1653 × 1102 pixels for 100 KB, 1169 × 779 for 50 KB and 739
+          × 493 for 20 KB, which is still plenty for a passport-style photo.
+        </p>
+
+        <h2>A scanned PDF</h2>
+        <p>
+          A scan is a photo of each page, usually at a far higher resolution than anyone needs to read it. Drawing the pages
+          again at a lower one is what makes it small. A two-page test scan of 1.3 MB became:
+        </p>
+        <div className="table-box" tabIndex={0} role="region" aria-label="A scan at different limits">
+          <table>
+            <thead>
+              <tr>
+                <th>Limit</th>
+                <th>Result</th>
+                <th>Page resolution</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>1 MB</td>
+                <td>909 KB</td>
+                <td>200 dpi, close to the original</td>
+              </tr>
+              <tr>
+                <td>500 KB</td>
+                <td>464 KB</td>
+                <td>150 dpi, fine for reading and printing</td>
+              </tr>
+              <tr>
+                <td>200 KB</td>
+                <td>116 KB</td>
+                <td>120 dpi, softer, normal print still readable</td>
+              </tr>
+              <tr>
+                <td>100 KB</td>
+                <td>61 KB</td>
+                <td>100 dpi, check the small print</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <ToolLink id="resize-pdf-to-size" />
+        <p>
+          More pages mean fewer kilobytes for each. If ten pages will not fit under 200 KB, send only the ones the form asks for:{' '}
+          <ToolLink id="extract-pages">extract the pages</ToolLink> first.
+        </p>
+
+        <h2>A PDF made from a document</h2>
+        <p>
+          If you can select the text, the page is already compact, and turning it into a picture often makes the file bigger. When
+          such a file is heavy, pictures inside it are the reason. Go back to the document, make the pictures smaller and export it
+          again. In Word, “Minimum size” in the PDF save options does this for you.
+        </p>
+
+        <h2>Before you upload</h2>
+        <ul>
+          <li>Open the file and read the smallest print on it. If you cannot, neither can the person checking it.</li>
+          <li>Check the type. A form that wants JPG refuses a PNG, whatever its name says.</li>
+          <li>Keep the original. You will need it for the next form with a different limit.</li>
+          <li>
+            Many online compressors upload your file to do the work. For an ID card, a bank statement or a medical report, use one
+            that does not. <a href={pageById('guide-safe-paste').path}>Here is how to tell</a>.
+          </li>
+        </ul>
+      </>
+    ),
+  },
+  'guide-diffchecker': {
+    ...GUIDE_META['guide-diffchecker'],
+    body: (
+      <>
+        <p>
+          We make toolspace, so read this knowing that. The Diffchecker details come from its own{' '}
+          <a href="https://www.diffchecker.com/pricing/" target="_blank" rel="noopener noreferrer">
+            pricing page
+          </a>{' '}
+          on 25 December 2026, and may have changed since.
+        </p>
+        <p>
+          In short: to compare text, code or JSON, toolspace gives you without a limit what Diffchecker’s free plan gives you a few
+          times a month. To compare Word files, spreadsheets or whole folders, use Diffchecker.
+        </p>
+
+        <h2>Text comparison, free plan against free tool</h2>
+        <div className="table-box" tabIndex={0} role="region" aria-label="Diffchecker free plan and toolspace">
+          <table>
+            <thead>
+              <tr>
+                <th>Feature</th>
+                <th>Diffchecker, free plan</th>
+                <th>toolspace</th>
+              </tr>
+            </thead>
+            <tbody>
+              {DIFF_FEATURES.map(([feature, theirs, ours]) => (
+                <tr key={feature}>
+                  <td>{feature}</td>
+                  <td>{theirs}</td>
+                  <td>{ours}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p>
+          Diffchecker’s Pro + Desktop plan removes those limits for $15 per user a month. toolspace has no paid plan and no account.
+        </p>
+
+        <h2>Where your text goes</h2>
+        <p>
+          On toolspace the comparison runs in your browser tab, and it keeps working with the network off. A share link carries both
+          texts inside the link, after the #, a part browsers do not send to a server. Diffchecker saves shared comparisons on its
+          site, and recommends its paid desktop app when files must not leave your computer.
+        </p>
+
+        <h2>Choose Diffchecker when you need</h2>
+        <ul>
+          <li>Word, PowerPoint or Excel files compared as documents, or a redline with tracked changes.</li>
+          <li>Two folders compared at once.</li>
+          <li>Two images compared.</li>
+          <li>A saved comparison that a colleague can comment on.</li>
+          <li>An AI summary of the changes, or support and single sign-on for a company.</li>
+        </ul>
+
+        <h2>Choose toolspace when you need</h2>
+        <ul>
+          <li>Text, code or config files compared often, with every option on.</li>
+          <li>
+            JSON compared by meaning, with keys sorted first: the <ToolLink id="json-diff">JSON diff</ToolLink>.
+          </li>
+          <li>
+            A <code>.patch</code> file that <code>git apply</code> accepts.
+          </li>
+          <li>
+            Code you can read:{' '}
+            <a href={REPO_URL} target="_blank" rel="noopener noreferrer">
+              it is open source
+            </a>
+            .
+          </li>
+        </ul>
+        <ToolLink id="diff-checker" />
+
+        <h2>If you would rather install something</h2>
+        <p>
+          <a href="https://winmerge.org/" target="_blank" rel="noopener noreferrer">
+            WinMerge
+          </a>{' '}
+          on Windows and{' '}
+          <a href="https://meldmerge.org/" target="_blank" rel="noopener noreferrer">
+            Meld
+          </a>{' '}
+          on Linux are free, open source, work offline and compare folders. If the files are in git, <code>git diff</code> is already
+          on your machine.
         </p>
       </>
     ),

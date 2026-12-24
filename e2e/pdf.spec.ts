@@ -808,10 +808,14 @@ test('fit a size limit stops at the first setting that fits', async ({ page }) =
   const outgoing = trackOutgoing(page);
 
   await page.getByRole('button', { name: 'Load example' }).click();
-  await expect(page.getByTestId('target-source')).toContainText('3 pages');
+  await expect(page.getByTestId('target-source')).toContainText('2 pages');
   await page.getByLabel('Target size').fill('200 KB');
   await page.getByRole('button', { name: 'Try it' }).click();
-  await expect(page.getByText(/Fits: .* became .* at \d+ dpi|Even the smallest setting/)).toBeVisible({ timeout: 90_000 });
+  await expect(page.getByText(/Fits: .* became .* at \d+ dpi/)).toBeVisible({ timeout: 90_000 });
+  // The example is 1.3 MB, so at 2 MB there is nothing to do
+  await page.getByRole('radio', { name: '2 MB' }).click();
+  await expect(page.getByText(/already under 2 MB/)).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Try it' })).toBeDisabled();
 
   expect(outgoing.filter((r) => !r.includes('api.github.com') && !r.includes('/node_modules/'))).toEqual([]);
   expect(errors).toEqual([]);

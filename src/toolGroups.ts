@@ -14,7 +14,7 @@ export const TOOL_GROUPS: { label: string; ids: ToolPageId[] }[] = [
   { label: 'Text', ids: ['word-counter', 'case-converter', 'title-case', 'lorem-ipsum', 'line-cleaner', 'slug-generator', 'list-to-sql', 'email-extractor'] },
   { label: 'Generate', ids: ['qr-code', 'password-generator', 'uuid-generator', 'mock-json'] },
   { label: 'Design', ids: ['color-converter', 'css-gradient', 'color-palette', 'contrast-checker', 'aspect-ratio', 'px-to-rem'] },
-  { label: 'Image', ids: ['image-compressor', 'image-resizer', 'exif-remover', 'favicon-generator', 'svg-optimizer'] },
+  { label: 'Image', ids: ['image-compressor', 'image-to-size', 'image-resizer', 'exif-remover', 'favicon-generator', 'svg-optimizer'] },
   { label: 'Video', ids: ['video-to-gif', 'video-to-sticker', 'video-to-frames', 'trim-video', 'compress-video'] },
   { label: 'Audio', ids: ['trim-audio', 'fade-audio', 'normalise-audio', 'audio-speed', 'audio-to-wav', 'audio-waveform'] },
   { label: 'PDF', ids: ['merge-pdf', 'split-pdf', 'organize-pdf', 'delete-pdf-pages', 'add-page-numbers', 'header-footer-pdf', 'watermark-pdf', 'redact-pdf', 'crop-pdf', 'resize-pdf', 'compress-pdf', 'grayscale-pdf', 'pdf-metadata', 'pdf-to-text', 'rotate-pdf', 'image-to-pdf', 'pdf-to-image', 'pdf-page-counter', 'sign-pdf', 'flatten-pdf', 'n-up-pdf', 'extract-images-pdf', 'fill-pdf-form', 'extract-pages', 'image-watermark', 'annotate-pdf', 'ocr-pdf', 'compare-pdf', 'remove-blank-pages', 'autocrop-pdf', 'pdf-to-markdown', 'add-form-field', 'split-pdf-bookmarks', 'resize-pdf-to-size', 'rotate-pages'] },
@@ -22,7 +22,7 @@ export const TOOL_GROUPS: { label: string; ids: ToolPageId[] }[] = [
   { label: 'Business', ids: ['startup-metrics'] },
   { label: 'Code', ids: ['code-beautifier', 'regex-tester', 'markdown-preview', 'latex-editor', 'cron-generator', 'chmod-calculator'] },
   { label: 'Formatters', ids: ['sql-formatter', 'python-formatter', 'javascript-beautifier', 'java-beautifier', 'html-beautifier', 'css-beautifier', 'xml-formatter'] },
-  { label: 'Guides', ids: ['guide-compare-json', 'guide-json-to-csv', 'guide-compare-files', 'guide-json-errors', 'guide-pdf-tools', 'guide-safe-paste', 'guide-redact-pdf', 'changelog'] },
+  { label: 'Guides', ids: ['guide-compare-json', 'guide-json-to-csv', 'guide-compare-files', 'guide-json-errors', 'guide-pdf-tools', 'guide-safe-paste', 'guide-redact-pdf', 'guide-json-errors-list', 'guide-upload-limits', 'guide-diffchecker', 'changelog'] },
 ];
 
 /** The category a page belongs to, if any. */

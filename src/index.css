@@ -1319,6 +1319,39 @@
     margin-top: 0.35em;
   }
 
+  /* Wide tables scroll inside their own box, so a phone page never moves sideways */
+  .guide .table-box {
+    margin: 1.2em 0;
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--bg-elev);
+  }
+
+  .guide table {
+    width: 100%;
+    min-width: 560px;
+    border-collapse: collapse;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  .guide th,
+  .guide td {
+    padding: 10px 14px;
+    text-align: left;
+    vertical-align: top;
+  }
+
+  .guide th {
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .guide tbody tr {
+    border-top: 1px solid var(--border);
+  }
+
   .guide details {
     margin: 0.6em 0;
     border: 1px solid var(--border);

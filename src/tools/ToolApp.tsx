@@ -90,6 +90,7 @@ const TOOL_LOADERS = {
   'contrast-checker': () => import('./ContrastTool'),
   'aspect-ratio': () => import('./AspectRatioTool'),
   'image-compressor': () => import('./ImageCompressTool'),
+  'image-to-size': () => import('./ImageToSizeTool'),
   'image-resizer': () => import('./ImageResizeTool'),
   'favicon-generator': () => import('./FaviconTool'),
   'svg-optimizer': () => import('./SvgTool'),

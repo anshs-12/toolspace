@@ -47,6 +47,9 @@ export type PageId =
   | 'guide-pdf-tools'
   | 'guide-safe-paste'
   | 'guide-redact-pdf'
+  | 'guide-json-errors-list'
+  | 'guide-upload-limits'
+  | 'guide-diffchecker'
   | 'changelog'
   | 'web-tools'
   | 'json-tools'
@@ -79,6 +82,7 @@ export type PageId =
   | 'contrast-checker'
   | 'aspect-ratio'
   | 'image-compressor'
+  | 'image-to-size'
   | 'image-resizer'
   | 'favicon-generator'
   | 'svg-optimizer'
@@ -443,6 +447,39 @@ export const PAGES: Page[] = [
     lastmod: '2026-12-25',
   },
   {
+    id: 'guide-json-errors-list',
+    path: '/guides/json-parse-errors/',
+    title: 'JSON.parse error messages and what they mean',
+    description:
+      'Unexpected token <, Unexpected end of JSON input and the rest: the exact Chrome, Node and Safari messages, what causes each one, and the fix.',
+    name: 'JSON error messages',
+    blurb: 'What each JSON.parse error means.',
+    priority: 0.7,
+    lastmod: '2026-12-25',
+  },
+  {
+    id: 'guide-upload-limits',
+    path: '/guides/file-under-size-limit/',
+    title: 'Get a PDF or photo under 100 KB, 200 KB or 500 KB',
+    description:
+      'How to fit a PDF, photo or signature under the size limit of an online form and keep it readable, without uploading it to another website first.',
+    name: 'Files under a size limit',
+    blurb: 'Fit a form upload limit, still readable.',
+    priority: 0.7,
+    lastmod: '2026-12-25',
+  },
+  {
+    id: 'guide-diffchecker',
+    path: '/guides/diffchecker-alternative/',
+    title: 'Free Diffchecker alternative, compared fairly',
+    description:
+      'What the free Diffchecker plan limits per month, what toolspace does without limits or uploads, and when Diffchecker is the better choice.',
+    name: 'Diffchecker alternative',
+    blurb: 'The limits, the differences, who wins when.',
+    priority: 0.7,
+    lastmod: '2026-12-25',
+  },
+  {
     id: 'case-converter',
     path: '/case-converter/',
     title: 'Case converter - upper, lower, camelCase, more | toolspace',
@@ -685,6 +722,17 @@ export const PAGES: Page[] = [
     blurb: 'Remove photo metadata and GPS without uploading.',
     priority: 0.7,
     lastmod: '2026-12-04',
+  },
+  {
+    id: 'image-to-size',
+    path: '/compress-image-to-size/',
+    title: 'Compress image to 20 KB, 50 KB or 100 KB | toolspace',
+    description:
+      'Type a limit like 50 KB and get the best-looking JPG or WebP that fits it, for forms and upload limits. Runs in your browser; no upload, no sign-up.',
+    name: 'Image to a size limit',
+    blurb: 'Get a photo under 50 KB or any limit.',
+    priority: 0.9,
+    lastmod: '2026-12-25',
   },
   {
     id: 'image-resizer',
@@ -1756,6 +1804,10 @@ export const TOOL_PAGES = PAGES.filter((p) => p.id !== 'home');
 /** Search words per page, for the command palette. */
 export const KEYWORDS: Partial<Record<PageId, string[]>> = {
   'guide-pdf-tools': ['pdf tools', 'free pdf tools', 'online pdf tools', 'all pdf tools', 'pdf tools list'],
+  'image-to-size': ['compress image to 50kb', 'compress image to 20kb', 'compress jpeg to 100kb', 'reduce photo size in kb', 'photo and signature size for form', 'image size limit'],
+  'guide-json-errors-list': ['unexpected token in json', 'unexpected end of json input', 'json parse error', 'is not valid json', 'doctype is not valid json'],
+  'guide-upload-limits': ['compress pdf to 200kb', 'compress pdf to 100kb', 'reduce file size for upload', 'file too large'],
+  'guide-diffchecker': ['diffchecker alternative', 'diffchecker free', 'diffchecker vs toolspace'],
   'guide-safe-paste': ['is it safe to use online json formatter', 'online json formatter security', 'json formatter without upload', 'safe json formatter', 'paste api key online'],
   'guide-redact-pdf': ['how to redact a pdf', 'black out text in pdf permanently', 'can redacted pdf be unredacted', 'remove hidden text from pdf'],
   'home': [

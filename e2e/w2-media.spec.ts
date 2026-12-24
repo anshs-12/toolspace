@@ -1,3 +1,4 @@
+import { statSync } from 'node:fs';
 import { deflateSync } from 'node:zlib';
 import { expect, test, type Page } from '@playwright/test';
 import { trackErrors, trackOutgoing } from './helpers';
@@ -135,6 +136,25 @@ test('image compressor re-encodes an uploaded PNG', async ({ page }) => {
   await expect(page.getByTestId('compressed-item')).toHaveCount(2);
   await expect(page.getByTestId('compressed-item').nth(1)).toContainText('1600 × 1000');
   await expect(page.getByRole('button', { name: 'Download all' })).toBeEnabled();
+  await clean(g);
+});
+
+test('an image comes out under the limit typed, and never over it', async ({ page }) => {
+  const g = await open(page, '/compress-image-to-size/');
+  await page.getByRole('button', { name: 'Load example' }).click();
+  const result = page.getByTestId('fit-result');
+  for (const [limit, bytes] of [['20 KB', 20_000], ['100 KB', 100_000]] as const) {
+    await page.getByRole('radio', { name: limit }).click();
+    await expect.poll(async () => Number(await result.getAttribute('data-bytes')), { timeout: 20_000 }).toBeLessThanOrEqual(bytes);
+    await expect.poll(async () => Number(await result.getAttribute('data-bytes')), { timeout: 20_000 }).toBeGreaterThan(bytes * 0.6);
+  }
+  const download = page.waitForEvent('download');
+  await page.getByRole('button', { name: 'Save image' }).click();
+  const file = await download;
+  expect(file.suggestedFilename()).toBe('photo-example-100kb.jpg');
+  expect(statSync((await file.path())!).size).toBeLessThanOrEqual(100_000);
+  await page.getByLabel('Size limit').fill('5 MB');
+  await expect(result).toContainText('left exactly as it is');
   await clean(g);
 });
 
