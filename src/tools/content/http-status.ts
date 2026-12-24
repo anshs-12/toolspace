@@ -16,6 +16,14 @@ const content: ToolContent = {
     { q: 'Can I download the whole list?', a: 'Yes. CSV downloads every code with its meaning, when to use it and the document that defines it, ready for a spreadsheet. JSON downloads the same fields as JSON. Both files are built in your browser, so nothing is uploaded.' },
     { q: 'Is 418 a real status code?', a: '418 I’m a teapot came from an April Fools’ joke RFC in 1998. It was never a real HTTP code, but RFC 9110 reserves the number so it isn’t reused.' },
   ],
+  example: {
+    intro: 'Typing a number finds codes by how they start, so 42 lists every 42x code. Words search the names and explanations: “rate limit” finds 429.',
+    inputLabel: 'search',
+    input: '42',
+    outputLabel: 'codes found',
+    output: "421 Misdirected Request\n422 Unprocessable Content\n423 Locked\n424 Failed Dependency\n425 Too Early\n426 Upgrade Required\n428 Precondition Required\n429 Too Many Requests",
+    note: '427 is missing because it was never assigned.',
+  },
   mistakes: [
     { title: '200 with an error message', body: 'Sending 200 OK with {"error": "not found"} in the body hides failures from clients, caches and monitoring. Use the matching 4xx or 5xx code.' },
     { title: '404 for “not logged in”', body: 'Use 401 when credentials are missing, so clients know to authenticate. 404 is fine for hiding a resource someone may not know exists.' },

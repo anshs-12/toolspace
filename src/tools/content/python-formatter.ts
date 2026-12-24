@@ -14,6 +14,14 @@ const content: ToolContent = {
     { q: 'Why is a line still longer than the limit?', a: 'Like Black, Ruff doesn’t split long strings or comments, and a single long name can’t be broken. Those lines stay over the limit.' },
     { q: 'Which Python syntax is supported?', a: 'Current Python 3: type hints, f-strings, async and await, decorators, dataclasses, match statements and the walrus operator.' },
   ],
+  example: {
+    intro: 'Two-space indentation, single quotes and cramped operators, formatted with the default 4 spaces, double quotes and a line length of 80.',
+    inputLabel: 'python',
+    input: "def total(items,tax = 0.2):\n  subtotal=sum(i['price']*i['qty'] for i in items)\n  if subtotal>100 : return {'subtotal':subtotal,'shipping':0,'tax':subtotal*tax}\n  return {'subtotal':subtotal,'shipping':5,}\n",
+    outputLabel: 'formatted',
+    output: "def total(items, tax=0.2):\n    subtotal = sum(i[\"price\"] * i[\"qty\"] for i in items)\n    if subtotal > 100:\n        return {\"subtotal\": subtotal, \"shipping\": 0, \"tax\": subtotal * tax}\n    return {\n        \"subtotal\": subtotal,\n        \"shipping\": 5,\n    }\n",
+    note: 'The last dict is split over lines because it ended with a comma, the “magic trailing comma”. The one above it had none, so it stays on one line.',
+  },
   mistakes: [
     { title: 'Pasting from an interactive session', body: 'Lines starting with >>> or In [1]: aren’t Python. Remove the prompts and the printed output first.' },
     { title: 'Mixing tabs and spaces', body: 'Python rejects indentation that mixes the two inconsistently, so the formatter reports it as an error. Re-indent the block, then format.' },

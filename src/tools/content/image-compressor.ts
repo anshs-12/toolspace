@@ -14,6 +14,14 @@ const content: ToolContent = {
     { q: 'Which format should I pick?', a: 'WebP is usually the smallest and keeps transparency, and every current browser shows it. JPEG works everywhere and suits photos. PNG suits screenshots and flat graphics that need exact pixels.' },
     { q: 'Is the photo’s metadata kept?', a: 'No. Re-encoding through a canvas drops EXIF data such as camera details and GPS location, and ignores the EXIF rotation once it has been applied to the pixels.' },
   ],
+  example: {
+    intro: 'The picture behind “Load example”, a 1600 × 1000 JPEG saved at 95% quality, compressed with the default quality of 75%.',
+    inputLabel: 'before',
+    input: 'sunset-example.jpg · 1600 × 1000 · 676.1 KB',
+    outputLabel: 'after',
+    output: 'sunset-example.jpg · 1600 × 1000 · 192.9 KB · 71% smaller',
+    note: 'Measured in Chrome. Each browser has its own JPEG encoder, so Safari and Firefox land on slightly different sizes.',
+  },
   mistakes: [
     { title: 'Compressing the same JPEG again and again', body: 'Each lossy save loses a little more detail. Start from the original file every time.' },
     { title: 'Saving transparent images as JPEG', body: 'JPEG has no transparency, so transparent areas become white here. Use WebP or PNG to keep them.' },

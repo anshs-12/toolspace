@@ -16,6 +16,14 @@ const content: ToolContent = {
     { q: 'Which placeholder styles are compared?', a: 'i18next-style {{name}} (including formats like {{count, number}}) ICU-style {name}, and the argument of ICU plural, select and selectordinal blocks, such as {count, plural, ...}. For those blocks the checker compares the argument name and type, not the branch labels (one, few, other), because languages use different plural categories. It does not validate the ICU syntax or check that each language has the categories it needs. printf-style %s placeholders are not compared yet.' },
     { q: 'Which file format is supported?', a: 'JSON locale files with a flat or nested key structure, as used by i18next, react-intl (compiled), vue-i18n and similar libraries. YAML, ARB, PO and XLIFF are not supported yet.' },
   ],
+  example: {
+    intro: 'An English base file and a German file that has drifted: one key was never translated, and one placeholder was renamed.',
+    inputLabel: 'en.json, then de.json',
+    input: "{\n  \"greeting\": \"Hello, {{name}}!\",\n  \"save\": \"Save\",\n  \"cancel\": \"Cancel\"\n}\n\n{\n  \"greeting\": \"Hallo, {{username}}!\",\n  \"save\": \"Speichern\"\n}",
+    outputLabel: 'what the report finds',
+    output: "greeting  placeholder  en has {{name}}, de has {{username}}\ncancel    missing      in en but not in de",
+    note: 'The fixed de.json gets cancel as an empty string, or as the English text if you choose that. The placeholder is left for you: only a translator knows which name is right.',
+  },
   mistakes: [
     { title: 'Shipping a placeholder mismatch', body: 'A translation with {{username}} where the base has {{name}} renders a broken string at runtime. The checker compares placeholders per key so these show up before release. HTML tags are compared the same way, so a <b> that became an <i> shows up too.' },
     { title: 'Deleting extra keys without reviewing them', body: 'An extra key can be a leftover, or a translation the base file lost. Review the list and tick only the keys you actually want removed.' },

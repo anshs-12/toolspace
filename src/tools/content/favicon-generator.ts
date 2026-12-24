@@ -14,6 +14,14 @@ const content: ToolContent = {
     { q: 'Why does my icon look black on an iPhone?', a: 'iOS fills transparent parts of apple-touch-icon.png with black. Choose a background color so the home screen icon looks as you intend.' },
     { q: 'Can I use an SVG favicon?', a: 'Yes, as the source here, and current desktop browsers also accept an SVG favicon directly. Keep favicon.ico as well, since some browsers and tools only look for it.' },
   ],
+  example: {
+    intro: 'One square logo, a white background and a little padding. These are the files to put in the site’s root folder.',
+    inputLabel: 'the settings',
+    input: 'logo.png, 512 × 512 · background #ffffff · padding 10%',
+    outputLabel: 'the files',
+    output: "favicon.ico                 16, 32 and 48 px in one file\nfavicon-16x16.png           16 × 16\nfavicon-32x32.png           32 × 32\napple-touch-icon.png        180 × 180\nandroid-chrome-192x192.png  192 × 192\nandroid-chrome-512x512.png  512 × 512",
+    note: 'The page also writes the link tags for your <head> and a site.webmanifest that points at the two Android icons.',
+  },
   mistakes: [
     { title: 'Using a detailed logo at 16 px', body: 'Fine text and thin lines disappear at 16 px. A simple mark or a single letter reads better.' },
     { title: 'Forgetting the cache', body: 'Browsers cache favicons hard. After changing it, open the icon’s URL directly or use a private window to see the new one.' },

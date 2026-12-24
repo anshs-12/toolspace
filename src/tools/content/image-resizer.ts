@@ -14,6 +14,14 @@ const content: ToolContent = {
     { q: 'Is there a size limit?', a: 'Browsers cap canvases at about 16,000 pixels on a side and roughly 16 megapixels in total on some devices, so very large outputs are refused with a message.' },
     { q: 'Are my images uploaded?', a: 'No. The image is decoded and redrawn in this tab and is never sent anywhere. The page sends only cookieless usage counts (which page and tool, plus basic browser details), never your input. Microsoft Clarity also records clicks and scrolling to show how pages are used, with tool areas hidden.' },
   ],
+  example: {
+    intro: 'The picture behind “Load example”, with 900 typed into the width and the lock on. The height follows, so nothing is stretched.',
+    inputLabel: 'before',
+    input: 'sunset-example.png · 2400 × 1600 · 6.4 MB',
+    outputLabel: 'after',
+    output: 'sunset-example.png · 900 × 600 · 913.3 KB',
+    note: 'Same format, a seventh of the size, from the dimensions alone. The sizes were measured in Chrome.',
+  },
   mistakes: [
     { title: 'Unlocking the ratio by accident', body: 'With the lock off, a new width alone squashes the image. Turn the lock back on, or set both sides on purpose.' },
     { title: 'Enlarging small images', body: 'Scaling a 400 px image to 2000 px gives a big, soft picture. Start from the largest original you have.' },

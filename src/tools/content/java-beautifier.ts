@@ -14,6 +14,14 @@ const content: ToolContent = {
     { q: 'Does it check that my code compiles?', a: 'No. Before formatting it checks that braces, brackets, parentheses, strings, text blocks and comments are all closed, and points to the line when one isn’t. Type errors and missing semicolons aren’t detected.' },
     { q: 'Does it support records, sealed classes and switch expressions?', a: 'Yes. Records, pattern matching in switch, arrow cases, text blocks, var and lambdas all format. Text block contents are left exactly as written.' },
   ],
+  example: {
+    intro: 'A record and a class squeezed onto three lines, formatted with the default 4 spaces and a line width of 80.',
+    inputLabel: 'java',
+    input: "record Item(int price,int qty){}\nclass Cart{private final List<Item> items=new ArrayList<>();\nint total(){int sum=0;for(Item i:items){sum+=i.price()*i.qty();}return sum;}}",
+    outputLabel: 'formatted',
+    output: "record Item(int price, int qty) {}\nclass Cart {\n    private final List<Item> items = new ArrayList<>();\n    int total() {\n        int sum = 0;\n        for (Item i : items) {\n            sum += i.price() * i.qty();\n        }\n        return sum;\n    }\n}\n",
+    note: 'Only the whitespace moved. The missing import for List would still stop this compiling, and the beautifier does not say so.',
+  },
   mistakes: [
     { title: 'Reformatting a file inside a feature change', body: 'Formatting touches nearly every line, which buries the real change in a review. Format in its own commit, then make the change.' },
     { title: 'Pasting half a method', body: 'A snippet that stops mid-block has an unclosed brace. The beautifier reports it rather than guessing; paste whole blocks.' },

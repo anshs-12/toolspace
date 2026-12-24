@@ -15,6 +15,14 @@ const content: ToolContent = {
     { q: 'Are these UUIDs random enough for secrets?', a: 'They come from crypto.getRandomValues, the browser’s secure random source. Still, a UUID is an identifier, not a password: v7 also reveals when it was made.' },
     { q: 'Are the UUIDs saved or sent anywhere?', a: 'No. They are generated in this tab and aren’t stored; only your options are remembered in this browser.' },
   ],
+  example: {
+    intro: 'A version 7 UUID pasted into the checker. Its first 12 hex digits are a time, so the ID says when it was made.',
+    inputLabel: 'uuid',
+    input: '{019BC0FD-89C0-7000-8102-030405060708}',
+    outputLabel: 'what the checker reads',
+    output: "Valid UUID, version 7 (Unix time-ordered)\n019bc0fd-89c0-7000-8102-030405060708\n2026-01-15T09:30:00.000Z",
+    note: 'A version 4 UUID has no time to read: apart from the version and variant bits, all of it is random.',
+  },
   mistakes: [
     { title: 'Using v4 as a database primary key at scale', body: 'Random keys land all over a B-tree index, which slows inserts on big tables. v7 keys arrive in time order and avoid that.' },
     { title: 'Treating a v7 UUID as private', body: 'Its first 12 hex digits are the creation time in milliseconds. Anyone can read when the ID was made; the checker below shows it.' },

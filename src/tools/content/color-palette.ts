@@ -14,6 +14,14 @@ const content: ToolContent = {
     { q: 'Where does my color go in the 50–950 scale?', a: 'At the step whose lightness is closest to it, unchanged. The other steps keep its hue and get lighter or darker, with less chroma at the very light and very dark ends, the way hand-made design system scales do.' },
     { q: 'Why do some colors come out less saturated than I expect?', a: 'A rotated hue can need more chroma than a screen can show at that lightness. Those colors keep their lightness and hue and lose just enough chroma to fit sRGB, instead of being clipped into a different hue.' },
   ],
+  example: {
+    intro: 'The 50–950 scale built from one blue, exported as CSS variables. The base color lands on the 500 step, unchanged.',
+    inputLabel: 'base color',
+    input: '#3b82f6',
+    outputLabel: 'CSS variables',
+    output: ":root {\n  --blue-50: #f1f6fd;\n  --blue-100: #e0ebfc;\n  --blue-200: #c6dafb;\n  --blue-300: #9ec2fb;\n  --blue-400: #68a1ff;\n  --blue-500: #3b82f6;\n  --blue-600: #2c73e6;\n  --blue-700: #215fc3;\n  --blue-800: #1e50a0;\n  --blue-900: #1f4482;\n  --blue-950: #0b2247;\n}",
+    note: 'The same base also gives a complementary pair (#3b82f6 with #b07d00) and a triadic set (#3b82f6, #e24956, #3ba01b).',
+  },
   mistakes: [
     { title: 'Using every harmony color equally', body: 'Triadic and tetradic sets are loud when the colors share the space evenly. Let one lead and use the others for small accents.' },
     { title: 'Assuming a palette is accessible', body: 'Harmony says nothing about contrast. Check text and background pairs with the contrast checker before you ship them.' },

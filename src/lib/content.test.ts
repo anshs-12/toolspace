@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { PAGES } from '@/site';
 import { TOOL_CONTENT } from '@/tools/content';
 import { markdownToHtml } from './markdown';
-import { gradientCss } from './color';
+import { gradientCss, parseColor } from './color';
 import { jsonToYaml, pathString } from './jsonTools';
 import { parseJson } from './jsonValue';
 import { lorem } from './generate';
@@ -15,6 +15,12 @@ import { decodeJwt } from './jwt';
 import { isoWithOffset, parseTime } from './timestamp';
 import { computeDiff } from './diffProcessor';
 import { generatePatch } from './patch';
+import { exportPalette, palettes } from './palette';
+import { FAVICON_FILES, ICO_SIZES, lockedSide } from './imageMath';
+import { codeLine, filterCodes, STATUS_CODES } from './httpStatus';
+import { analyzeLocales, loadLocale } from './localeSync';
+import { checkUuid } from './uuid';
+import { NEW_TOOL_CONTENT } from '@/tools/content/index';
 import { DIFF_CONTENT } from '@/components/diffContent';
 
 describe('page metadata', () => {
@@ -122,6 +128,51 @@ describe('worked examples show the tools’ real output', () => {
     const [a, b] = ex.input.split('\n\n').map((side) => side.split('\n').slice(1).join('\n') + '\n');
     const r = computeDiff(a, b, { ignoreWhitespace: false, ignoreCase: false, charLevel: false, ignorePatterns: [] });
     expect(generatePatch(r.lines, r.eof, 'config.old.yml', 'config.yml')).toBe(ex.output);
+  });
+
+  it('color palette', () => {
+    const ex = TOOL_CONTENT['color-palette'].example!;
+    const sets = palettes(parseColor(ex.input)!);
+    const css = (id: string, format: 'css' | 'hex') => exportPalette(sets.find((p) => p.id === id)!, format, 'blue').trim();
+    expect(css('scale', 'css')).toBe(ex.output);
+    for (const id of ['complementary', 'triadic']) for (const hex of css(id, 'hex').match(/#[0-9a-f]{6}/g)!) expect(ex.note).toContain(hex);
+  });
+
+  it('favicon generator names every file it makes, at its size', () => {
+    const { output } = TOOL_CONTENT['favicon-generator'].example!;
+    const lines = output.split('\n');
+    expect(lines[0]).toBe(`favicon.ico                 ${ICO_SIZES.join(', ').replace(/, (\d+)$/, ' and $1')} px in one file`);
+    expect(lines.slice(1)).toEqual(FAVICON_FILES.map((f) => `${f.name.padEnd(28)}${f.size} × ${f.size}`));
+  });
+
+  it('http status codes', () => {
+    const ex = TOOL_CONTENT['http-status'].example!;
+    expect(filterCodes(STATUS_CODES, 'all', ex.input).map(codeLine).join('\n')).toBe(ex.output);
+    expect(filterCodes(STATUS_CODES, 'all', 'rate limit').map((c) => c.code)).toEqual([429]);
+  });
+
+  it('i18n json checker', () => {
+    const ex = TOOL_CONTENT['i18n-json-checker'].example!;
+    const files = ex.input.split('\n\n').map((text, i) => loadLocale({ name: ['en.json', 'de.json'][i]!, text }));
+    const report = analyzeLocales(files, 'en');
+    if ('error' in report) throw new Error(report.error);
+    expect(report.issues.map((i) => `${i.key.padEnd(10)}${i.kind.padEnd(13)}${i.detail}`).join('\n')).toBe(ex.output);
+  });
+
+  it('uuid checker', () => {
+    const ex = TOOL_CONTENT['uuid-generator'].example!;
+    const r = checkUuid(ex.input) as { label: string; canonical: string; time: Date };
+    expect([r.label, r.canonical, r.time.toISOString()].join('\n')).toBe(ex.output);
+  });
+
+  it('image resizer keeps the shape of the picture', () => {
+    const ex = TOOL_CONTENT['image-resizer'].example!;
+    const [w, h] = /(\d+) × (\d+)/.exec(ex.input)!.slice(1).map(Number);
+    expect(ex.output).toContain(`900 × ${lockedSide({ w: w!, h: h! }, 'width', 900)}`);
+  });
+
+  it('every tool with its own content file has a worked example', () => {
+    for (const [id, c] of Object.entries(NEW_TOOL_CONTENT)) expect(c.example, id).toBeTruthy();
   });
 
   it('the most visited pages have an example and common mistakes', () => {

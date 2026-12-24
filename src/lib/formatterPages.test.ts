@@ -1,6 +1,12 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { TOOL_CONTENT } from '@/tools/content';
 import { formatCode, minifyCode, type FormatOptions } from './beautify';
+
+// Outside the browser build there is no `?inline` wasm loader, so these two come from the same packages' Node builds
+vi.mock('./wasmFormatters', () => ({
+  clangFormat: () => import('@wasm-fmt/clang-format/node'),
+  ruff: () => import('@wasm-fmt/ruff_fmt/node'),
+}));
 
 const o: FormatOptions = { indent: 2, printWidth: 80, singleQuote: false };
 
@@ -23,6 +29,16 @@ describe('formatter pages: worked examples show the real output', () => {
   it('SQL', async () => {
     const ex = TOOL_CONTENT['sql-formatter'].example!;
     expect(await formatCode(ex.input, 'sql', o)).toEqual({ ok: true, text: ex.output });
+  });
+
+  it('Java', async () => {
+    const ex = TOOL_CONTENT['java-beautifier'].example!;
+    expect(await formatCode(ex.input, 'java', { ...o, indent: 4 })).toEqual({ ok: true, text: ex.output });
+  });
+
+  it('Python', async () => {
+    const ex = TOOL_CONTENT['python-formatter'].example!;
+    expect(await formatCode(ex.input, 'python', { ...o, indent: 4 })).toEqual({ ok: true, text: ex.output });
   });
 
   it('XML', async () => {
