@@ -9,6 +9,7 @@
  * page keeps its position.
  */
 import { PDFArray, PDFDict, PDFDocument, PDFName, PDFRawStream } from 'pdf-lib';
+import { apply, bytesOf, latin1, multiply, tokenize, type Matrix, type Token } from './pdfContent';
 
 /** One show-text operator in a content stream, and where its text lands on the page. */
 export interface TextRun {
@@ -40,120 +41,6 @@ export interface TextMove {
 
 /** How close a run has to be to the picked-up point to be the line the user meant. */
 const MATCH_POINTS = 3;
-
-const latin1 = (bytes: Uint8Array) => new TextDecoder('latin1').decode(bytes);
-const bytesOf = (text: string) => {
-  const out = new Uint8Array(text.length);
-  for (let i = 0; i < text.length; i++) out[i] = text.charCodeAt(i) & 0xff;
-  return out;
-};
-
-const isSpace = (c: string) => c === ' ' || c === '\n' || c === '\r' || c === '\t' || c === '\f' || c === '\0';
-const isDelim = (c: string) => isSpace(c) || '()<>[]{}/%'.includes(c);
-
-interface Token {
-  t: 'num' | 'op' | 'name' | 'str' | 'hex' | 'arro' | 'arrc' | 'dictopen' | 'dictclose' | 'comment' | 'junk';
-  raw: string;
-  s: number;
-  e: number;
-  v?: number;
-}
-
-/** The stream, cut into the pieces a content stream is made of. */
-function tokenize(src: string): Token[] {
-  const tokens: Token[] = [];
-  let i = 0;
-  while (i < src.length) {
-    const c = src[i]!;
-    if (isSpace(c)) {
-      i++;
-      continue;
-    }
-    if (c === '%') {
-      let j = i;
-      while (j < src.length && src[j] !== '\n' && src[j] !== '\r') j++;
-      tokens.push({ t: 'comment', raw: src.slice(i, j), s: i, e: j });
-      i = j;
-      continue;
-    }
-    if (c === '(') {
-      let j = i + 1;
-      let depth = 1;
-      while (j < src.length && depth > 0) {
-        const ch = src[j]!;
-        if (ch === '\\') {
-          j += 2;
-          continue;
-        }
-        if (ch === '(') depth++;
-        else if (ch === ')') depth--;
-        j++;
-      }
-      tokens.push({ t: 'str', raw: src.slice(i, j), s: i, e: j });
-      i = j;
-      continue;
-    }
-    if (c === '<' && src[i + 1] === '<') {
-      tokens.push({ t: 'dictopen', raw: '<<', s: i, e: i + 2 });
-      i += 2;
-      continue;
-    }
-    if (c === '>' && src[i + 1] === '>') {
-      tokens.push({ t: 'dictclose', raw: '>>', s: i, e: i + 2 });
-      i += 2;
-      continue;
-    }
-    if (c === '<') {
-      const close = src.indexOf('>', i);
-      const j = close < 0 ? src.length : close + 1;
-      tokens.push({ t: 'hex', raw: src.slice(i, j), s: i, e: j });
-      i = j;
-      continue;
-    }
-    if (c === '[' || c === ']') {
-      tokens.push({ t: c === '[' ? 'arro' : 'arrc', raw: c, s: i, e: i + 1 });
-      i++;
-      continue;
-    }
-    if (c === '/') {
-      let j = i + 1;
-      while (j < src.length && !isDelim(src[j]!)) j++;
-      tokens.push({ t: 'name', raw: src.slice(i, j), s: i, e: j });
-      i = j;
-      continue;
-    }
-    if (c === '{' || c === '}' || c === ')' || c === '>') {
-      tokens.push({ t: 'junk', raw: c, s: i, e: i + 1 });
-      i++;
-      continue;
-    }
-    let j = i;
-    while (j < src.length && !isDelim(src[j]!)) j++;
-    const raw = src.slice(i, j);
-    const v = Number(raw);
-    tokens.push(raw !== '' && Number.isFinite(v) ? { t: 'num', raw, s: i, e: j, v } : { t: 'op', raw, s: i, e: j });
-    i = j;
-  }
-  return tokens;
-}
-
-type Matrix = [number, number, number, number, number, number];
-
-/** m × n, the way a PDF applies one matrix inside another. */
-function multiply(m: Matrix, n: Matrix): Matrix {
-  return [
-    m[0] * n[0] + m[1] * n[2],
-    m[0] * n[1] + m[1] * n[3],
-    m[2] * n[0] + m[3] * n[2],
-    m[2] * n[1] + m[3] * n[3],
-    m[4] * n[0] + m[5] * n[2] + n[4],
-    m[4] * n[1] + m[5] * n[3] + n[5],
-  ];
-}
-
-function apply(m: Matrix, x: number, y: number): [number, number] {
-  return [m[0] * x + m[2] * y + m[4], m[1] * x + m[3] * y + m[5]];
-}
 
 /** Every run of text on a page, with where it sits, in the order the stream draws it. */
 export function readTextRuns(source: string): TextRun[] {

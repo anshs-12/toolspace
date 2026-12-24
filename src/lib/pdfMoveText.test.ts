@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { PDFArray, PDFDocument, PDFRawStream, StandardFonts } from 'pdf-lib';
+import { PDFArray, PDFDocument, PDFName, PDFRawStream, StandardFonts } from 'pdf-lib';
 import { inflateSync } from 'node:zlib';
 import { moveTextInPdf, readTextRuns, runAt } from './pdfMoveText';
 
@@ -58,6 +58,17 @@ describe('moving a line of text that is already on the page', () => {
       [172, 590],
       [72, 600],
     ]);
+  });
+
+  it('leaves curly quotes and dashes elsewhere on the page as they were', async () => {
+    const doc = await PDFDocument.create();
+    const page = doc.addPage([612, 792]);
+    page.node.setFontDictionary(PDFName.of('F1'), (await doc.embedFont(StandardFonts.Helvetica)).ref);
+    // Written as raw bytes 0x93, 0x94 and 0x97, the way most PDF writers store them
+    const drawn = Uint8Array.from('BT /F1 14 Tf 72 700 Td (\x93quoted\x94 \x97 dash) Tj 0 -60 Td (Move me) Tj ET', (c) => c.charCodeAt(0));
+    page.node.set(PDFName.of('Contents'), doc.context.register(doc.context.flateStream(drawn)));
+    const out = await PDFDocument.load(await moveTextInPdf(await doc.save(), [{ page: 0, x: 72, y: 640, width: 60, height: 14, dx: 0, dy: -50 }]));
+    expect(pageStreams(out)[0]).toContain('(\x93quoted\x94 \x97 dash) Tj');
   });
 
   it('moves the line on the page it was picked on, and only that page', async () => {
