@@ -54,7 +54,16 @@ export default function PixelField({ theme }: { theme: 'light' | 'dark' }) {
     let rows = 0;
     let width = 0;
     let height = 0;
+    let ox = 0;
     let heat = new Float32Array(0);
+    /** How loud each cell may get (quiet behind the headline), and its fixed random number. */
+    let mask = new Float32Array(0);
+    let rnd = new Float32Array(0);
+    /** Distance of each cell from the corner the round wave starts at. */
+    let reach = new Float32Array(0);
+    /** The colour each cell was last painted, so a frame only touches the cells that changed. */
+    let painted: (string | null)[] = [];
+    let paintedDark = false;
     const rings: { c: number; r: number; t0: number }[] = [];
     let raf = 0;
     let visible = true;
@@ -73,34 +82,37 @@ export default function PixelField({ theme }: { theme: 'light' | 'dark' }) {
       cols = Math.ceil(width / PITCH) + 1;
       rows = Math.ceil(height / PITCH) + 1;
       heat = new Float32Array(cols * rows);
+      mask = new Float32Array(cols * rows);
+      rnd = new Float32Array(cols * rows);
+      reach = new Float32Array(cols * rows);
+      painted = new Array<string | null>(cols * rows).fill(null);
+      // Centre the grid so the cut-off pixels at either edge match
+      ox = (width - (cols - 1) * PITCH + GAP) / 2 - PITCH / 2;
+      for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < cols; c++) {
+          const i = r * cols + c;
+          // Quiet ellipse behind the headline, fully alive towards the edges
+          const dx = (ox + c * PITCH - width / 2) / (width * 0.36);
+          const dy = (r * PITCH - height * 0.46) / (height * 0.42);
+          mask[i] = smooth(0.55, 1.35, dx * dx + dy * dy);
+          rnd[i] = hash(i);
+          reach[i] = Math.hypot(c - cols * 0.8, r - rows * 0.2) * 0.25;
+        }
+      }
     };
 
     const draw = (t: number) => {
       const dark = themeRef.current === 'dark';
       const ramp = dark ? RAMPS.dark : RAMPS.light;
       const sparks = dark ? SPARKS.dark : SPARKS.light;
-      ctx.clearRect(0, 0, width, height);
-      // Centre the grid so the cut-off pixels at either edge match
-      const ox = (width - (cols - 1) * PITCH + GAP) / 2 - PITCH / 2;
-      const oy = 0;
-      const cx = width / 2;
-      const cy = height * 0.46;
+      if (dark !== paintedDark) {
+        painted.fill(null);
+        paintedDark = dark;
+      }
       for (let r = 0; r < rows; r++) {
+        const down = Math.sin(r * 0.21 - t * 0.00028);
         for (let c = 0; c < cols; c++) {
           const i = r * cols + c;
-          const x = ox + c * PITCH;
-          const y = oy + r * PITCH;
-          // Three slow waves; where they add up, a cluster of colour appears
-          const n =
-            Math.sin(c * 0.17 + t * 0.00035) +
-            Math.sin(r * 0.21 - t * 0.00028) +
-            Math.sin((c + r) * 0.09 + t * 0.0002) +
-            0.6 * Math.sin(Math.hypot(c - cols * 0.8, r - rows * 0.2) * 0.25 - t * 0.0006);
-          const base = smooth(1.5, 3.0, n);
-          // Quiet ellipse behind the headline, fully alive towards the edges
-          const dx = (x - cx) / (width * 0.36);
-          const dy = (y - cy) / (height * 0.42);
-          const mask = smooth(0.55, 1.35, dx * dx + dy * dy);
           let h = heat[i]!;
           for (const ring of rings) {
             const d = Math.hypot(c - ring.c, r - ring.r);
@@ -108,10 +120,22 @@ export default function PixelField({ theme }: { theme: 'light' | 'dark' }) {
             if (Math.abs(d - front) < 0.9) h = Math.max(h, 0.85 * (1 - front / 40));
           }
           heat[i] = h * 0.93;
-          const v = Math.max(base * mask, h * (0.4 + 0.6 * mask));
+          const m = mask[i]!;
+          let v = h * (0.4 + 0.6 * m);
+          if (m > 0) {
+            // Three slow waves and a round one; where they add up, a cluster of colour appears
+            const n = Math.sin(c * 0.17 + t * 0.00035) + down + Math.sin((c + r) * 0.09 + t * 0.0002) + 0.6 * Math.sin(reach[i]! - t * 0.0006);
+            v = Math.max(v, smooth(1.5, 3.0, n) * m);
+          }
           const level = v < 0.12 ? 0 : Math.min(5, 1 + Math.floor(v * 4.6));
-          const rnd = hash(i);
-          ctx.fillStyle = level >= 4 && rnd < 0.05 ? sparks[Math.floor(rnd * 80) % sparks.length]! : ramp[level]!;
+          const colour = level >= 4 && rnd[i]! < 0.05 ? sparks[Math.floor(rnd[i]! * 80) % sparks.length]! : ramp[level]!;
+          if (painted[i] === colour) continue;
+          painted[i] = colour;
+          const x = ox + c * PITCH;
+          const y = r * PITCH;
+          // The empty colour is see-through, so what was there goes first
+          ctx.clearRect(x - 1, y - 1, CELL + 2, CELL + 2);
+          ctx.fillStyle = colour;
           ctx.fillRect(x, y, CELL, CELL);
         }
       }
@@ -131,11 +155,10 @@ export default function PixelField({ theme }: { theme: 'light' | 'dark' }) {
       if (still) return draw(4000);
       if (!raf && visible && !document.hidden) raf = requestAnimationFrame(loop);
     };
-    redraw.current = () => (still ? draw(4000) : undefined);
+    redraw.current = () => draw(still ? 4000 : performance.now());
 
     const cellAt = (e: PointerEvent) => {
       const rect = canvas.getBoundingClientRect();
-      const ox = (width - (cols - 1) * PITCH + GAP) / 2 - PITCH / 2;
       return { c: (e.clientX - rect.left - ox) / PITCH, r: (e.clientY - rect.top) / PITCH };
     };
     const onMove = (e: PointerEvent) => {
@@ -159,24 +182,32 @@ export default function PixelField({ theme }: { theme: 'light' | 'dark' }) {
     };
 
     resize();
-    start();
+    draw(still ? 4000 : performance.now());
+    // The first frame is there at once; the drifting waits until the page has settled
+    let settled = false;
+    const settle = window.setTimeout(() => {
+      settled = true;
+      start();
+    }, 1500);
     const ro = new ResizeObserver(() => {
+      if (host.clientWidth === Math.round(width) && host.clientHeight === Math.round(height)) return;
       resize();
-      if (still) draw(4000);
+      draw(still ? 4000 : performance.now());
     });
     ro.observe(host);
     const io = new IntersectionObserver(([entry]) => {
       visible = !!entry?.isIntersecting;
-      start();
+      if (settled) start();
     });
     io.observe(host);
-    const onVis = () => start();
+    const onVis = () => (settled ? start() : undefined);
     document.addEventListener('visibilitychange', onVis);
     if (!still) {
       host.addEventListener('pointermove', onMove);
       host.addEventListener('pointerdown', onDown);
     }
     return () => {
+      window.clearTimeout(settle);
       cancelAnimationFrame(raf);
       ro.disconnect();
       io.disconnect();
