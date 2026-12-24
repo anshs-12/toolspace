@@ -66,7 +66,12 @@ export type Delimiter = ',' | ';' | '\t';
 export interface CsvResult {
   csv: string;
   rows: number;
+  /** The columns written, in order. */
   columns: string[];
+  /** Every column the data has, in first-seen order, whether written or not. */
+  allColumns: string[];
+  /** The first rows as they are written, one value per column in `columns`; undefined where a row has none. */
+  preview: unknown[][];
   /** Key of the array that became the rows, when the input was an object wrapping one. */
   unwrapped: string | null;
 }
@@ -75,7 +80,12 @@ export interface CsvOptions {
   delimiter?: Delimiter;
   /** Prefix cells starting with = + - @ tab or CR with ', so spreadsheets don't run them as formulas. */
   escapeFormulas?: boolean;
+  /** Which columns to write, in this order. Names the data doesn't have are skipped. All of them when left out. */
+  columns?: string[];
 }
+
+/** How many rows `preview` holds. */
+export const CSV_PREVIEW_ROWS = 50;
 
 /** Flatten nested objects into key paths; arrays stay whole (as JSON text in one cell). */
 function flatten(value: unknown, path: string[], out: [string[], unknown][]) {
@@ -118,10 +128,10 @@ function wrappedArray(value: unknown): [string, unknown[]] | null {
  * paths flatten to the same name ({"a.b": 1} and {"a": {"b": 2}}), the later
  * one gets a suffix: "a.b (2)".
  */
-export function jsonToCsv(value: unknown, { delimiter = ',', escapeFormulas = false }: CsvOptions = {}): CsvResult {
+export function jsonToCsv(value: unknown, { delimiter = ',', escapeFormulas = false, columns: chosen }: CsvOptions = {}): CsvResult {
   const wrapped = wrappedArray(value);
   const items = wrapped ? wrapped[1] : Array.isArray(value) ? value : [value];
-  const columns: string[] = [];
+  const allColumns: string[] = [];
   const columnOf = new Map<string, string>(); // path (as JSON) → column name
   const names = new Set<string>();
   const rows = items.map((item) => {
@@ -137,15 +147,24 @@ export function jsonToCsv(value: unknown, { delimiter = ',', escapeFormulas = fa
         for (let k = 2; names.has(name); k++) name = `${base} (${k})`;
         names.add(name);
         columnOf.set(id, name);
-        columns.push(name);
+        allColumns.push(name);
       }
       row.set(name, v);
     }
     return row;
   });
+  const columns = chosen ? [...new Set(chosen)].filter((c) => names.has(c)) : allColumns;
   const line = (cells: unknown[]) => cells.map((c) => cell(c, delimiter, escapeFormulas)).join(delimiter);
   const lines = [line(columns), ...rows.map((row) => line(columns.map((c) => row.get(c))))];
-  return { csv: lines.join('\n') + '\n', rows: rows.length, columns, unwrapped: wrapped ? wrapped[0] : null };
+  return {
+    // No columns means no file, not a line break per row
+    csv: chosen && !columns.length ? '' : lines.join('\n') + '\n',
+    rows: rows.length,
+    columns,
+    allColumns,
+    preview: rows.slice(0, CSV_PREVIEW_ROWS).map((row) => columns.map((c) => row.get(c))),
+    unwrapped: wrapped ? wrapped[0] : null,
+  };
 }
 
 // ─────────────────────────────────────────────────────────────

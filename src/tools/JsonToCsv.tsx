@@ -1,12 +1,14 @@
-import { useDeferredValue, useMemo, useRef } from 'react';
+import { useDeferredValue, useMemo, useRef, useState } from 'react';
 import { useToolRun } from '@/lib/analytics';
-import { jsonToCsv, type Delimiter } from '@/lib/jsonTools';
+import { jsonToCsv, pathString, type Delimiter } from '@/lib/jsonTools';
+import { arrangeColumns, recordArrays, valueAt, type ColumnChoice } from '@/lib/jsonTable';
 import { DELIMITER_NAMES, csvToJson } from '@/lib/csvJson';
 import { parseJson } from '@/lib/jsonValue';
 import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
 import { Switch } from '@/components/ui/switch';
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group';
+import CsvColumns from './CsvColumns';
 import CodeEditor, { type CodeEditorHandle } from './CodeEditor';
 import { InputActions, JsonStatusLine, OutputActions, Panel, StatusLine, useJsonInput } from './shared';
 import { EXAMPLE_JSON } from './content';
@@ -25,6 +27,9 @@ const DIRECTIONS: { value: Direction; label: string }[] = [
   { value: 'json-csv', label: 'JSON → CSV' },
   { value: 'csv-json', label: 'CSV → JSON' },
 ];
+
+/** Everything in its own order: how every table starts. */
+const NO_CHOICE: ColumnChoice = { order: [], off: [] };
 
 /** The CSV the JSON example turns into, so the two directions show the same data. */
 const EXAMPLE_CSV = jsonToCsv(parseJson(EXAMPLE_JSON)).csv;
@@ -56,10 +61,22 @@ export default function JsonToCsv({ defaultDirection = 'json-csv' }: { defaultDi
   const delimiter = DELIMITERS.find((d) => d.id === delimiterId)!.value;
   const readDelimiter = READ_DELIMITERS.find((d) => d.id === readDelimiterId)!.value;
 
-  const result = useMemo(
-    () => (toCsv && parsed.status === 'valid' ? jsonToCsv(parsed.value, { delimiter, escapeFormulas }) : null),
-    [toCsv, parsed, delimiter, escapeFormulas],
-  );
+  // The array picked by hand, as its path; null leaves the choice to jsonToCsv, as it was before there was a picker
+  const [picked, setPicked] = useState<string | null>(null);
+  const [choice, setChoice] = useState(NO_CHOICE);
+  const arrays = useMemo(() => (toCsv && parsed.status === 'valid' ? recordArrays(parsed.value).map((a) => ({ ...a, id: pathString(a.path) })) : []), [toCsv, parsed]);
+  // Forgotten as soon as the document no longer has that array
+  const source = arrays.length > 1 ? arrays.find((a) => a.id === picked) : undefined;
+  const chosen = choice !== NO_CHOICE;
+  const result = useMemo(() => {
+    if (!toCsv || parsed.status !== 'valid') return null;
+    const value = source ? valueAt(parsed.value, source.path) : parsed.value;
+    const options = { delimiter, escapeFormulas };
+    const all = jsonToCsv(value, options);
+    if (!chosen) return all;
+    return jsonToCsv(value, { ...options, columns: arrangeColumns(all.allColumns, choice).filter((c) => c.on).map((c) => c.name) });
+  }, [toCsv, parsed, source, delimiter, escapeFormulas, choice, chosen]);
+  const columns = useMemo(() => (result ? arrangeColumns(result.allColumns, choice) : []), [result, choice]);
   // Large pastes convert just after typing settles, so the editor stays responsive
   const deferredCsv = useDeferredValue(csvText);
   const fromCsv = useMemo(
@@ -82,7 +99,7 @@ export default function JsonToCsv({ defaultDirection = 'json-csv' }: { defaultDi
     const note =
       result &&
       `${result.rows.toLocaleString()} row${result.rows === 1 ? '' : 's'}, ${result.columns.length} column${result.columns.length === 1 ? '' : 's'}` +
-        (result.unwrapped ? `, from the ${JSON.stringify(result.unwrapped)} array` : '');
+        (source ? `, from ${source.id}` : result.unwrapped ? `, from the ${JSON.stringify(result.unwrapped)} array` : '');
     return (
       <>
         <ToolBar onExample={() => setText(EXAMPLE_JSON)}>
@@ -102,6 +119,29 @@ export default function JsonToCsv({ defaultDirection = 'json-csv' }: { defaultDi
             title="Prefix cells starting with = + - @ or a tab with ' so Excel and Sheets don't run them as formulas"
           />
         </ToolBar>
+        {arrays.length > 1 && (
+          <div className="flex flex-wrap items-center gap-2 border-b px-3 py-2 text-[13px]">
+            <Label htmlFor="csv-source" className="text-[13px] font-normal text-muted-foreground">
+              This file has more than one list. Rows from
+            </Label>
+            <select
+              id="csv-source"
+              value={source?.id ?? ''}
+              onChange={(e) => {
+                setPicked(e.target.value || null);
+                setChoice(NO_CHOICE);
+              }}
+              className="h-8 max-w-full min-w-0 rounded-md border bg-background px-2 font-mono text-[12.5px]"
+            >
+              <option value="">Automatic</option>
+              {arrays.map((a) => (
+                <option key={a.id} value={a.id}>
+                  {a.id} ({a.rows.toLocaleString()} row{a.rows === 1 ? '' : 's'})
+                </option>
+              ))}
+            </select>
+          </div>
+        )}
         <JsonStatusLine parsed={parsed} onJump={(l, c) => inputRef.current?.goToLine(l, c)} validNote={note} />
         <div className="tool-panes">
           <Panel title="json" onFile={setText} actions={<InputActions onLoad={setText} onClear={() => setText('')} canClear={!!text} />}>
@@ -130,6 +170,9 @@ export default function JsonToCsv({ defaultDirection = 'json-csv' }: { defaultDi
             <CodeEditor value={result?.csv ?? ''} readOnly lang={null} ariaLabel="CSV output" className="tool-editor" />
           </Panel>
         </div>
+        {result && columns.length > 0 && (
+          <CsvColumns columns={columns} result={result} changed={chosen} onChange={(c) => setChoice(c.order.length || c.off.length ? c : NO_CHOICE)} />
+        )}
       </>
     );
   }

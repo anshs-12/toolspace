@@ -148,14 +148,16 @@ export const TOOL_CONTENT: Record<ToolId, ToolContent> = {
     h1: 'JSON to CSV converter',
     lede: 'Turn a JSON array into a CSV file you can open in Excel, Google Sheets or Numbers, or turn a CSV file back into JSON. Nested objects become columns like address.city. Runs in your browser.',
     steps: [
-      { title: 'Pick the direction and paste', body: 'JSON → CSV takes an array of objects: each object becomes a row, and an API response like {"data": [...]} uses its array automatically. CSV → JSON takes any CSV or TSV file, with or without a header row.' },
+      { title: 'Pick the direction and paste', body: 'JSON → CSV takes an array of objects: each object becomes a row, and an API response like {"data": [...]} uses its array automatically. When a file holds more than one list, pick which one becomes the rows. CSV → JSON takes any CSV or TSV file, with or without a header row.' },
       { title: 'Choose the options', body: 'For CSV: comma, semicolon or tab, and whether to escape formulas. For JSON: the delimiter (detected unless you pick one), whether the first row holds the keys, number and true/false detection, and rebuilding nested objects from dotted headers.' },
-      { title: 'Copy or download', body: 'Columns are every key found, in the order first seen, and lists inside a row are kept as JSON in one cell. The JSON side is formatted with 2-space indentation.' },
+      { title: 'Choose the columns, then download', body: 'Every key becomes a column, in the order first seen. Untick the ones you don’t need and move the rest left or right; the preview shows the first 50 rows as they will be written, with lists inside a row kept as JSON in one cell. The JSON side is formatted with 2-space indentation.' },
     ],
     faq: [
       { q: 'How are nested objects handled?', a: 'They are flattened into dotted column names: {"address": {"city": "London"}} becomes a column address.city. Going the other way, Nest dotted keys turns address.city back into a nested object.' },
       { q: 'What about arrays inside objects?', a: 'They are written into a single cell as JSON text (for example ["admin","editor"]), so no data is lost. CSV → JSON reads them back as arrays when number and true/false detection is on.' },
       { q: 'Will Excel open it correctly?', a: 'Yes. Downloads start with a UTF-8 byte order mark, so accented letters and emoji show correctly in Excel. Escape formulas is on by default, so cells starting with = + - or @ can’t run as formulas; turn it off if you need those cells exactly as they are.' },
+      { q: 'Can I choose which columns are exported?', a: 'Yes. Under the editors, untick a column to leave it out and use the arrows to change the order. The preview, the copied text and the downloaded file all follow it.' },
+      { q: 'Does it make an .xlsx file?', a: 'No, it makes a CSV, which Excel, Google Sheets and Numbers open directly. A CSV holds values only: no formatting, no formulas and one sheet per file.' },
       { q: 'Why are my numbers strings in the JSON?', a: 'CSV has no types, so every value stays a string unless you turn on number and true/false detection. Even then, values that would change are kept as text: IDs with leading zeros like 007, 1.10, and numbers too long to store exactly.' },
       { q: 'Which CSV files can it read?', a: 'Standard CSV (RFC 4180): quoted fields with commas, line breaks or doubled quotes ("") inside, Windows or Unix line endings, and a byte order mark at the start. An unclosed quote is reported with its line and column.' },
       { q: 'Is my data uploaded?', a: 'No. The conversion runs in this tab; your data never leaves your browser.' },
@@ -171,7 +173,7 @@ export const TOOL_CONTENT: Record<ToolId, ToolContent> = {
       { title: 'Turning off formula escaping for data you didn’t write', body: 'A cell starting with =, +, - or @ can run as a formula when the file is opened in a spreadsheet (CSV injection). Keep Escape formulas on unless you need those cells exactly as they are.' },
       { title: 'Expecting types to survive a round trip', body: 'CSV stores only text. Turn on number and true/false detection when converting back, and expect IDs like 007 to stay text.' },
       { title: 'Using commas where Excel expects semicolons', body: 'In many European locales Excel splits columns on semicolons. If every row lands in one column, download with Semicolon instead.' },
-      { title: 'Flattening very nested data', body: 'Every nested key becomes a column, so deep or uneven objects make very wide files. Pick out the array you need first, for example with the JSONPath tester.' },
+      { title: 'Flattening very nested data', body: 'Every nested key becomes a column, so deep or uneven objects make very wide files. Pick the list you need when the file has several, and untick the columns you won’t use.' },
     ],
     sources: [
       { title: 'RFC 4180: Common Format for CSV Files', url: 'https://datatracker.ietf.org/doc/html/rfc4180', about: 'the CSV rules for quoting, doubled quotes and line breaks' },

@@ -98,6 +98,24 @@ describe('jsonToCsv', () => {
     expect(r.rows).toBe(2);
   });
 
+  it('writes only the chosen columns, in the chosen order', () => {
+    const rows = [{ id: 1, user: { name: 'Ada' }, on: true }, { id: 2, user: { name: 'Lin' } }];
+    const r = jsonToCsv(rows, { columns: ['on', 'user.name', 'nope', 'on'] });
+    expect(r.csv).toBe('on,user.name\ntrue,Ada\n,Lin\n');
+    expect(r.columns).toEqual(['on', 'user.name']);
+    expect(r.allColumns).toEqual(['id', 'user.name', 'on']);
+    expect(r.preview).toEqual([[true, 'Ada'], [undefined, 'Lin']]);
+    // Choosing every column in its own order changes nothing, and choosing none writes nothing
+    expect(jsonToCsv(rows, { columns: r.allColumns }).csv).toBe(jsonToCsv(rows).csv);
+    expect(jsonToCsv(rows, { columns: [] }).csv).toBe('');
+  });
+
+  it('previews the first 50 rows and writes them all', () => {
+    const r = jsonToCsv(Array.from({ length: 120 }, (_, i) => ({ i })));
+    expect(r.preview).toHaveLength(50);
+    expect(r.csv.trim().split('\n')).toHaveLength(121);
+  });
+
   it('handles a single object and an array of plain values', () => {
     expect(jsonToCsv({ a: 1 }).csv).toBe('a\n1\n');
     expect(jsonToCsv([1, 'two', null]).csv).toBe('value\n1\ntwo\n\n');

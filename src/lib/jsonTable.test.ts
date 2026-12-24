@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { compactValue, tableModel, valueClass } from './jsonTable';
+import { arrangeColumns, recordArrays, valueAt, compactValue, tableModel, valueClass } from './jsonTable';
 import { parseJson } from './jsonValue';
 
 describe('tableModel', () => {
@@ -60,5 +60,29 @@ describe('compactValue', () => {
 
   it('gives value classes like the tree', () => {
     expect([valueClass('a'), valueClass(1), valueClass(true), valueClass([])]).toEqual(['', 'tok-number', 'tok-literal', 'text-muted-foreground']);
+  });
+});
+
+describe('choosing a table', () => {
+  it('finds every array of objects by path, in document order, but not the ones inside a row', () => {
+    const doc = { meta: { users: [{ id: 1, tags: [{ t: 1 }] }] }, orders: [{ id: 1 }, { id: 2 }], names: ['a'], empty: [], mixed: [{ a: 1 }, 2] };
+    expect(recordArrays(doc)).toEqual([
+      { path: ['meta', 'users'], rows: 1 },
+      { path: ['orders'], rows: 2 },
+    ]);
+    expect(recordArrays([{ a: 1 }])).toEqual([{ path: [], rows: 1 }]);
+    expect(recordArrays(3)).toEqual([]);
+    expect(valueAt(doc, ['meta', 'users', 0, 'id'])).toBe(1);
+    expect(valueAt(doc, ['meta', 'toString'])).toBeUndefined();
+  });
+
+  it('keeps the arrangement when columns come and go', () => {
+    const choice = { order: ['c', 'a', 'gone'], off: ['a'] };
+    expect(arrangeColumns(['a', 'b', 'c'], choice)).toEqual([
+      { name: 'c', on: true },
+      { name: 'a', on: false },
+      { name: 'b', on: true },
+    ]);
+    expect(arrangeColumns(['a', 'b'], { order: [], off: [] }).map((c) => c.name)).toEqual(['a', 'b']);
   });
 });

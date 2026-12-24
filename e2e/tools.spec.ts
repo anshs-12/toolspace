@@ -79,6 +79,31 @@ test('validator explains errors and jumps to them', async ({ page }) => {
   await expect(status).toContainText('Invalid value "tru" (did you mean true?) at line 1, column 6');
 });
 
+test('JSON to CSV: pick the list, choose and order the columns, and the preview and file follow', async ({ page }) => {
+  await page.goto('/json-to-csv/');
+  const input = page.getByRole('textbox', { name: 'JSON input' });
+  await input.click();
+  await page.keyboard.insertText('{"users":[{"id":1,"name":"Zo\u00eb","age":40},{"id":2,"name":"Lin"}],"orders":[{"no":7},{"no":8},{"no":9}]}');
+  // Untouched, it does what it always did: the whole object as one row
+  await expect(page.getByText('1 row, 2 columns')).toBeVisible();
+  await page.getByLabel('This file has more than one list. Rows from').selectOption({ label: '$.users (2 rows)' });
+  await expect(page.getByText('2 rows, 3 columns, from $.users')).toBeVisible();
+  await page.getByRole('checkbox', { name: 'id', exact: true }).uncheck();
+  await page.getByRole('button', { name: 'Move age left' }).click();
+  const table = page.getByRole('table', { name: 'CSV preview' });
+  await expect(table.getByRole('columnheader')).toHaveText(['age', 'name']);
+  await expect(table.getByRole('row').nth(1).getByRole('cell')).toHaveText(['40', 'Zo\u00eb']);
+  const download = page.waitForEvent('download');
+  await page.locator('.workspace').getByRole('button', { name: 'Download' }).click();
+  const { readFileSync } = await import('node:fs');
+  expect(readFileSync(await (await download).path(), 'utf8')).toBe('\ufeffage,name\n40,Zo\u00eb\n,Lin\n');
+  await page.getByRole('button', { name: 'Reset' }).click();
+  await expect(table.getByRole('columnheader')).toHaveText(['id', 'name', 'age']);
+  // Another list starts with its own columns
+  await page.getByLabel('This file has more than one list. Rows from').selectOption({ label: '$.orders (3 rows)' });
+  await expect(table.getByRole('columnheader')).toHaveText(['no']);
+});
+
 test('JSON to CSV flattens objects and switches delimiter', async ({ page }) => {
   await page.goto('/json-to-csv/');
   await page.getByRole('button', { name: 'Load example' }).click();

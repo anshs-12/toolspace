@@ -83,6 +83,52 @@ export function tableModel(root: unknown, { maxRows = 1000, maxColumns = 100 } =
   return { kind: 'value', keyLabel: '', columns: [{ label: 'value', key: null }], rows: [{ key: '$', path: [], cells: [root] }], totalRows: 1, totalColumns: 1 };
 }
 
+/** How many arrays the picker offers at most, so a file with thousands of them stays quick. */
+const MAX_ARRAYS = 100;
+
+/**
+ * Every array of objects that could be a table: the document itself, or any found by walking down
+ * through objects, in document order. Arrays inside a row are part of that row, so they aren't offered.
+ */
+export function recordArrays(root: unknown): { path: Path; rows: number }[] {
+  const found: { path: Path; rows: number }[] = [];
+  const walk = (v: unknown, path: Path) => {
+    if (found.length >= MAX_ARRAYS) return;
+    if (Array.isArray(v)) {
+      if (v.length && v.every(isRecord)) found.push({ path, rows: v.length });
+    } else if (isRecord(v)) {
+      for (const k of Object.keys(v)) walk(v[k], [...path, k]);
+    }
+  };
+  walk(root, []);
+  return found;
+}
+
+/** The value at a path, or undefined where there is none. */
+export function valueAt(root: unknown, path: Path): unknown {
+  let v = root;
+  for (const k of path) {
+    if (!isContainer(v) || !Object.prototype.hasOwnProperty.call(v, k)) return undefined;
+    v = (v as Record<string | number, unknown>)[k];
+  }
+  return v;
+}
+
+/** The columns someone chose for a table: their order, and the ones left out. */
+export interface ColumnChoice {
+  order: string[];
+  off: string[];
+}
+
+/** The chosen order applied to the columns the data has now: known ones first as arranged, new ones after. */
+export function arrangeColumns(all: string[], choice: ColumnChoice): { name: string; on: boolean }[] {
+  const have = new Set(all);
+  const order = choice.order.filter((c) => have.has(c));
+  const placed = new Set(order);
+  const off = new Set(choice.off);
+  return [...order, ...all.filter((c) => !placed.has(c))].map((name) => ({ name, on: !off.has(name) }));
+}
+
 /** Minified JSON, but stops once it is longer than `max` characters (so a huge nested value costs little). */
 function boundedJson(root: unknown, max: number): string {
   let out = '';
