@@ -724,8 +724,9 @@ df.to_csv("data.csv", index=False, encoding="utf-8-sig")`}</Code>
         <details id="analytics">
           <summary>Analytics and cookies</summary>
           <p>
-            The <a href="/tic-tac-toe/">online tic tac toe game</a> does not run Umami or Clarity. It needs a live connection
-            to match players and keep moves in sync. Cloudflare supplies a country code from the request, if available. The
+            The <a href="/tic-tac-toe/">online tic tac toe game</a> does not run Clarity. Its page views are counted by Umami,
+            as described below, and nothing about a match is. It needs a live connection to match players and keep moves in
+            sync. Cloudflare supplies a country code from the request, if available. The
             other player sees only the corresponding flag. The game does not use accounts, cookies, chat or saved game history.
             Cloudflare, like any site host, receives normal network request metadata.
           </p>

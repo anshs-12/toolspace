@@ -43,8 +43,8 @@ the Markdown versions of pages and the separate MCP endpoint.
 
 [Tic tac toe](https://toolspace.tech/tic-tac-toe/) is an online game, not a local tool.
 It uses hibernating WebSockets for matchmaking and moves. Cloudflare provides a
-country code when available. The game has no accounts, chat, analytics, or saved
-match history. Runtime socket attachments hold current state only until disconnect.
+country code when available. The game has no accounts, chat or saved match
+history. Its page views are counted like any other page's; nothing about a match is. Runtime socket attachments hold current state only until disconnect.
 Country flags are served locally from flag-icons (MIT; see `public/game/flags/LICENSE.txt`).
 
 What is sent: cookieless usage counts to [Umami Cloud](https://umami.is)
@@ -55,8 +55,8 @@ address. Details are below and on the About page.
 
 ## Analytics
 
-Two services on the developer tool pages, neither enabled on the game and
-neither with Do Not Track on. Umami sets no cookies. Page views and tool runs
+Two services on the developer tool pages, neither with Do Not Track on. The
+game page has only the first, for page views. Umami sets no cookies. Page views and tool runs
 are counted with only the tool's ID, never tool input.
 
 ### Umami
