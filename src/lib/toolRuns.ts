@@ -41,21 +41,26 @@ function json(body: unknown, status: number, maxAge: number): Response {
   });
 }
 
-/** GET /tool-runs.json → { runs }. 503 when there is no key or Umami can't be read; the page then hides the counter. */
+/**
+ * GET /tool-runs.json → { runs }. When there is no number to give it is a 503 that says why, so a
+ * blank counter can be diagnosed from outside: "no-key" when the UMAMI_API_KEY secret is not set on
+ * the Worker, "umami" when Umami failed or answered something unreadable. The page hides the counter
+ * either way, and the key itself is never part of an answer.
+ */
 export async function handleToolRuns(request: Request, env: ToolRunsEnv, now = Date.now()): Promise<Response> {
   if (request.method !== 'GET' && request.method !== 'HEAD') return json({ error: 'method' }, 405, 0);
   if (memo && now - memo.at < FRESH_MS) return json({ runs: memo.runs }, 200, 60);
   const key = env.UMAMI_API_KEY;
-  if (!key) return json({ error: 'unavailable' }, 503, 0);
+  if (!key) return json({ error: 'no-key' }, 503, 0);
   try {
     const url = `${UMAMI_API}/websites/${UMAMI_WEBSITE_ID}/metrics?type=event&startAt=${START_MS}&endAt=${now}`;
     const r = await fetch(url, { headers: { Accept: 'application/json', 'x-umami-api-key': key }, signal: AbortSignal.timeout(5000) });
     const runs = r.ok ? parseToolRuns(await r.json()) : null;
-    if (runs === null) return memo ? json({ runs: memo.runs }, 200, 30) : json({ error: 'unavailable' }, 503, 0);
+    if (runs === null) return memo ? json({ runs: memo.runs }, 200, 30) : json({ error: 'umami' }, 503, 0);
     memo = { runs, at: now };
     return json({ runs }, 200, 60);
   } catch {
-    return memo ? json({ runs: memo.runs }, 200, 30) : json({ error: 'unavailable' }, 503, 0);
+    return memo ? json({ runs: memo.runs }, 200, 30) : json({ error: 'umami' }, 503, 0);
   }
 }
 

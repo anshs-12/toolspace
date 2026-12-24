@@ -22,11 +22,39 @@ describe('handleToolRuns', () => {
   });
   const get = new Request('https://toolspace.tech/tool-runs.json');
 
-  it('answers 503 without a key, and never calls Umami', async () => {
+  it('says no-key without the secret, and never calls Umami', async () => {
     const fetch = vi.fn();
     vi.stubGlobal('fetch', fetch);
-    expect((await handleToolRuns(get, {})).status).toBe(503);
+    const r = await handleToolRuns(get, {});
+    expect(r.status).toBe(503);
+    expect(r.headers.get('Cache-Control')).toBe('no-store');
+    expect(await r.json()).toEqual({ error: 'no-key' });
     expect(fetch).not.toHaveBeenCalled();
+  });
+
+  it('says umami when the call fails or the answer is unreadable, and never echoes the key', async () => {
+    const answers: (() => Promise<Response>)[] = [
+      async () => new Response('denied', { status: 401 }),
+      async () => new Response('<html>not json'),
+      async () => new Response(JSON.stringify({ error: 'not an array' })),
+      async () => Promise.reject(new Error('timeout for secret-key')),
+    ];
+    for (const answer of answers) {
+      vi.stubGlobal('fetch', vi.fn(answer));
+      const r = await handleToolRuns(get, { UMAMI_API_KEY: 'secret-key' });
+      expect(r.status).toBe(503);
+      expect(r.headers.get('Cache-Control')).toBe('no-store');
+      const body = await r.text();
+      expect(JSON.parse(body)).toEqual({ error: 'umami' });
+      expect(body).not.toContain('secret-key');
+    }
+  });
+
+  it('answers a real 0 when Umami has no tool-run row yet', async () => {
+    vi.stubGlobal('fetch', vi.fn(async () => new Response(JSON.stringify([{ x: 'other', y: 3 }]))));
+    const r = await handleToolRuns(get, { UMAMI_API_KEY: 'k' });
+    expect(r.status).toBe(200);
+    expect(await r.json()).toEqual({ runs: 0 });
   });
 
   it('passes the total on, keeps the key server side, and asks Umami at most once a minute', async () => {
