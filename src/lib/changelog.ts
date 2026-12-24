@@ -19,6 +19,18 @@ export interface Change {
 
 export const CHANGES: Change[] = [
   {
+    date: '2026-12-25',
+    label: '25 December 2026',
+    items: [
+      'Redact PDF: draw a box, or type a name to box every match, and the text under it is taken out of the file rather than covered. The new file is read back by a second PDF reader before it can be downloaded, and a page that can only be made safe as a picture is called a picture.',
+      'JSON to CSV asks which list to use when a file has several, lets you leave out and reorder columns, and shows the first rows as they will be written.',
+      'Generate has its own page, and every section page now says what its tools are for and answers the usual questions.',
+      'The tic tac toe page explains who you are playing, how a match goes and what is kept.',
+      'Moving a line on a PDF page no longer damages curly quotes and dashes elsewhere on that page.',
+      'Worked examples on the tool pages that had none.',
+    ],
+  },
+  {
     date: '2026-12-16',
     label: '16 December 2026',
     items: [
