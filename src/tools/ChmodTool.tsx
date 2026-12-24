@@ -136,7 +136,7 @@ export default function ChmodTool() {
                 active ? 'border-foreground bg-foreground text-background' : 'bg-background text-muted-foreground hover:text-foreground',
               )}
             >
-              {p.octal} <span className="opacity-70">{p.label}</span>
+              {p.octal} <span className="opacity-85">{p.label}</span>
             </button>
           );
         })}

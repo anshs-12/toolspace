@@ -347,7 +347,6 @@ export default function HomeApp({ preview }: { preview?: HomePreview } = {}) {
                       href={b.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      aria-label={`Featured on ${b.name}`}
                       className="flex h-[52px] w-[228px] items-center gap-3 rounded-xl border border-[#e2e2dd] bg-white px-3 text-left text-[#141413] shadow-sm transition-colors hover:border-[#b9b9b1]"
                     >
                       {/* Badges stay white in both themes, like the listing sites' own badges */}
@@ -355,7 +354,7 @@ export default function HomeApp({ preview }: { preview?: HomePreview } = {}) {
                         <img src={b.logo} alt="" width={32} height={32} loading="lazy" decoding="async" className="size-full object-contain" />
                       </span>
                       <span className="min-w-0 leading-tight">
-                        <span className="block font-mono text-[9.5px] tracking-[0.08em] text-[#5c5c56] uppercase">Featured on</span>
+                        <span className="block font-mono text-[9.5px] tracking-[0.08em] text-[#5c5c56] uppercase">Featured on </span>
                         <span className="block truncate text-[15px] font-semibold tracking-[-0.01em]">{b.name}</span>
                       </span>
                     </a>

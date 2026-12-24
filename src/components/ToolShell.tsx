@@ -665,7 +665,7 @@ export function ToolGuide({
                   <span className={cn('size-2', i === 0 ? 'bg-[var(--line-strong)]' : 'bg-[var(--sky)]')} aria-hidden="true" />
                   {label}
                 </figcaption>
-                <pre className="overflow-x-auto px-4 py-3 font-mono text-[12.5px] leading-relaxed whitespace-pre-wrap">{text}</pre>
+                <pre tabIndex={0} className="overflow-x-auto px-4 py-3 font-mono text-[12.5px] leading-relaxed whitespace-pre-wrap">{text}</pre>
               </figure>
             ))}
           </div>

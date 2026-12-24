@@ -926,6 +926,8 @@ export default function PdfWorkspace({ operation = 'rotate', startWith }: { oper
           ref={input}
           type="file"
           accept="application/pdf,.pdf,image/*"
+          aria-label="Open a PDF or an image"
+          tabIndex={-1}
           className="sr-only"
           onChange={(e) => {
             const picked = Array.from(e.target.files ?? []);

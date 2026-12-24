@@ -74,7 +74,7 @@ export default function ColorTool() {
           <div className="grid md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
             <div className="space-y-3 border-b p-4 md:border-r md:border-b-0">
               <div className="h-36 rounded-xl border bg-[repeating-conic-gradient(var(--bg-subtle)_0_25%,transparent_0_50%)] bg-[length:16px_16px]">
-                <div className="h-full rounded-xl" style={{ background: toHex(color) }} aria-label="Color preview" />
+                <div className="h-full rounded-xl" style={{ background: toHex(color) }} role="img" aria-label="Color preview" />
               </div>
               <ContrastCard color={color} against={WHITE} name="white" />
               <ContrastCard color={color} against={BLACK} name="black" />
