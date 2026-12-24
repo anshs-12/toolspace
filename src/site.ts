@@ -210,13 +210,13 @@ export const PAGES: Page[] = [
   {
     id: 'diff-checker',
     path: '/diff-checker/',
-    title: 'Diff checker - compare text and code, free | toolspace',
+    title: 'Diff checker: compare text, code and files side by side',
     description:
-      'Compare two texts, code or files side by side, line by line and word by word. Free and open source, no account, and your text never leaves your browser.',
+      'Paste two versions and see every change line by line and word by word. Side-by-side or unified, ignore whitespace, no account, nothing uploaded.',
     name: 'Diff checker',
     blurb: 'Compare two texts or files, line by line and word by word.',
     priority: 0.9,
-    lastmod: '2026-10-13',
+    lastmod: '2026-12-25',
   },
   {
     id: 'json-diff',
@@ -243,13 +243,13 @@ export const PAGES: Page[] = [
   {
     id: 'json-validator',
     path: '/json-validator/',
-    title: 'JSON validator: the exact line and column of the error',
+    title: 'JSON syntax checker: the exact line and column of the error',
     description:
-      'Paste JSON and get the line and column where it breaks, a plain explanation of the error, and duplicate keys flagged. Nothing is uploaded.',
+      'Paste JSON and get the line and column where it breaks, a plain explanation of what went wrong, and duplicate keys flagged. Free, nothing uploaded.',
     name: 'JSON validator',
     blurb: 'Check JSON syntax and see exactly where it breaks.',
     priority: 0.8,
-    lastmod: '2026-11-04',
+    lastmod: '2026-12-25',
   },
   {
     id: 'i18n-json-checker',

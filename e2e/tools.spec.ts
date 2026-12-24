@@ -13,7 +13,7 @@ async function editorText(page: Page, label: string): Promise<string> {
 
 const TOOLS = [
   { path: '/json-formatter/', h1: 'JSON formatter', title: /^JSON formatter/ },
-  { path: '/json-validator/', h1: 'JSON validator', title: /^JSON validator/ },
+  { path: '/json-validator/', h1: 'JSON validator', title: /^JSON syntax checker/ },
   { path: '/json-to-csv/', h1: 'JSON to CSV converter', title: /^JSON to CSV/ },
   { path: '/json-to-yaml/', h1: 'JSON to YAML converter', title: /^JSON to YAML/ },
   { path: '/json-viewer/', h1: 'JSON viewer', title: /^JSON viewer/ },
