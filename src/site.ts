@@ -201,7 +201,7 @@ export const PAGES: Page[] = [
     name: 'All tools',
     blurb: 'Every toolspace tool on one page.',
     priority: 1.0,
-    lastmod: '2026-11-24',
+    lastmod: '2026-12-28',
     aiSummary:
       'The home page of toolspace (toolspace.tech), a free and open source collection of developer tools (diff, JSON, encoding, text, code, image and web utilities) that run entirely in the browser, with no sign-up and no uploads.',
   },
