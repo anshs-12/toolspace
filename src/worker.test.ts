@@ -80,6 +80,28 @@ describe('worker: old section-prefixed tool URLs', () => {
   });
 });
 
+describe('worker: one address per page, and caching by file name', () => {
+  it('sends a page path without its trailing slash to the page, permanently, keeping the query', async () => {
+    const res = await worker.fetch(new Request(`${SITE_URL}/json-formatter?a=1`), env);
+    expect(res.status).toBe(308);
+    expect(res.headers.get('location')).toBe(`${SITE_URL}/json-formatter/?a=1`);
+    // A path that is not a page is left to the asset layer, which answers 404
+    const notAPage = await worker.fetch(new Request(`${SITE_URL}/not-a-page`), env);
+    expect(notAPage.status).toBe(200);
+    expect(await notAPage.text()).toBe('asset /not-a-page');
+  });
+
+  it('keeps content-hashed build files and versioned media instead of revalidating them', async () => {
+    const js = await worker.fetch(new Request(`${SITE_URL}/assets/main-kNUAAkD2.js`), env);
+    expect(js.headers.get('Cache-Control')).toBe('public, max-age=31536000, immutable');
+    const card = await worker.fetch(new Request(`${SITE_URL}/og/json-formatter.png`), env);
+    expect(card.headers.get('Cache-Control')).toBe('public, max-age=2592000');
+    // A file whose name outlives its content keeps the asset layer's own policy
+    const theme = await worker.fetch(new Request(`${SITE_URL}/theme-init.js`), env);
+    expect(theme.headers.get('Cache-Control')).toBeNull();
+  });
+});
+
 describe('worker: MCP registry token', () => {
   it('serves the token as plain text, not a download, with the exact bytes', async () => {
     const withFile = { ASSETS: { fetch: async () => new Response(MCP_REGISTRY_TOKEN, { headers: { 'Content-Type': 'application/octet-stream' } }) } };
@@ -146,6 +168,8 @@ describe('worker: markdown for agents', () => {
       expect(html.headers.get('Content-Type'), accept).toBe('text/html');
       expect(html.headers.get('Vary')).toBe('Accept');
       expect(html.headers.get('Link')).toContain(`<${SITE_URL}/llms.txt>; rel="describedby"`);
+      // and the same page as markdown, for an agent that reads headers only
+      expect(html.headers.get('Link')).toContain(`<${SITE_URL}/json-formatter.md>; rel="alternate"; type="text/markdown"`);
     }
     // No Accept header at all: HTML
     expect((await get('/json-formatter/')).headers.get('Content-Type')).toBe('text/html');

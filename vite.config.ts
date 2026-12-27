@@ -8,7 +8,7 @@ import { build, defineConfig, type HtmlTagDescriptor, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 import { CSP, GAME_CSP, UMAMI_HOST, UMAMI_WEBSITE_ID } from './src/csp';
-import { CONTACT_EMAIL, GOOGLE_SITE_VERIFICATION, PAGES, REPO_URL, SITE_NAME, SITE_URL, WHATISNEW_VERIFY, type Page, type PageId } from './src/site';
+import { AUTHOR_URL, CONTACT_EMAIL, GOOGLE_SITE_VERIFICATION, PAGES, REPO_URL, SITE_NAME, SITE_URL, WHATISNEW_VERIFY, type Page, type PageId } from './src/site';
 import { markdownPath } from './src/lib/md/negotiate';
 import { TOOL_CONTENT } from './src/tools/content';
 import { DIFF_CONTENT } from './src/components/diffContent';
@@ -97,6 +97,14 @@ function contentSecurityPolicy(): Plugin {
 
 const isToolPage = (id: PageId): id is keyof typeof TOOL_CONTENT => id in TOOL_CONTENT;
 
+/** The person who writes and maintains the site; named on guides and as the organization's founder. */
+const AUTHOR = {
+  '@type': 'Person',
+  name: 'Ansh',
+  url: AUTHOR_URL,
+  sameAs: [AUTHOR_URL],
+};
+
 /** The site as an organization, with the square logo search results can show. */
 const ORGANIZATION = {
   '@type': 'Organization',
@@ -104,7 +112,8 @@ const ORGANIZATION = {
   url: `${SITE_URL}/`,
   logo: { '@type': 'ImageObject', url: `${SITE_URL}/icon-512.png`, width: 512, height: 512 },
   email: CONTACT_EMAIL,
-  sameAs: [REPO_URL],
+  founder: AUTHOR,
+  sameAs: [REPO_URL, AUTHOR_URL],
 };
 
 /** Home → section → page, the same trail the page shows, for the breadcrumb under a search result. */
@@ -130,6 +139,7 @@ function collection(page: Page, group: string): object {
     name: page.name,
     url: `${SITE_URL}${page.path}`,
     description: page.description,
+    inLanguage: 'en',
     isPartOf: { '@type': 'WebSite', name: SITE_NAME, url: `${SITE_URL}/` },
     mainEntity: {
       '@type': 'ItemList',
@@ -154,8 +164,10 @@ function structuredData(page: Page): HtmlTagDescriptor {
       url,
       datePublished: guide.published,
       dateModified: page.lastmod ?? guide.published,
-      author: ORGANIZATION,
+      // The person who wrote it, and the site that publishes it
+      author: AUTHOR,
       publisher: ORGANIZATION,
+      inLanguage: 'en',
       mainEntityOfPage: url,
     });
   } else if (isSectionPage(page.id)) {
@@ -174,6 +186,7 @@ function structuredData(page: Page): HtmlTagDescriptor {
       applicationCategory: page.id === 'tic-tac-toe' ? 'GameApplication' : 'DeveloperApplication',
       operatingSystem: 'Any (runs in the browser)',
       isAccessibleForFree: true,
+      inLanguage: 'en',
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
       // The references listed under "Sources" on the page
       ...(sources?.length ? { citation: sources.map((s) => ({ '@type': 'CreativeWork', name: s.title, url: s.url })) } : {}),

@@ -28,7 +28,8 @@ export const SITE_DESCRIPTION =
 export const PRIVATE_PATHS = ['/_md/'];
 
 /** Crawlers named in robots.txt, all allowed. Anything else falls under "User-agent: *", which is also allowed. */
-const SEARCH_CRAWLERS = ['OAI-SearchBot', 'ChatGPT-User', 'Claude-SearchBot', 'Claude-User', 'PerplexityBot', 'Perplexity-User'];
+const SEARCH_ENGINES = ['Googlebot', 'Bingbot', 'DuckDuckBot', 'Applebot', 'YandexBot', 'Amazonbot'];
+const SEARCH_CRAWLERS = ['OAI-SearchBot', 'ChatGPT-User', 'Claude-SearchBot', 'Claude-User', 'PerplexityBot', 'Perplexity-User', 'meta-externalagent'];
 const TRAINING_CRAWLERS = ['GPTBot', 'ClaudeBot', 'Google-Extended', 'Applebot-Extended', 'CCBot', 'Bytespider'];
 
 const mdLink = (id: PageId, text = pageById(id).name) => `- ${link(text, markdownPath(pageById(id).path))}: ${pageById(id).blurb}`;
@@ -41,6 +42,10 @@ export function robotsTxt(): string {
 # The MCP endpoint at ${SITE_URL}${MCP_PATH} is allowed for crawlers and agents too, and is named in every group below.
 
 User-agent: *
+${rules}
+
+# Search engine crawlers: allowed, so the pages can be indexed and ranked
+${SEARCH_ENGINES.map((b) => `User-agent: ${b}`).join('\n')}
 ${rules}
 
 # AI search and user-fetch crawlers: allowed, so answer engines can cite these pages

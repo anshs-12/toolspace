@@ -195,7 +195,7 @@ export const PAGES: Page[] = [
   {
     id: 'home',
     path: '/',
-    title: 'toolspace - free, open source developer tools',
+    title: 'Free online dev tools that run in your browser | toolspace',
     description:
       'Free, open source developer tools that run in your browser: diff checker, JSON formatter, Base64, regex, JWT decoder, image compressor and more. No signup.',
     name: 'All tools',

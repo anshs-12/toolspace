@@ -11,7 +11,7 @@
  * src/lib/md/siteFiles.ts).
  */
 import { OLD_HOST, PAGES, SITE_URL } from './site';
-import { CATALOG_PATH, markdownFile, pageForApiPath, pageForMarkdownPath, prefersMarkdown } from './lib/md/negotiate';
+import { CATALOG_PATH, markdownFile, markdownPath, pageForApiPath, pageForMarkdownPath, prefersMarkdown } from './lib/md/negotiate';
 import { CORS, MARKDOWN_CACHE, markdownNotFound, markdownResponse, optionsResponse } from './lib/md/http';
 import { type CounterBinding } from './mcp/counter';
 import { MCP_PATH, handleMcp } from './mcp/server';
@@ -143,6 +143,21 @@ function legacySectionPath(pathname: string): string | null {
   return `/${tool}/`;
 }
 
+/**
+ * Files whose names change when their content does (the build's hashed /assets/, and the
+ * versioned media folders) can be kept by the browser instead of being revalidated on every
+ * page view, which is what the asset layer's default max-age=0 makes it do. Nothing here is
+ * served under a name that outlives its content, so a deploy cannot leave a stale copy behind.
+ */
+const IMMUTABLE_CACHE = 'public, max-age=31536000, immutable';
+const MEDIA_CACHE = 'public, max-age=2592000';
+
+function cacheRule(pathname: string): string | null {
+  if (pathname.startsWith('/assets/')) return IMMUTABLE_CACHE;
+  if (pathname.startsWith('/og/') || pathname.startsWith('/badges/') || pathname.startsWith('/pdfjs/') || pathname.startsWith('/game/')) return MEDIA_CACHE;
+  return null;
+}
+
 /** Copies a response so its headers can be changed. */
 function withHeaders(res: Response, headers: Record<string, string>): Response {
   const out = new Response(res.body, res);
@@ -165,6 +180,10 @@ export default {
     // /pdf-tools/merge-pdf/ and its siblings: permanent, straight to the tool's own route
     const legacy = legacySectionPath(pathname);
     if (legacy) return Response.redirect(`${SITE_URL}${legacy}${url.search}`, 301);
+    // One address per page: a page's path without its trailing slash goes there permanently.
+    // The asset layer's own answer is a temporary (307) redirect, which tells a search engine
+    // nothing about which URL is the page, so it is answered here instead.
+    if (!pathname.endsWith('/') && PAGE_PATHS.has(`${pathname}/`)) return Response.redirect(`${SITE_URL}${pathname}/${url.search}`, 308);
     if (pathname === SOCKET_PATH || pathname === PRESENCE_PATH) {
       const drop = (status: number) => new Response(null, { status, headers: { 'Cache-Control': 'no-store' } });
       if (request.method !== 'GET' || request.headers.get('Upgrade')?.toLowerCase() !== 'websocket') return drop(426);
@@ -254,13 +273,22 @@ export default {
       return serveMarkdown(env, request, pathname, true);
     }
 
+    // Hashed build files and versioned media: cache them for as long as their names are valid
+    const cache = read ? cacheRule(pathname) : null;
+    if (cache) {
+      const cached = await env.ASSETS.fetch(request);
+      return cached.ok ? withHeaders(cached, { 'Cache-Control': cache }) : cached;
+    }
+
     const res = await env.ASSETS.fetch(request);
     if (AGENT_FILES.has(pathname)) {
       if (request.method === 'OPTIONS') return optionsResponse();
       return withHeaders(res, { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': MARKDOWN_CACHE, ...CORS });
     }
     if (res.headers.get('Content-Type')?.includes('text/html')) {
-      const headers: Record<string, string> = { Link: DESCRIBED_BY };
+      // describedby: the agent files. alternate: the same page as markdown, for an agent that reads headers only
+      const markdown = PAGE_PATHS.has(pathname) ? `, <${SITE_URL}${markdownPath(pathname)}>; rel="alternate"; type="text/markdown"` : '';
+      const headers: Record<string, string> = { Link: `${DESCRIBED_BY}${markdown}` };
       // Prevent Cloudflare's automatic Web Analytics snippet on the game only.
       // https://developers.cloudflare.com/web-analytics/faq/
       if (pathname === GAME_PATH || pathname === GAME_PATH.slice(0, -1)) {
