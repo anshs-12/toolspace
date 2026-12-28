@@ -179,6 +179,11 @@ function structuredData(page: Page): HtmlTagDescriptor {
       : page.id === 'diff-checker' || page.id === 'json-diff'
         ? DIFF_CONTENT[page.id === 'json-diff' ? 'json' : 'text'].sources
         : undefined;
+    // Which section hub this tool belongs to, when it belongs to one: the same trail the
+    // breadcrumb shows, stated as a relationship so an engine can see the structure rather
+    // than infer it from links alone.
+    const section = page.id === 'home' ? null : sectionPathFor(groupOf(page.id));
+    const sectionPage = section ? PAGES.find((p) => p.path === section) : undefined;
     graph.push({
       '@type': 'SoftwareApplication',
       name: page.id === 'home' ? 'toolspace' : `${page.name} by toolspace`,
@@ -188,6 +193,7 @@ function structuredData(page: Page): HtmlTagDescriptor {
       operatingSystem: 'Any (runs in the browser)',
       isAccessibleForFree: true,
       inLanguage: 'en',
+      ...(sectionPage ? { isPartOf: { '@type': 'CollectionPage', name: sectionPage.name, url: `${SITE_URL}${sectionPage.path}` } } : {}),
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
       // The references listed under "Sources" on the page
       ...(sources?.length ? { citation: sources.map((s) => ({ '@type': 'CreativeWork', name: s.title, url: s.url })) } : {}),
