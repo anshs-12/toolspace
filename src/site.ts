@@ -483,7 +483,7 @@ export const PAGES: Page[] = [
     path: '/guides/diffchecker-alternative/',
     title: 'Diffchecker alternative with no upload, free | toolspace',
     description:
-      'A Diffchecker alternative that does not upload your text: what the free Diffchecker plan limits each month, what runs in your browser here, and where Diffchecker wins.',
+      'A Diffchecker alternative that never uploads your text: what the free plan limits each month, what runs in your browser here, and where Diffchecker wins.',
     name: 'Diffchecker alternative',
     blurb: 'The limits, the differences, who wins when.',
     priority: 0.7,
@@ -505,7 +505,7 @@ export const PAGES: Page[] = [
     path: '/guides/it-tools-alternative/',
     title: 'An IT-Tools alternative with PDF, audio and video tools',
     description:
-      'IT-Tools is a strong developer toolbox, but it does not touch files. What each one covers, where IT-Tools wins, and the PDF, audio and video tools it does not have.',
+      'IT-Tools is a strong developer toolbox, but it does not touch files. What each covers, where IT-Tools wins, and the PDF, audio and video tools it lacks.',
     name: 'IT-Tools alternative',
     blurb: 'A fair comparison, including where IT-Tools wins.',
     priority: 0.7,
