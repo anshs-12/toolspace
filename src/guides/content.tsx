@@ -31,7 +31,7 @@ export const JSON_MESSAGES: [wrote: string, chrome: string, safari: string, fix:
   ['{"a": 01}', 'Unexpected number in JSON at position 7', "Expected '}'", 'Drop the leading zero, or make it a string.'],
 ];
 
-/** From diffchecker.com/pricing on 25 December 2026, beside what the diff checker here does. */
+/** From diffchecker.com/pricing on 28 December 2026, beside what the diff checker here does. */
 const DIFF_FEATURES: [feature: string, theirs: string, ours: string][] = [
   ['Side-by-side view', 'Included', 'Included'],
   ['Unified view', '5 tries a month', 'Included'],
@@ -43,6 +43,25 @@ const DIFF_FEATURES: [feature: string, theirs: string, ours: string][] = [
   ['Merge changes', '10 tries a month', 'Included'],
   ['Export as PDF', '5 tries a month', 'Included, through the print dialog'],
   ['AI summary of changes', '5 full summaries a month', 'Not available'],
+];
+
+/**
+ * IT-Tools' own tool list against this site's, by category, from it-tools.tech and
+ * github.com/CorentinTh/it-tools on 28 December 2026. Only what both sites publish.
+ */
+const IT_TOOLS_COMPARISON: [category: string, theirs: string, ours: string][] = [
+  ['Hash, HMAC, bcrypt, RSA keys', 'Yes, several', 'Hash generator only'],
+  ['UUID, ULID, tokens, passwords', 'Yes', 'UUID and password generator'],
+  ['IPv4/IPv6, MAC, IBAN, phone', 'Yes', 'Subnet calculator only'],
+  ['Encoders and converters', 'YAML, TOML, XML, JSON both ways', 'JSON, YAML, CSV, XML, Base64, URL'],
+  ['Text and JSON diff', 'A quick comparison', 'Full diff checker with merge and .patch'],
+  ['PDF tools', 'One: a signature checker', 'More than thirty'],
+  ['Image tools', 'SVG placeholders, camera recorder', 'Compress, resize, crop, convert, EXIF, favicon'],
+  ['Audio tools', 'None', 'Trim, fade, normalise, speed, WAV, waveform'],
+  ['Video tools', 'Camera recorder', 'GIF, sticker, frames, trim, compress'],
+  ['Runs on your own server', 'Yes, one Docker container', 'Build it from source and serve it anywhere'],
+  ['Licence', 'GPL-3.0', 'MIT'],
+  ['Account needed', 'No', 'No'],
 ];
 
 /**
@@ -1034,8 +1053,9 @@ const user = JSON.parse(body);`}</Code>
           on 25 December 2026, and may have changed since.
         </p>
         <p>
-          In short: to compare text, code or JSON, toolspace gives you without a limit what Diffchecker’s free plan gives you a few
-          times a month. To compare Word files, spreadsheets or whole folders, use Diffchecker.
+          In short: to compare text, code or JSON, toolspace gives you without a limit what Diffchecker's free plan gives you a few times a month,
+          and nothing you paste leaves the tab. To compare Word files, spreadsheets, images or whole folders, to get an AI summary of the changes, or
+          to keep a saved comparison a colleague can open, use Diffchecker.
         </p>
 
         <h2>Text comparison, free plan against free tool</h2>
@@ -1063,14 +1083,18 @@ const user = JSON.parse(body);`}</Code>
           Diffchecker’s Pro + Desktop plan removes those limits for $15 per user a month. toolspace has no paid plan and no account.
         </p>
 
-        <h2>Where your text goes</h2>
+        <h2>What “no upload” means on this site</h2>
         <p>
-          On toolspace the comparison runs in your browser tab, and it keeps working with the network off. A share link carries both
-          texts inside the link, after the #, a part browsers do not send to a server. Diffchecker saves shared comparisons on its
-          site, and recommends its paid desktop app when files must not leave your computer.
+          The comparison runs in your browser tab, against the text you pasted, and it keeps working with the network off. A share link carries both
+          texts inside the link itself, after the <code>#</code>, a part browsers do not send anywhere. You can check that rather than take it: open the
+          page, switch your connection off, and compare two texts.
+        </p>
+        <p>
+          Diffchecker’s own pricing page lists “Your files never leave your device” as a Desktop feature of the paid plan, which tells you where the web
+          version does its work. Its free plan needs no sign-up either, so the difference between the two is not “account or no account”.
         </p>
 
-        <h2>Choose Diffchecker when you need</h2>
+        <h2>Where Diffchecker is better</h2>
         <ul>
           <li>Word, PowerPoint or Excel files compared as documents, or a redline with tracked changes.</li>
           <li>Two folders compared at once.</li>
@@ -1079,7 +1103,7 @@ const user = JSON.parse(body);`}</Code>
           <li>An AI summary of the changes, or support and single sign-on for a company.</li>
         </ul>
 
-        <h2>Choose toolspace when you need</h2>
+        <h2>Where toolspace is the better fit</h2>
         <ul>
           <li>Text, code or config files compared often, with every option on.</li>
           <li>
@@ -1098,6 +1122,13 @@ const user = JSON.parse(body);`}</Code>
         </ul>
         <ToolLink id="diff-checker" />
 
+        <h2>How to check any comparison tool, including this one</h2>
+        <p>
+          Open the tool, open your browser’s developer tools, and watch the Network panel while you compare two texts. A tool that uploads shows a
+          request carrying your text; one that does not shows nothing but analytics. The same test works on Diffchecker, and it is written out step by
+          step in <a href="/guides/safe-to-paste-online/">how to tell whether an online tool sends your data away</a>.
+        </p>
+
         <h2>If you would rather install something</h2>
         <p>
           <a href="https://winmerge.org/" target="_blank" rel="noopener noreferrer">
@@ -1110,6 +1141,103 @@ const user = JSON.parse(body);`}</Code>
           on Linux are free, open source, work offline and compare folders. If the files are in git, <code>git diff</code> is already
           on your machine.
         </p>
+      </>
+    ),
+  },
+  'guide-it-tools': {
+    ...GUIDE_META['guide-it-tools'],
+    body: (
+      <>
+        <p>
+          IT-Tools is a well-made, open source collection of developer utilities, and it is the first thing many people install when they want a toolbox
+          they host themselves. This page is the comparison for the case where the job is not a hash or a UUID but a file: a PDF to shrink, an audio clip
+          to trim, a video to turn into a GIF. We make toolspace, so read it knowing that; every IT-Tools detail below comes from its own{' '}
+          <a href="https://it-tools.tech/" target="_blank" rel="noopener noreferrer">
+            tool list
+          </a>{' '}
+          and{' '}
+          <a href="https://github.com/CorentinTh/it-tools" target="_blank" rel="noopener noreferrer">
+            repository
+          </a>{' '}
+          as they read on 28 December 2026.
+        </p>
+
+        <h2>The difference in one line</h2>
+        <p>
+          IT-Tools is broader on cryptography, networking and encoding, and you can run it on your own server. toolspace is narrower on those and much
+          wider on files: the PDF, audio and video tools work in the browser here, while IT-Tools has one PDF tool (a signature checker) and a camera
+          recorder.
+        </p>
+
+        <h2>Side by side</h2>
+        <div className="table-box" tabIndex={0} role="region" aria-label="IT-Tools and toolspace, by category">
+          <table>
+            <thead>
+              <tr>
+                <th>Category</th>
+                <th>IT-Tools</th>
+                <th>toolspace</th>
+              </tr>
+            </thead>
+            <tbody>
+              {IT_TOOLS_COMPARISON.map(([category, theirs, ours]) => (
+                <tr key={category}>
+                  <td>{category}</td>
+                  <td>{theirs}</td>
+                  <td>{ours}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        <h2>Where IT-Tools is better</h2>
+        <ul>
+          <li>
+            Self-hosting. It runs as a Docker container behind your own domain, so the tools sit inside your network and under your logs. toolspace is a
+            public site you cannot run privately, though its{' '}
+            <a href={REPO_URL} target="_blank" rel="noopener noreferrer">
+              source
+            </a>{' '}
+            is open and can be built and served anywhere.
+          </li>
+          <li>
+            Cryptography and networking depth: BIP39 passphrases, HMAC, RSA key pairs, bcrypt, ULID, IPv4 range expansion, MAC address lookup, IBAN and
+            phone number parsing. None of that is here.
+          </li>
+          <li>
+            Its own text diff and JSON diff for a quick comparison, and converters between YAML, TOML, XML and JSON in both directions.
+          </li>
+          <li>One project, one licence (GPL-3.0), and about 41,600 stars on GitHub when this was written.</li>
+        </ul>
+
+        <h2>Where toolspace is the better fit</h2>
+        <ul>
+          <li>
+            Files. More than thirty <a href="/pdf-tools/">PDF tools</a>: merge, split, organise, compress, crop, redact, sign, fill a form, OCR, convert
+            to text or Markdown. IT-Tools' one PDF tool checks signatures.
+          </li>
+          <li>
+            <a href="/audio-tools/">Audio</a> and <a href="/video-tools/">Video</a>: trim, fade, normalise, change speed, convert to WAV, draw a
+            waveform, and turn a clip into a GIF, a sticker or a set of frames. IT-Tools records from a camera and does nothing else with media.
+          </li>
+          <li>
+            A full <ToolLink id="diff-checker">diff checker</ToolLink> rather than a quick text diff: side by side or unified, character level, ignore
+            whitespace, merge changes, and a <code>.patch</code> export.
+          </li>
+          <li>
+            The file tools never upload. Each one does the work in your tab, so the PDF, image, audio and video pages still work on a work laptop that
+            blocks file uploads.
+          </li>
+        </ul>
+
+        <h2>The honest bottom line</h2>
+        <p>
+          If you want a toolbox on your own server for hashing, encoding and network work, install IT-Tools; it is good at that, and you keep the
+          traffic. If the job is a PDF, an image, an audio clip or a video in the browser without an upload, that is what this site is for. Plenty of
+          people will want both, and nothing here is meant to talk you out of the other one.
+        </p>
+        <ToolLink id="pdf-tools" />
       </>
     ),
   },

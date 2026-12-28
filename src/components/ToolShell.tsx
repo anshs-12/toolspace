@@ -147,6 +147,7 @@ export const TOOL_ICONS: Record<ToolPageId, typeof Columns2> = {
   'guide-json-errors-list': BookOpen,
   'guide-upload-limits': BookOpen,
   'guide-diffchecker': BookOpen,
+  'guide-it-tools': BookOpen,
   changelog: History,
   'case-converter': CaseSensitive,
   'title-case': Heading,

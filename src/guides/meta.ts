@@ -1,6 +1,6 @@
 /** Titles and dates of guides and other text pages, kept free of React so the build config can read them. */
 
-export type GuideId = 'guide-compare-json' | 'guide-json-to-csv' | 'guide-compare-files' | 'guide-json-errors' | 'guide-pdf-tools' | 'guide-safe-paste' | 'guide-redact-pdf' | 'guide-json-errors-list' | 'guide-upload-limits' | 'guide-diffchecker' | 'changelog' | 'about' | 'contact' | 'mcp' | 'privacy' | 'terms';
+export type GuideId = 'guide-compare-json' | 'guide-json-to-csv' | 'guide-compare-files' | 'guide-json-errors' | 'guide-pdf-tools' | 'guide-safe-paste' | 'guide-redact-pdf' | 'guide-json-errors-list' | 'guide-upload-limits' | 'guide-diffchecker' | 'guide-it-tools' | 'changelog' | 'about' | 'contact' | 'mcp' | 'privacy' | 'terms';
 
 export { CONTACT_EMAIL } from '../site';
 
@@ -60,9 +60,15 @@ export const GUIDE_META: Record<GuideId, { h1: string; lede: string; published: 
     kind: 'guide',
   },
   'guide-diffchecker': {
-    h1: 'A free Diffchecker alternative, compared fairly',
-    lede: 'Which features are limited on the free Diffchecker plan, what toolspace does without a limit, and the jobs where Diffchecker is the better choice.',
+    h1: 'A Diffchecker alternative that keeps your text in the browser',
+    lede: 'If you are looking for a Diffchecker alternative because you would rather not paste code, logs or config into someone else’s server, this is the comparison: what the free plan limits, what runs in your tab here, and the jobs where Diffchecker is still the better tool.',
     published: '2026-12-25',
+    kind: 'guide',
+  },
+  'guide-it-tools': {
+    h1: 'An IT-Tools alternative that also handles PDF, audio and video',
+    lede: 'IT-Tools is a good open source toolbox and this page says so. The difference is files: its own tool list has one PDF tool and a camera recorder, and nothing for audio or video. What each one covers, checked against IT-Tools’ list on 28 December 2026.',
+    published: '2026-12-28',
     kind: 'guide',
   },
   'changelog': {

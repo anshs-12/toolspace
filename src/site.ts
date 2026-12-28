@@ -50,6 +50,7 @@ export type PageId =
   | 'guide-json-errors-list'
   | 'guide-upload-limits'
   | 'guide-diffchecker'
+  | 'guide-it-tools'
   | 'changelog'
   | 'web-tools'
   | 'json-tools'
@@ -471,13 +472,24 @@ export const PAGES: Page[] = [
   {
     id: 'guide-diffchecker',
     path: '/guides/diffchecker-alternative/',
-    title: 'Free Diffchecker alternative, compared fairly',
+    title: 'Diffchecker alternative with no upload, free | toolspace',
     description:
-      'What the free Diffchecker plan limits per month, what toolspace does without limits or uploads, and when Diffchecker is the better choice.',
+      'A Diffchecker alternative that does not upload your text: what the free Diffchecker plan limits each month, what runs in your browser here, and where Diffchecker wins.',
     name: 'Diffchecker alternative',
     blurb: 'The limits, the differences, who wins when.',
     priority: 0.7,
-    lastmod: '2026-12-25',
+    lastmod: '2026-12-28',
+  },
+  {
+    id: 'guide-it-tools',
+    path: '/guides/it-tools-alternative/',
+    title: 'An IT-Tools alternative with PDF, audio and video tools',
+    description:
+      'IT-Tools is a strong developer toolbox, but it does not touch files. What each one covers, where IT-Tools wins, and the PDF, audio and video tools it does not have.',
+    name: 'IT-Tools alternative',
+    blurb: 'A fair comparison, including where IT-Tools wins.',
+    priority: 0.7,
+    lastmod: '2026-12-28',
   },
   {
     id: 'case-converter',
@@ -1807,7 +1819,8 @@ export const KEYWORDS: Partial<Record<PageId, string[]>> = {
   'image-to-size': ['compress image to 50kb', 'compress image to 20kb', 'compress jpeg to 100kb', 'reduce photo size in kb', 'photo and signature size for form', 'image size limit'],
   'guide-json-errors-list': ['unexpected token in json', 'unexpected end of json input', 'json parse error', 'is not valid json', 'doctype is not valid json'],
   'guide-upload-limits': ['compress pdf to 200kb', 'compress pdf to 100kb', 'reduce file size for upload', 'file too large'],
-  'guide-diffchecker': ['diffchecker alternative', 'diffchecker free', 'diffchecker vs toolspace'],
+  'guide-diffchecker': ['diffchecker alternative', 'diffchecker alternative no upload', 'diffchecker free', 'diffchecker vs toolspace', 'diff checker without upload'],
+  'guide-it-tools': ['it-tools alternative', 'it tools alternative', 'it-tools vs', 'self hosted dev tools', 'developer tools with pdf'],
   'guide-safe-paste': ['is it safe to use online json formatter', 'online json formatter security', 'json formatter without upload', 'safe json formatter', 'paste api key online'],
   'guide-redact-pdf': ['how to redact a pdf', 'black out text in pdf permanently', 'can redacted pdf be unredacted', 'remove hidden text from pdf'],
   'home': [
