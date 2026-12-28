@@ -87,7 +87,7 @@ export const DIFF_CONTENT: Record<Variant, DiffPageContent> = {
       { title: 'Missing type changes', body: '1 and "1" look alike but are a number and a string. The diff marks the quotes, so check changed values closely.' },
       { title: 'Comparing invalid JSON', body: 'A trailing comma or single quotes make the file invalid, and it can’t be formatted. Fix it in the JSON validator first; the error shows the exact line.' },
     ],
-    related: ['diff-checker', 'guide-compare-json', 'json-formatter', 'json-validator'],
+    related: ['guide-compare-json', 'diff-checker', 'json-formatter', 'json-validator'],
     sources: [
       { title: 'RFC 8259: The JSON Data Interchange Format', url: 'https://datatracker.ietf.org/doc/html/rfc8259', about: 'the JSON standard, including why object key order carries no meaning' },
       { title: 'An O(ND) Difference Algorithm and Its Variations (Myers, 1986)', url: 'https://doi.org/10.1007/BF01840446', about: 'the algorithm used to find the shortest set of changes' },

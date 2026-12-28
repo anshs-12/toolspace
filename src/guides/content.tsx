@@ -1170,6 +1170,11 @@ const user = JSON.parse(body);`}</Code>
         </ul>
         <ToolLink id="diff-checker" />
 
+        <p>
+          If the question is not which tool keeps the text in the browser but which of the two to use, the short answer with the table that
+          decides it is on <a href="/guides/toolspace-vs-diffchecker/">toolspace vs Diffchecker</a>.
+        </p>
+
         <h2>How to check any comparison tool, including this one</h2>
         <p>
           Open the tool, open your browser’s developer tools, and watch the Network panel while you compare two texts. A tool that uploads shows a
