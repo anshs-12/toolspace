@@ -252,6 +252,10 @@ function headTags(page: Page): HtmlTagDescriptor[] {
   const cardUrl = `${SITE_URL}/og/${page.id}.png`;
   const url = `${SITE_URL}${page.path}`;
   const meta = (attrs: Record<string, string>): HtmlTagDescriptor => ({ tag: 'meta', attrs, injectTo: 'head' });
+  // A guide is an article, and says when it was written and last changed; everything else is a page of the site.
+  // Social cards and answer engines read these, and og:type=website on a dated article is simply wrong.
+  const guide = GUIDE_META[page.id as keyof typeof GUIDE_META];
+  const article = guide?.kind === 'guide' ? guide : null;
   return [
     { tag: 'title', children: page.title, injectTo: 'head' },
     meta({ name: 'description', content: page.description }),
@@ -273,7 +277,15 @@ function headTags(page: Page): HtmlTagDescriptor[] {
     meta({ property: 'og:title', content: page.title }),
     meta({ property: 'og:description', content: page.description }),
     meta({ property: 'og:url', content: url }),
-    meta({ property: 'og:type', content: 'website' }),
+    meta({ property: 'og:type', content: article ? 'article' : 'website' }),
+    ...(article
+      ? [
+          meta({ property: 'article:published_time', content: `${article.published}T00:00:00Z` }),
+          meta({ property: 'article:modified_time', content: `${page.lastmod ?? article.published}T00:00:00Z` }),
+          meta({ property: 'article:author', content: AUTHOR_URL }),
+          meta({ property: 'article:section', content: 'Guides' }),
+        ]
+      : []),
     // A card per page, rendered by scripts/og.ts and committed under public/og/. The
     // site-wide /og.png stays as the fallback for anything without one.
     meta({ property: 'og:image', content: cardUrl }),
