@@ -27,7 +27,7 @@ interface Env {
   MCP_USAGE?: CounterBinding;
   /** D1 database behind the /stats page (src/mcp/stats.ts); absent until it exists. */
   USAGE_DB?: UsageDb;
-  /** Umami API key (a Worker secret) behind the home page's tool-run counter (src/lib/toolRuns.ts). */
+  /** Umami API key (a Worker secret) behind the header's tool-run figure (src/lib/toolRuns.ts). */
   UMAMI_API_KEY?: string;
   TIC_TAC_TOE?: { idFromName(name: string): unknown; get(id: unknown): { fetch(request: Request): Promise<Response> } };
 }
@@ -202,7 +202,7 @@ export default {
     if (pathname === MCP_PATH) return handleMcp(request, env, ctx);
     // The usage counts page (src/mcp/stats.ts): server-rendered, noindex, opened by URL only
     if (pathname === STATS_PATH) return handleStats(request, env.USAGE_DB);
-    // The home page's live counter: Umami's tool-run total, the key kept on this side
+    // The header's figure: Umami's tool-run total, the key kept on this side
     if (pathname === TOOL_RUNS_PATH) return handleToolRuns(request, env);
     const read = request.method === 'GET' || request.method === 'HEAD';
 

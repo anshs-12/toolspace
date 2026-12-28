@@ -2,8 +2,8 @@ import { useEffect, useState } from 'react';
 import { TOOL_RUNS_PATH } from './toolRuns';
 
 /**
- * The browser's side of /tool-runs.json, shared by the header's figure and the home page's counter,
- * so a page with both asks once. The last good number is kept for the session: the next page shows
+ * The browser's side of /tool-runs.json, behind the header's figure.
+ * The last good number is kept for the session: the next page shows
  * it at once instead of waiting, and it is asked for again at most once a minute.
  */
 export interface ToolRuns {

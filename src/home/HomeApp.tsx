@@ -13,7 +13,6 @@ import { sectionPathFor } from '@/sections/landings';
 import { VISUALS } from '@/components/visuals';
 import { openToolSearch, useModKey } from '@/lib/toolSearch';
 import PixelField from './PixelField';
-import { ToolRunsCounter } from './ToolRunsCounter';
 
 /** The most-used tools, shown large near the top. */
 export const POPULAR: ToolPageId[] = ['diff-checker', 'json-formatter', 'base64', 'qr-code', 'word-counter', 'password-generator'];
@@ -282,7 +281,6 @@ export default function HomeApp({ preview }: { preview?: HomePreview } = {}) {
                   ))}
                 </ul>
               )}
-              {!compactHero && <ToolRunsCounter />}
             </div>
           </section>
 
@@ -302,7 +300,6 @@ export default function HomeApp({ preview }: { preview?: HomePreview } = {}) {
           {benefits === 'below' && <Promises />}
           {compactHero && (
             <div className="mt-6 flex flex-col items-center gap-3">
-              <ToolRunsCounter />
               <TicTacToeStrip />
             </div>
           )}

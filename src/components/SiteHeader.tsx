@@ -58,7 +58,7 @@ function ThemeSwitch({ resolved, onChange }: { resolved: ResolvedTheme; onChange
 }
 
 /**
- * Every tool run so far, from the same endpoint as the home page's counter. Absent rather than wrong:
+ * Every tool run so far, read through /tool-runs.json. Absent rather than wrong:
  * nothing until there is a real number, and nothing for 0 or when the count can't be read. It shares
  * the search button's space, so nothing else in the header moves when it arrives.
  */

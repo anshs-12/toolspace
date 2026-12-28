@@ -1994,60 +1994,6 @@ main :is(textarea, input:not([type='checkbox']))::placeholder {
   }
 }
 
-/* The home page's live tool-run counter (src/home/ToolRunsCounter.tsx). The slot keeps its height
-   while the number loads, so nothing below it jumps. */
-.run-counter-slot {
-  margin-top: 2.75rem;
-  min-height: 8.5rem;
-}
-.run-counter {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.35rem;
-}
-.run-counter-live {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: color-mix(in oklab, var(--background) 85%, transparent);
-  padding: 0.2rem 0.7rem;
-  font-family: var(--font-mono, ui-monospace, monospace);
-  font-size: 11.5px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--muted-foreground);
-}
-.run-counter-dot {
-  width: 0.5rem;
-  height: 0.5rem;
-  border-radius: 999px;
-  background: #22c55e;
-  box-shadow: 0 0 0 0 rgb(34 197 94 / 0.55);
-  animation: run-counter-pulse 1.8s ease-out infinite;
-}
-@keyframes run-counter-pulse {
-  to { box-shadow: 0 0 0 0.55rem rgb(34 197 94 / 0); }
-}
-.run-counter-num {
-  font-size: clamp(46px, 6.4vw, 88px);
-  line-height: 1;
-  font-weight: 700;
-  letter-spacing: -0.045em;
-  font-variant-numeric: tabular-nums;
-  color: var(--foreground);
-}
-.run-counter-label {
-  font-size: clamp(14px, 1.2vw, 16px);
-  font-weight: 500;
-  color: var(--muted-foreground);
-}
-@media (prefers-reduced-motion: reduce) {
-  .run-counter-dot { animation: none; }
-}
-
 /* The LaTeX editor is the page, not a box on it: the panes take the screen's height
    under the header and the heading, and the text is set at reading size rather than
    the compact size the small converters use. Unlayered on purpose: it has to win over

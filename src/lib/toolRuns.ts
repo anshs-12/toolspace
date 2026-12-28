@@ -1,7 +1,7 @@
 import { UMAMI_WEBSITE_ID } from '../csp';
 
 /**
- * The home page's live counter: how many times the tools have been run, read from
+ * The header's figure: how many times the tools have been run, read from
  * Umami, which already counts each run as a `tool-run` event (src/lib/analytics.ts).
  * Nothing new is collected; the Worker only asks Umami for the total and passes the
  * number on. Umami's account API keys need its Pro plan, so the counter reads the

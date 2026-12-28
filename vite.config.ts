@@ -344,7 +344,7 @@ function pages(): Plugin {
     // In dev, serve llms.txt, mcp.txt, ai.txt and the rest from the same generator the
     // build uses, instead of falling through to the app's HTML
     configureServer(server) {
-      // The home page's tool-run counter. With UMAMI_API_KEY set in the shell it reads the real
+      // The header's tool-run figure. With UMAMI_API_KEY set in the shell it reads the real
       // total through the Worker's own handler; without one it answers a sample marked as such,
       // so the counter can be seen locally and says "sample" instead of "live".
       server.middlewares.use(async (req, res, next) => {
