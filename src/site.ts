@@ -16,6 +16,14 @@ export const AUTHOR_URL = 'https://github.com/Anshs-12';
 export const COFFEE_URL = 'https://buymeacoffee.com/anshx12';
 
 /** The site's name as it writes it (lowercase), used in titles, JSON-LD, llms.txt and ai.txt. */
+/**
+ * What toolspace is, in one sentence, in the same words everywhere it is stated: the
+ * footer of every page, the about page, llms.txt, ai.txt and the JSON-LD. One sentence
+ * that a person or an engine can quote back, so the name has one meaning to attach to.
+ */
+export const SITE_IDENTITY =
+  'toolspace is a free, open source collection of developer tools that run entirely in your browser at toolspace.tech: a diff checker, JSON, PDF, image, audio and video tools, with no account and nothing uploaded.';
+
 export const SITE_NAME = 'toolspace';
 
 /** Contact address, shown on the contact page and in llms.txt and ai.txt. */

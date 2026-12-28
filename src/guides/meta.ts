@@ -3,6 +3,7 @@
 export type GuideId = 'guide-compare-json' | 'guide-json-to-csv' | 'guide-compare-files' | 'guide-json-errors' | 'guide-pdf-tools' | 'guide-safe-paste' | 'guide-redact-pdf' | 'guide-json-errors-list' | 'guide-upload-limits' | 'guide-diffchecker' | 'guide-it-tools' | 'guide-vs-diffchecker' | 'changelog' | 'about' | 'contact' | 'mcp' | 'privacy' | 'terms';
 
 export { CONTACT_EMAIL } from '../site';
+import { SITE_IDENTITY } from '../site';
 
 export const GUIDE_META: Record<GuideId, { h1: string; lede: string; published: string; kind: 'guide' | 'about' | 'contact' }> = {
   'guide-compare-json': {
@@ -85,7 +86,7 @@ export const GUIDE_META: Record<GuideId, { h1: string; lede: string; published: 
   },
   'about': {
     h1: 'About toolspace',
-    lede: 'Free, open source developer tools that run in your browser.',
+    lede: SITE_IDENTITY,
     published: '2026-10-17',
     kind: 'about',
   },

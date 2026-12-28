@@ -18,7 +18,7 @@ import {
   TextSelect,
   WrapText,
 } from 'lucide-react';
-import { AUTHOR_URL, COFFEE_URL, pageById, REPO_URL, type PageId } from '@/site';
+import { AUTHOR_URL, COFFEE_URL, pageById, REPO_URL, SITE_IDENTITY, type PageId } from '@/site';
 import { CoffeePrompt } from '@/components/CoffeePrompt';
 import { LogoMark } from '@/components/Icons';
 import { SECTION_LANDINGS, type SectionPageId } from '@/sections/landings';
@@ -300,7 +300,7 @@ export const Footer: React.FC<{ current: PageId }> = ({ current }) => {
             toolspace
           </a>
           <p className="mt-3 text-[14.5px] leading-relaxed text-muted-foreground">
-            Free, open source developer tools that run in your browser. No sign-up, no uploads.
+            {SITE_IDENTITY}
           </p>
           <button
             type="button"

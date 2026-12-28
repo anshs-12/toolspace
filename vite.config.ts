@@ -8,7 +8,7 @@ import { build, defineConfig, type HtmlTagDescriptor, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 import { CSP, GAME_CSP, UMAMI_HOST, UMAMI_WEBSITE_ID } from './src/csp';
-import { AUTHOR_URL, CONTACT_EMAIL, GOOGLE_SITE_VERIFICATION, PAGES, REPO_URL, SITE_NAME, SITE_URL, WHATISNEW_VERIFY, type Page, type PageId } from './src/site';
+import { AUTHOR_URL, CONTACT_EMAIL, GOOGLE_SITE_VERIFICATION, PAGES, REPO_URL, SITE_IDENTITY, SITE_NAME, SITE_URL, WHATISNEW_VERIFY, type Page, type PageId } from './src/site';
 import { markdownPath } from './src/lib/md/negotiate';
 import { TOOL_CONTENT } from './src/tools/content';
 import { DIFF_CONTENT } from './src/components/diffContent';
@@ -110,6 +110,7 @@ const ORGANIZATION = {
   '@type': 'Organization',
   name: SITE_NAME,
   url: `${SITE_URL}/`,
+  description: SITE_IDENTITY,
   logo: { '@type': 'ImageObject', url: `${SITE_URL}/icon-512.png`, width: 512, height: 512 },
   email: CONTACT_EMAIL,
   founder: AUTHOR,
@@ -213,7 +214,7 @@ function structuredData(page: Page): HtmlTagDescriptor {
   }
   if (page.id === 'home') {
     graph.push({ ...ORGANIZATION, '@id': `${SITE_URL}/#organization` });
-    graph.push({ '@type': 'WebSite', name: 'toolspace', alternateName: 'toolspace.tech', url: `${SITE_URL}/`, publisher: { '@id': `${SITE_URL}/#organization` } });
+    graph.push({ '@type': 'WebSite', name: 'toolspace', alternateName: 'toolspace.tech', url: `${SITE_URL}/`, description: SITE_IDENTITY, inLanguage: 'en', publisher: { '@id': `${SITE_URL}/#organization` } });
   } else {
     graph.push(breadcrumb(page));
   }

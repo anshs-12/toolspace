@@ -10,7 +10,7 @@
  * robots.txt, llms.txt and ai.txt describe the same site: keep them in sync
  * (they're all built here from src/site.ts).
  */
-import { CONTACT_EMAIL, PAGES, REPO_URL, SITE_NAME, SITE_URL, pageById, type PageId } from '@/site';
+import { CONTACT_EMAIL, PAGES, REPO_URL, SITE_IDENTITY, SITE_NAME, SITE_URL, pageById, type PageId } from '@/site';
 import { TOOL_ONLY_GROUPS } from '@/components/ToolShell';
 import { LIMITS } from '@/mcp/limits';
 import { MCP_PATH } from '@/mcp/server';
@@ -21,8 +21,8 @@ import { compactMarkdown, listMarkdownRoutes, renderMarkdown } from './registry'
 import { CATALOG_PATH, markdownFile, markdownPath } from './negotiate';
 
 /** The site in a few sentences, shared by llms.txt, llms-full.txt and ai.txt. */
-export const SITE_DESCRIPTION =
-  'toolspace (toolspace.tech) is a free, open source collection of developer tools that run entirely in the browser: a diff checker, JSON tools, encoders and decoders, text, code, image and web utilities. Nothing typed or opened in a tool is uploaded, and there is no account, paid plan or usage limit.';
+/** The one sentence from src/site.ts, so llms.txt, ai.txt and the footer cannot drift apart. */
+export const SITE_DESCRIPTION = SITE_IDENTITY;
 
 /** Paths kept out of crawling for everyone: the build's internal copies of the markdown (use the .md URLs instead). */
 export const PRIVATE_PATHS = ['/_md/'];
