@@ -231,6 +231,20 @@ export const GUIDES: Record<GuideId, Guide> = {
           <a href="/guides/compare-two-files-online/">comparing two files online</a>.
         </p>
 
+        <h2>The short answer</h2>
+        <p>
+          To compare two JSON files while ignoring key order, normalize both sides first, then diff the text:
+        </p>
+        <ol>
+          <li>Parse both files.</li>
+          <li>Sort the keys of every object, at every depth. Array order stays as it is, because arrays are ordered in JSON.</li>
+          <li>Serialise both with the same indentation and compare the two strings, or run a line diff on them.</li>
+        </ol>
+        <p>
+          The <ToolLink id="json-diff">JSON diff</ToolLink> does those three steps with one click on “Format JSON &amp; sort keys”, in your browser and
+          without an upload. If you would rather do it in code, the <code>jq</code>, Python and Node snippets below are the same three steps.
+        </p>
+
         <h2>Why a plain diff of JSON misleads</h2>
         <p>JSON has two kinds of differences that don’t change the data at all:</p>
         <ul>
@@ -321,6 +335,26 @@ def normalize(path):
 
 import difflib
 print("\\n".join(difflib.unified_diff(normalize("old.json"), normalize("new.json"), lineterm="")))`}</Code>
+        <p>
+          In Node, or in a browser console, sort the keys with a recursive function before stringifying. This is the same normalisation the tool does:
+        </p>
+        <Code>{`import fs from 'node:fs';
+
+const sort = (value) =>
+  Array.isArray(value)
+    ? value.map(sort)
+    : value && typeof value === 'object'
+      ? Object.fromEntries(Object.keys(value).sort().map((k) => [k, sort(value[k])]))
+      : value;
+
+const read = (file) => JSON.stringify(sort(JSON.parse(fs.readFileSync(file, 'utf8'))), null, 2);
+
+const same = read('old.json') === read('new.json');
+console.log(same ? 'same data' : 'different');`}</Code>
+        <p>
+          Both snippets parse numbers as the language's own number type, so an ID longer than 15 digits can be rounded and then look equal when it is not.
+          The tool keeps numbers as written, which is why it can flag that case.
+        </p>
 
         <h2>Reading the result</h2>
         <ul>

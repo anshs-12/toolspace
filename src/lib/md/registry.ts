@@ -110,7 +110,9 @@ function guidePage(id: GuideId): MarkdownPage {
     title: meta.h1,
     summary: meta.lede,
     body: htmlToMarkdown(renderToStaticMarkup(GUIDES[id].body)),
-    updated: meta.published,
+    // The page's own change date when it has one, so the markdown and the sitemap
+    // do not disagree about when the page last changed; otherwise when it was published.
+    updated: pageById(id).lastmod ?? meta.published,
   };
 }
 

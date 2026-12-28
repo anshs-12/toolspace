@@ -126,8 +126,8 @@ describe('every page has a markdown version', () => {
     expect(tool).toContain('## Questions\n\n### Does formatting change my data?');
     expect(tool).toContain(`[JSON validator](${SITE_URL}/json-validator/)`);
     const guide = renderMarkdown('guide-compare-json', TODAY);
-    expect(guide).toContain('# How to compare two JSON files');
-    expect(guide).toContain('Last updated: 2026-10-17');
+    expect(guide).toContain('# Compare two JSON files, ignoring key order');
+    expect(guide).toContain('Last updated: 2026-12-28');
     expect(guide).toMatch(/\n## .+/);
     expect(renderMarkdown('contact', TODAY)).toContain(CONTACT_EMAIL);
     const home = renderMarkdown('home', TODAY);

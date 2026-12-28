@@ -7,8 +7,8 @@ import { SITE_IDENTITY } from '../site';
 
 export const GUIDE_META: Record<GuideId, { h1: string; lede: string; published: string; kind: 'guide' | 'about' | 'contact' }> = {
   'guide-compare-json': {
-    h1: 'How to compare two JSON files',
-    lede: 'Why a plain text diff of JSON is misleading, and how to see only the changes that matter: values, added keys and removed keys.',
+    h1: 'Compare two JSON files, ignoring key order',
+    lede: 'Two JSON files that hold the same data can still diff as hundreds of changes, because key order and spacing differ. Sort the keys, keep the array order, then compare: the three steps, the code for each language, and what the result means.',
     published: '2026-10-17',
     kind: 'guide',
   },

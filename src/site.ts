@@ -382,13 +382,13 @@ export const PAGES: Page[] = [
   {
     id: 'guide-compare-json',
     path: '/guides/compare-json-files/',
-    title: 'How to compare two JSON files when key order differs',
+    title: 'Compare two JSON files ignoring key order, free | toolspace',
     description:
-      'Two JSON files that differ only in key order or spacing hold the same data. How to separate real changes from formatting noise, and read the diff.',
+      'Compare two JSON files ignoring key order and formatting: sort keys at every depth, keep array order, and see only the values that really changed.',
     name: 'Comparing JSON files',
     blurb: 'Why plain diffs mislead, and how to ignore key order.',
-    priority: 0.6,
-    lastmod: '2026-10-17',
+    priority: 0.7,
+    lastmod: '2026-12-28',
   },
   {
     id: 'guide-json-to-csv',
