@@ -193,6 +193,9 @@ function structuredData(page: Page): HtmlTagDescriptor {
       operatingSystem: 'Any (runs in the browser)',
       isAccessibleForFree: true,
       inLanguage: 'en',
+      // When the tool itself last changed, from the same date the sitemap and the page's
+      // markdown carry. Only when a real change to the page has been recorded.
+      ...(page.lastmod ? { dateModified: `${page.lastmod}T00:00:00Z` } : {}),
       ...(sectionPage ? { isPartOf: { '@type': 'CollectionPage', name: sectionPage.name, url: `${SITE_URL}${sectionPage.path}` } } : {}),
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
       // The references listed under "Sources" on the page
