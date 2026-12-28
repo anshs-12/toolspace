@@ -180,10 +180,15 @@ export default {
     // /pdf-tools/merge-pdf/ and its siblings: permanent, straight to the tool's own route
     const legacy = legacySectionPath(pathname);
     if (legacy) return Response.redirect(`${SITE_URL}${legacy}${url.search}`, 301);
+    // /mcp is the MCP endpoint as well as a page: POST belongs to the endpoint (src/mcp/server.ts)
+    // and must reach it directly, because a client that does not follow a redirect never sends its
+    // call at all. Only a browser reading the page is sent on to /mcp/.
+    if (pathname === MCP_PATH && request.method !== 'POST') return Response.redirect(`${SITE_URL}${MCP_PATH}/${url.search}`, 308);
     // One address per page: a page's path without its trailing slash goes there permanently.
     // The asset layer's own answer is a temporary (307) redirect, which tells a search engine
-    // nothing about which URL is the page, so it is answered here instead.
-    if (!pathname.endsWith('/') && PAGE_PATHS.has(`${pathname}/`)) return Response.redirect(`${SITE_URL}${pathname}/${url.search}`, 308);
+    // nothing about which URL is the page, so it is answered here instead. The MCP path is left
+    // out: its POST is the endpoint's own, answered above.
+    if (pathname !== MCP_PATH && !pathname.endsWith('/') && PAGE_PATHS.has(`${pathname}/`)) return Response.redirect(`${SITE_URL}${pathname}/${url.search}`, 308);
     if (pathname === SOCKET_PATH || pathname === PRESENCE_PATH) {
       const drop = (status: number) => new Response(null, { status, headers: { 'Cache-Control': 'no-store' } });
       if (request.method !== 'GET' || request.headers.get('Upgrade')?.toLowerCase() !== 'websocket') return drop(426);

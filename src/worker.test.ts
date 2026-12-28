@@ -91,6 +91,20 @@ describe('worker: one address per page, and caching by file name', () => {
     expect(await notAPage.text()).toBe('asset /not-a-page');
   });
 
+  it('sends a POST to the MCP endpoint itself, never a redirect, and still sends a reader to the page', async () => {
+    const call = JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'tools/list', params: {} });
+    const post = await worker.fetch(
+      new Request(`${SITE_URL}/mcp`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: call }),
+      env,
+    );
+    expect(post.status).not.toBe(308);
+    expect(post.status).not.toBe(405);
+    // A browser reading the page is still sent to /mcp/, which is where the page lives
+    const read = await worker.fetch(new Request(`${SITE_URL}/mcp`), env);
+    expect(read.status).toBe(308);
+    expect(read.headers.get('location')).toBe(`${SITE_URL}/mcp/`);
+  });
+
   it('keeps content-hashed build files and versioned media instead of revalidating them', async () => {
     const js = await worker.fetch(new Request(`${SITE_URL}/assets/main-kNUAAkD2.js`), env);
     expect(js.headers.get('Cache-Control')).toBe('public, max-age=31536000, immutable');
