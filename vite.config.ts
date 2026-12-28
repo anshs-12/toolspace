@@ -436,20 +436,6 @@ function paintFirst(html: string): string {
 }
 
 /**
- * The page is prerendered, so no script is needed to read it. The app's modules and their
- * preloads are marked low priority so they stop competing with the stylesheet and the text
- * font for the connection: measured on a throttled phone, the modules' download pushed the
- * font's arrival from 961 ms to 1981 ms, the swap then happened behind a 479 ms hydration
- * task, and LCP was re-recorded at 3.2 s instead of the 0.8 s first paint. Hydration still
- * starts as soon as the modules arrive; it just no longer wins the queue against the text.
- */
-function scriptsLast(html: string): string {
-  return html
-    .replace(/<script type="module" /g, '<script type="module" fetchpriority="low" ')
-    .replace(/<link rel="modulepreload" /g, '<link rel="modulepreload" fetchpriority="low" ');
-}
-
-/**
  * After the client build, server-renders every page (src/prerender.tsx) into its HTML, so crawlers get the heading, how-to and FAQ without running JS.
  * The browser then renders the page fresh over it.
  */
@@ -506,7 +492,7 @@ function prerender(): Plugin {
         const empty = `<div id="root" data-page="${page.id}"></div>`;
         if (!html.includes(empty)) throw new Error(`prerender: no empty #root in ${file}`);
         // A function, so a "$" in a page's text is not read as a replacement pattern
-        fs.writeFileSync(file, scriptsLast(paintFirst(html)).replace('</head>', head).replace(empty, () => `<div id="root" data-page="${page.id}">${render(page.id)}</div>${pageData(page.id)}`));
+        fs.writeFileSync(file, paintFirst(html).replace('</head>', head).replace(empty, () => `<div id="root" data-page="${page.id}">${render(page.id)}</div>${pageData(page.id)}`));
       }
       fs.rmSync(ssrDir, { recursive: true, force: true });
       writeServiceWorker(outDir);
