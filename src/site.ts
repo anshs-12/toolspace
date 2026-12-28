@@ -51,6 +51,7 @@ export type PageId =
   | 'guide-upload-limits'
   | 'guide-diffchecker'
   | 'guide-it-tools'
+  | 'guide-vs-diffchecker'
   | 'changelog'
   | 'web-tools'
   | 'json-tools'
@@ -477,6 +478,17 @@ export const PAGES: Page[] = [
       'A Diffchecker alternative that does not upload your text: what the free Diffchecker plan limits each month, what runs in your browser here, and where Diffchecker wins.',
     name: 'Diffchecker alternative',
     blurb: 'The limits, the differences, who wins when.',
+    priority: 0.7,
+    lastmod: '2026-12-28',
+  },
+  {
+    id: 'guide-vs-diffchecker',
+    path: '/guides/toolspace-vs-diffchecker/',
+    title: 'toolspace vs Diffchecker: which one, for what | toolspace',
+    description:
+      'A short, fair comparison: where the comparison runs, what the free plans limit, which file types each one handles, and the jobs where Diffchecker wins.',
+    name: 'toolspace vs Diffchecker',
+    blurb: 'Which of the two to open, and why.',
     priority: 0.7,
     lastmod: '2026-12-28',
   },
@@ -1820,6 +1832,7 @@ export const KEYWORDS: Partial<Record<PageId, string[]>> = {
   'guide-json-errors-list': ['unexpected token in json', 'unexpected end of json input', 'json parse error', 'is not valid json', 'doctype is not valid json'],
   'guide-upload-limits': ['compress pdf to 200kb', 'compress pdf to 100kb', 'reduce file size for upload', 'file too large'],
   'guide-diffchecker': ['diffchecker alternative', 'diffchecker alternative no upload', 'diffchecker free', 'diffchecker vs toolspace', 'diff checker without upload'],
+  'guide-vs-diffchecker': ['toolspace vs diffchecker', 'diffchecker vs toolspace', 'is toolspace better than diffchecker'],
   'guide-it-tools': ['it-tools alternative', 'it tools alternative', 'it-tools vs', 'self hosted dev tools', 'developer tools with pdf'],
   'guide-safe-paste': ['is it safe to use online json formatter', 'online json formatter security', 'json formatter without upload', 'safe json formatter', 'paste api key online'],
   'guide-redact-pdf': ['how to redact a pdf', 'black out text in pdf permanently', 'can redacted pdf be unredacted', 'remove hidden text from pdf'],

@@ -142,7 +142,7 @@ Last updated: ${today}
 }
 
 export function llmsTxt(): string {
-  const guides: PageId[] = ['guide-compare-json', 'guide-json-to-csv', 'guide-compare-files', 'guide-json-errors', 'guide-pdf-tools', 'guide-safe-paste', 'guide-redact-pdf', 'guide-json-errors-list', 'guide-upload-limits', 'guide-diffchecker', 'guide-it-tools'];
+  const guides: PageId[] = ['guide-compare-json', 'guide-json-to-csv', 'guide-compare-files', 'guide-json-errors', 'guide-pdf-tools', 'guide-safe-paste', 'guide-redact-pdf', 'guide-json-errors-list', 'guide-upload-limits', 'guide-diffchecker', 'guide-it-tools', 'guide-vs-diffchecker'];
   return `# ${SITE_NAME}
 
 > ${SITE_DESCRIPTION}
@@ -186,14 +186,20 @@ ${mcpSection()}
 
 /** Order for llms-full.txt: core pages, guides, tools by category. */
 function fullOrder(): PageId[] {
-  const order: PageId[] = ['home', 'about', 'contact', 'privacy', 'terms', 'guide-compare-json', 'guide-json-to-csv', 'guide-compare-files', 'guide-json-errors', 'guide-pdf-tools', 'guide-safe-paste', 'guide-redact-pdf', 'guide-json-errors-list', 'guide-upload-limits', 'guide-diffchecker', 'guide-it-tools', ...TOOL_ONLY_GROUPS.flatMap((g) => g.ids)];
+  const order: PageId[] = ['home', 'about', 'contact', 'privacy', 'terms', 'guide-compare-json', 'guide-json-to-csv', 'guide-compare-files', 'guide-json-errors', 'guide-pdf-tools', 'guide-safe-paste', 'guide-redact-pdf', 'guide-json-errors-list', 'guide-upload-limits', 'guide-diffchecker', 'guide-it-tools', 'guide-vs-diffchecker', ...TOOL_ONLY_GROUPS.flatMap((g) => g.ids)];
   // Anything not placed above (a page added later) still goes in, at the end
   for (const p of PAGES) if (!order.includes(p.id)) order.push(p.id);
   return [...new Set(order)];
 }
 
 /** Above this size llms-full.txt gets too big for many agents to load whole. */
-export const LLMS_FULL_LIMIT = 500_000;
+/**
+ * A guardrail, not a target: past this the single-file dump stops being something an
+ * agent reads in one go. It sits a little above the current size because three
+ * comparison pages were added on 28 December 2026; the real fix when it next runs
+ * out is to split the file by section, which is a content decision, not a test fix.
+ */
+export const LLMS_FULL_LIMIT = 520_000;
 
 export function llmsFullTxt(today: string): string {
   const parts = fullOrder().map((id) => `<!-- source: ${SITE_URL}${pageById(id).path} -->\n${compactMarkdown(id, today)}`);

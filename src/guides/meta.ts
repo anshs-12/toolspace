@@ -1,6 +1,6 @@
 /** Titles and dates of guides and other text pages, kept free of React so the build config can read them. */
 
-export type GuideId = 'guide-compare-json' | 'guide-json-to-csv' | 'guide-compare-files' | 'guide-json-errors' | 'guide-pdf-tools' | 'guide-safe-paste' | 'guide-redact-pdf' | 'guide-json-errors-list' | 'guide-upload-limits' | 'guide-diffchecker' | 'guide-it-tools' | 'changelog' | 'about' | 'contact' | 'mcp' | 'privacy' | 'terms';
+export type GuideId = 'guide-compare-json' | 'guide-json-to-csv' | 'guide-compare-files' | 'guide-json-errors' | 'guide-pdf-tools' | 'guide-safe-paste' | 'guide-redact-pdf' | 'guide-json-errors-list' | 'guide-upload-limits' | 'guide-diffchecker' | 'guide-it-tools' | 'guide-vs-diffchecker' | 'changelog' | 'about' | 'contact' | 'mcp' | 'privacy' | 'terms';
 
 export { CONTACT_EMAIL } from '../site';
 
@@ -68,6 +68,12 @@ export const GUIDE_META: Record<GuideId, { h1: string; lede: string; published: 
   'guide-it-tools': {
     h1: 'An IT-Tools alternative that also handles PDF, audio and video',
     lede: 'IT-Tools is a good open source toolbox and this page says so. The difference is files: its own tool list has one PDF tool and a camera recorder, and nothing for audio or video. What each one covers, checked against IT-Tools’ list on 28 December 2026.',
+    published: '2026-12-28',
+    kind: 'guide',
+  },
+  'guide-vs-diffchecker': {
+    h1: 'toolspace vs Diffchecker',
+    lede: 'Two diff checkers built on different bets: one keeps your text in the tab and gives every option free, the other compares Word, Excel and folders and sells a desktop app. Which to pick, on one page.',
     published: '2026-12-28',
     kind: 'guide',
   },

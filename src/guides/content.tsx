@@ -64,6 +64,20 @@ const IT_TOOLS_COMPARISON: [category: string, theirs: string, ours: string][] = 
   ['Account needed', 'No', 'No'],
 ];
 
+/** The rows that decide it, from both sites' own pages on 28 December 2026. */
+const VS_ROWS: [what: string, ours: string, theirs: string][] = [
+  ['Where the comparison runs', 'In your browser tab, works offline', 'On their servers; offline only in the paid desktop app'],
+  ['Unified view', 'Included', '5 tries a month on the free plan'],
+  ['Character-level differences', 'Included', '10 tries a month on the free plan'],
+  ['Merge changes', 'Included', '10 tries a month on the free plan'],
+  ['Hide whitespace, custom ignore rules, syntax colours', 'Included', '5 tries a month each on the free plan'],
+  ['.patch export for git apply', 'Included', 'Not listed'],
+  ['Word, PowerPoint, Excel, PDF as documents', 'Not offered', 'Included'],
+  ['Folders, images, saved comparisons, AI summary', 'Not offered', 'Pro + Desktop, $15 per user a month'],
+  ['Account needed', 'No', 'No, to compare'],
+  ['Licence', 'MIT, source public', 'Proprietary'],
+];
+
 /**
  * The PDF hub page: every PDF tool in one place, grouped by the job the reader
  * has. Entries are page ids so names, paths and one-line blurbs stay the ones
@@ -1238,6 +1252,91 @@ const user = JSON.parse(body);`}</Code>
           people will want both, and nothing here is meant to talk you out of the other one.
         </p>
         <ToolLink id="pdf-tools" />
+      </>
+    ),
+  },
+  'guide-vs-diffchecker': {
+    ...GUIDE_META['guide-vs-diffchecker'],
+    body: (
+      <>
+        <p>
+          toolspace and Diffchecker both compare two versions of a text, both let you start without an account, and both are free to try. They are built on
+          different bets, so the choice is less about features than about what you are comparing and where you are willing to put it. We make toolspace,
+          so read this knowing that; what is said about Diffchecker below comes from its own{' '}
+          <a href="https://www.diffchecker.com/pricing/" target="_blank" rel="noopener noreferrer">
+            pricing page
+          </a>{' '}
+          and{' '}
+          <a href="https://www.diffchecker.com/" target="_blank" rel="noopener noreferrer">
+            text comparison page
+          </a>{' '}
+          as they read on 28 December 2026.
+        </p>
+
+        <h2>The short version</h2>
+        <ul>
+          <li>Comparing code, config, logs or JSON, often, and you would rather the text never left your machine: toolspace.</li>
+          <li>Comparing Word, PowerPoint or Excel files, whole folders or images, or you want a saved comparison a colleague can comment on: Diffchecker.</li>
+        </ul>
+
+        <h2>What separates them</h2>
+        <div className="table-box" tabIndex={0} role="region" aria-label="toolspace and Diffchecker, the differences that decide it">
+          <table>
+            <thead>
+              <tr>
+                <th></th>
+                <th>toolspace</th>
+                <th>Diffchecker</th>
+              </tr>
+            </thead>
+            <tbody>
+              {VS_ROWS.map(([what, ours, theirs]) => (
+                <tr key={what}>
+                  <td>{what}</td>
+                  <td>{ours}</td>
+                  <td>{theirs}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        <h2>Pick Diffchecker if</h2>
+        <ul>
+          <li>The files are documents rather than text: .docx, .pptx, .xlsx, PDFs as documents, or two folders at once.</li>
+          <li>You need a redline with tracked changes, or an AI summary of what changed.</li>
+          <li>You want the comparison saved on their site so someone else can open it later.</li>
+          <li>You would rather run a desktop app offline than a browser tab, and the $15 per user a month is fine.</li>
+        </ul>
+
+        <h2>Pick toolspace if</h2>
+        <ul>
+          <li>The text is code, JSON, YAML, logs or configuration, and the same comparison happens several times a day.</li>
+          <li>It should not be uploaded at all: the work runs in the tab, and it still runs with the network off.</li>
+          <li>
+            You want character-level differences, unified view, merge and a <code>.patch</code> export without a monthly counter, which on Diffchecker's
+            free plan are limited to 5 or 10 tries a month.
+          </li>
+          <li>
+            You want to read the code that does it: this site is{' '}
+            <a href={REPO_URL} target="_blank" rel="noopener noreferrer">
+              open source, MIT
+            </a>
+            .
+          </li>
+        </ul>
+
+        <h2>The honest summary</h2>
+        <p>
+          Diffchecker is the more complete product and has been for years: it compares document formats and folders that this site does not touch, and it
+          sells support, single sign-on and an offline desktop app. toolspace is the narrower tool that never uploads your text and never counts your
+          tries. If your work is code, the narrower one is usually enough.
+        </p>
+        <p>
+          The feature-by-feature detail, including the free-plan limits and where Diffchecker wins, is on{' '}
+          <a href="/guides/diffchecker-alternative/">the Diffchecker alternative page</a>.
+        </p>
+        <ToolLink id="diff-checker" />
       </>
     ),
   },
