@@ -137,6 +137,7 @@ function collection(page: Page, group: string): object {
   const ids = TOOL_GROUPS.find((g) => g.label === group)!.ids;
   return {
     '@type': 'CollectionPage',
+    '@id': `${SITE_URL}${page.path}#collection`,
     name: page.name,
     url: `${SITE_URL}${page.path}`,
     description: page.description,
@@ -196,7 +197,8 @@ function structuredData(page: Page): HtmlTagDescriptor {
       // When the tool itself last changed, from the same date the sitemap and the page's
       // markdown carry. Only when a real change to the page has been recorded.
       ...(page.lastmod ? { dateModified: `${page.lastmod}T00:00:00Z` } : {}),
-      ...(sectionPage ? { isPartOf: { '@type': 'CollectionPage', name: sectionPage.name, url: `${SITE_URL}${sectionPage.path}` } } : {}),
+      // A reference to the section hub's own CollectionPage node, which states its name, url and tool list
+      ...(sectionPage ? { isPartOf: { '@id': `${SITE_URL}${sectionPage.path}#collection` } } : {}),
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
       // The references listed under "Sources" on the page
       ...(sources?.length ? { citation: sources.map((s) => ({ '@type': 'CreativeWork', name: s.title, url: s.url })) } : {}),
