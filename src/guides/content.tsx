@@ -79,6 +79,27 @@ const VS_ROWS: [what: string, ours: string, theirs: string][] = [
 ];
 
 /**
+ * iLovePDF and Smallpdf free plans against the PDF tools here, from their own
+ * pricing and security pages on 29 December 2026 (ilovepdf.com/pricing,
+ * ilovepdf.com/help/security, smallpdf.com/blog/smallpdf-free-vs-pro-plan-comparison,
+ * smallpdf.com/blog/is-smallpdf-safe). Only what all three publish.
+ */
+const PDF_COMPARISON: [job: string, ilove: string, small: string, ours: string][] = [
+  ['Where the file is processed', 'Uploaded to their servers; deleted within 2 hours', 'Uploaded to their servers; free-tool files deleted after 1 hour', 'In your browser tab; never uploaded'],
+  ['Merge PDFs', '25 files, 100 MB per task', 'Limited downloads; two documents a day', 'Included, no counter'],
+  ['Compress a PDF', '2 files, 200 MB per task', 'Basic compression; strong compression is Pro', 'Included, including fit-to-a-size-limit'],
+  ['Split, organize, rotate', 'Split 1 file / 100 MB; organize 5 files / 100 MB', 'Limited downloads', 'Included, no counter'],
+  ['OCR a scan', '1 file, 15 MB; advanced OCR is Premium', 'Pro', 'Included, in the tab'],
+  ['Redact, sign, watermark, page numbers', 'Per-task file and size limits', 'Limited downloads; signing capped monthly', 'Included, no counter'],
+  ['PDF to Word / Excel / PowerPoint', '1 file, 15 MB per task', 'Limited; OCR conversion is Pro', 'Not offered'],
+  ['Word / Excel / PowerPoint to PDF', '1 file, 15 MB per task', 'Limited downloads', 'Not offered'],
+  ['Edit the text already in a PDF', 'Edit PDF, 1 file / 100 MB', 'Pro only', 'Not offered'],
+  ['Protect or unlock with a password', '2 files, 100 MB per task', 'Included, with limits', 'Not offered'],
+  ['Ads', 'Free plan is not ad-free; Premium removes ads', 'Not stated on the pages read', 'No ads'],
+  ['Paid plan', 'Premium $5 a month billed annually', 'Pro $12 a month, or $9 billed yearly', 'No paid plan'],
+];
+
+/**
  * Every tool the MCP endpoint publishes, as the /mcp/ page lists them. Written out
  * here instead of imported from src/mcp/tools.ts so the guide bundle stays small;
  * a test (src/lib/guideFacts.test.ts) checks these names against the server's own
@@ -250,6 +271,10 @@ export const GUIDES: Record<GuideId, Guide> = {
           Password protect and unlock are missing on purpose. Encrypting a PDF properly needs a PDF engine that cannot run in a
           browser tab without cross-origin isolation, and a page that fails halfway through a file is worse than no page. Every
           tool above works on an unprotected file, and each one says so where it matters.
+        </p>
+        <p>
+          If you arrived here from a free-plan limit elsewhere, <a href="/guides/ilovepdf-alternative/">the iLovePDF and Smallpdf comparison</a>{' '}
+          sets out what those limits are and which jobs this site does not do.
         </p>
         <p>
           Nothing here edits the text that is already on a page either: these tools add to pages, move them, turn them, or take
@@ -1419,6 +1444,125 @@ const user = JSON.parse(body);`}</Code>
           <a href="/guides/diffchecker-alternative/">the Diffchecker alternative page</a>.
         </p>
         <ToolLink id="diff-checker" />
+      </>
+    ),
+  },
+  'guide-ilovepdf': {
+    ...GUIDE_META['guide-ilovepdf'],
+    body: (
+      <>
+        <p>
+          We make toolspace, so read this knowing that. The iLovePDF details come from its own{' '}
+          <a href="https://www.ilovepdf.com/pricing" target="_blank" rel="noopener noreferrer">
+            pricing page
+          </a>{' '}
+          and{' '}
+          <a href="https://www.ilovepdf.com/help/security" target="_blank" rel="noopener noreferrer">
+            security page
+          </a>
+          , and the Smallpdf details from its own{' '}
+          <a href="https://smallpdf.com/blog/smallpdf-free-vs-pro-plan-comparison" target="_blank" rel="noopener noreferrer">
+            Free vs Pro comparison
+          </a>{' '}
+          and{' '}
+          <a href="https://smallpdf.com/blog/is-smallpdf-safe" target="_blank" rel="noopener noreferrer">
+            safety page
+          </a>
+          , all read on 29 December 2026. Plans and prices change, and Smallpdf prices vary by country, so theirs is the final word.
+        </p>
+        <p>
+          In short: for merging, splitting, compressing, rotating, redacting, signing and the other page-level jobs, the 35 PDF tools here do the work
+          in your tab with no account and no daily counter. For converting between PDF and Word, Excel or PowerPoint, editing the text inside a PDF,
+          password protection, AI summaries or a desktop app, use iLovePDF or Smallpdf; this site does not do those.
+        </p>
+
+        <h2>Free plan against free tool</h2>
+        <div className="table-box" tabIndex={0} role="region" aria-label="iLovePDF and Smallpdf free plans and toolspace">
+          <table>
+            <thead>
+              <tr>
+                <th>Job</th>
+                <th>iLovePDF, free</th>
+                <th>Smallpdf, free</th>
+                <th>toolspace</th>
+              </tr>
+            </thead>
+            <tbody>
+              {PDF_COMPARISON.map(([job, ilove, small, ours]) => (
+                <tr key={job}>
+                  <td>{job}</td>
+                  <td>{ilove}</td>
+                  <td>{small}</td>
+                  <td>{ours}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p>
+          The limits are different in shape. iLovePDF meters each task: how many files, and how large. Smallpdf meters the day: its own pages put the
+          free plan at two documents a day, with limited downloads. Here there is no meter; the practical limit is your browser's memory, which a very
+          large scan can still exhaust.
+        </p>
+
+        <h2>What "no upload" means here</h2>
+        <p>
+          Both big tools are open about the upload: iLovePDF says the file travels encrypted to its servers and is deleted within two hours; Smallpdf
+          says free-tool files are deleted after one hour. For an ordinary document that is a reasonable arrangement, and both hold ISO 27001
+          certification. It is still a copy of your file on someone else's machine for that hour or two.
+        </p>
+        <p>
+          Here the file is opened, changed and saved inside the tab, and the tools keep working with the network off. That matters when the document is a
+          contract, a payslip, an identity scan or anything a policy says must not be uploaded at all. You do not have to take it on trust: load a tool,
+          switch your connection off, and run the job. The same check is written out in{' '}
+          <a href="/guides/safe-to-paste-online/">how to tell whether an online tool sends your data away</a>.
+        </p>
+
+        <h2>Where iLovePDF and Smallpdf are better</h2>
+        <ul>
+          <li>Converting between PDF and Word, Excel or PowerPoint, in either direction.</li>
+          <li>Editing the text that is already on a page, rather than adding to the page.</li>
+          <li>Password-protecting or unlocking a PDF, and converting to PDF/A.</li>
+          <li>AI summaries, chat with a PDF, and translation.</li>
+          <li>Desktop and mobile apps, signature requests with an audit trail, workflows, support and single sign-on for a company.</li>
+          <li>Very large batches: their paid plans take files up to gigabytes, which a browser tab will not.</li>
+        </ul>
+
+        <h2>Where toolspace is the better fit</h2>
+        <ul>
+          <li>
+            The everyday page jobs, as often as you need them: <ToolLink id="merge-pdf">merge</ToolLink>,{' '}
+            <ToolLink id="split-pdf">split</ToolLink>, <ToolLink id="compress-pdf">compress</ToolLink>,{' '}
+            <ToolLink id="organize-pdf">organize</ToolLink>, <ToolLink id="rotate-pdf">rotate</ToolLink>.
+          </li>
+          <li>
+            Getting a file under an upload limit, <ToolLink id="resize-pdf-to-size">by target size</ToolLink> rather than by guesswork; the{' '}
+            <a href="/guides/file-under-size-limit/">size-limit guide</a> covers the form-upload cases.
+          </li>
+          <li>
+            <ToolLink id="redact-pdf">Redaction that removes the text</ToolLink>, not a black box over it, and{' '}
+            <ToolLink id="ocr-pdf">OCR</ToolLink> on a scan, both without an account.
+          </li>
+          <li>
+            The whole list, grouped by job, is on <a href="/guides/pdf-tools/">the PDF tools page</a>; the code is{' '}
+            <a href={REPO_URL} target="_blank" rel="noopener noreferrer">
+              open source, MIT
+            </a>
+            .
+          </li>
+        </ul>
+        <ToolLink id="merge-pdf" />
+
+        <h2>Questions</h2>
+        {GUIDE_META['guide-ilovepdf'].faq?.map(({ q, a }) => (
+          <React.Fragment key={q}>
+            <h3>{q}</h3>
+            <p>{a}</p>
+          </React.Fragment>
+        ))}
+        <p>
+          The same pattern, for text instead of PDFs, is on <a href="/guides/diffchecker-alternative/">the Diffchecker alternative page</a>.
+        </p>
       </>
     ),
   },

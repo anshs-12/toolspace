@@ -60,6 +60,7 @@ export type PageId =
   | 'guide-diffchecker'
   | 'guide-it-tools'
   | 'guide-vs-diffchecker'
+  | 'guide-ilovepdf'
   | 'changelog'
   | 'web-tools'
   | 'json-tools'
@@ -508,6 +509,17 @@ export const PAGES: Page[] = [
       'IT-Tools is a strong developer toolbox, but it does not touch files. What each covers, where IT-Tools wins, and the PDF, audio and video tools it lacks.',
     name: 'IT-Tools alternative',
     blurb: 'A fair comparison, including where IT-Tools wins.',
+    priority: 0.7,
+    lastmod: '2026-12-29',
+  },
+  {
+    id: 'guide-ilovepdf',
+    path: '/guides/ilovepdf-alternative/',
+    title: 'iLovePDF alternative with no upload, free | toolspace',
+    description:
+      'An iLovePDF and Smallpdf alternative that never uploads your PDF: free-plan limits compared, 35 PDF tools in the browser, and where they still win.',
+    name: 'iLovePDF alternative',
+    blurb: 'No upload, no daily counter, and where they win.',
     priority: 0.7,
     lastmod: '2026-12-29',
   },
@@ -1845,6 +1857,7 @@ export const KEYWORDS: Partial<Record<PageId, string[]>> = {
   'guide-diffchecker': ['diffchecker alternative', 'diffchecker alternative no upload', 'diffchecker free', 'diffchecker vs toolspace', 'diff checker without upload'],
   'guide-vs-diffchecker': ['toolspace vs diffchecker', 'diffchecker vs toolspace', 'is toolspace better than diffchecker'],
   'guide-it-tools': ['it-tools alternative', 'it tools alternative', 'it-tools vs', 'self hosted dev tools', 'developer tools with pdf'],
+  'guide-ilovepdf': ['ilovepdf alternative', 'smallpdf alternative', 'pdf tools without upload', 'ilovepdf free limit', 'smallpdf free limit', 'merge pdf without uploading'],
   'guide-safe-paste': ['is it safe to use online json formatter', 'online json formatter security', 'json formatter without upload', 'safe json formatter', 'paste api key online'],
   'guide-redact-pdf': ['how to redact a pdf', 'black out text in pdf permanently', 'can redacted pdf be unredacted', 'remove hidden text from pdf'],
   'home': [

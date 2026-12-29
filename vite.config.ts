@@ -212,7 +212,7 @@ function structuredData(page: Page): HtmlTagDescriptor {
         ? SECTION_COPY[page.id].faq
         : page.id === 'tic-tac-toe'
           ? GAME_FAQ
-          : null;
+          : (GUIDE_META[page.id as keyof typeof GUIDE_META]?.faq ?? null);
   if (faq) {
     graph.push({
       '@type': 'FAQPage',

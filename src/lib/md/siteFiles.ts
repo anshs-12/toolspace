@@ -145,7 +145,7 @@ Last updated: ${today}
 }
 
 export function llmsTxt(): string {
-  const guides: PageId[] = ['guide-compare-json', 'guide-json-to-csv', 'guide-compare-files', 'guide-json-errors', 'guide-pdf-tools', 'guide-safe-paste', 'guide-redact-pdf', 'guide-json-errors-list', 'guide-upload-limits', 'guide-diffchecker', 'guide-it-tools', 'guide-vs-diffchecker'];
+  const guides: PageId[] = ['guide-compare-json', 'guide-json-to-csv', 'guide-compare-files', 'guide-json-errors', 'guide-pdf-tools', 'guide-safe-paste', 'guide-redact-pdf', 'guide-json-errors-list', 'guide-upload-limits', 'guide-diffchecker', 'guide-it-tools', 'guide-vs-diffchecker', 'guide-ilovepdf'];
   return `# ${SITE_NAME}
 
 > ${SITE_DESCRIPTION}
@@ -189,7 +189,7 @@ ${mcpSection()}
 
 /** Order for llms-full.txt: core pages, guides, tools by category. */
 function fullOrder(): PageId[] {
-  const order: PageId[] = ['home', 'about', 'contact', 'privacy', 'terms', 'guide-compare-json', 'guide-json-to-csv', 'guide-compare-files', 'guide-json-errors', 'guide-pdf-tools', 'guide-safe-paste', 'guide-redact-pdf', 'guide-json-errors-list', 'guide-upload-limits', 'guide-diffchecker', 'guide-it-tools', 'guide-vs-diffchecker', ...TOOL_ONLY_GROUPS.flatMap((g) => g.ids)];
+  const order: PageId[] = ['home', 'about', 'contact', 'privacy', 'terms', 'guide-compare-json', 'guide-json-to-csv', 'guide-compare-files', 'guide-json-errors', 'guide-pdf-tools', 'guide-safe-paste', 'guide-redact-pdf', 'guide-json-errors-list', 'guide-upload-limits', 'guide-diffchecker', 'guide-it-tools', 'guide-vs-diffchecker', 'guide-ilovepdf', ...TOOL_ONLY_GROUPS.flatMap((g) => g.ids)];
   // Anything not placed above (a page added later) still goes in, at the end
   for (const p of PAGES) if (!order.includes(p.id)) order.push(p.id);
   return [...new Set(order)];

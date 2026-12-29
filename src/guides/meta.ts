@@ -1,11 +1,11 @@
 /** Titles and dates of guides and other text pages, kept free of React so the build config can read them. */
 
-export type GuideId = 'guide-compare-json' | 'guide-json-to-csv' | 'guide-compare-files' | 'guide-json-errors' | 'guide-pdf-tools' | 'guide-safe-paste' | 'guide-redact-pdf' | 'guide-json-errors-list' | 'guide-upload-limits' | 'guide-diffchecker' | 'guide-it-tools' | 'guide-vs-diffchecker' | 'changelog' | 'about' | 'contact' | 'mcp' | 'privacy' | 'terms';
+export type GuideId = 'guide-compare-json' | 'guide-json-to-csv' | 'guide-compare-files' | 'guide-json-errors' | 'guide-pdf-tools' | 'guide-safe-paste' | 'guide-redact-pdf' | 'guide-json-errors-list' | 'guide-upload-limits' | 'guide-diffchecker' | 'guide-it-tools' | 'guide-vs-diffchecker' | 'guide-ilovepdf' | 'changelog' | 'about' | 'contact' | 'mcp' | 'privacy' | 'terms';
 
 export { CONTACT_EMAIL } from '../site';
 import { SITE_IDENTITY } from '../site';
 
-export const GUIDE_META: Record<GuideId, { h1: string; lede: string; published: string; kind: 'guide' | 'about' | 'contact' }> = {
+export const GUIDE_META: Record<GuideId, { h1: string; lede: string; published: string; kind: 'guide' | 'about' | 'contact'; faq?: { q: string; a: string }[] }> = {
   'guide-compare-json': {
     h1: 'Compare two JSON files, ignoring key order',
     lede: 'Two JSON files that hold the same data can still diff as hundreds of changes, because key order and spacing differ. Sort the keys, keep the array order, then compare: the three steps, the code for each language, and what the result means.',
@@ -77,6 +77,30 @@ export const GUIDE_META: Record<GuideId, { h1: string; lede: string; published: 
     lede: 'Two diff checkers built on different bets: one keeps your text in the tab and gives every option free, the other compares Word, Excel and folders and sells a desktop app. Which to pick, on one page.',
     published: '2026-12-28',
     kind: 'guide',
+  },
+  'guide-ilovepdf': {
+    h1: 'An iLovePDF alternative that never uploads your PDF',
+    lede: 'iLovePDF and Smallpdf are good at PDF jobs, and both do them on their servers under free-plan limits. This is the comparison: what those limits are, what the 35 PDF tools here do in your tab instead, and the jobs where the big two are still the better tool.',
+    published: '2026-12-29',
+    kind: 'guide',
+    faq: [
+      {
+        q: 'Is toolspace really free, with no daily limit?',
+        a: 'Yes. There is no account, no paid plan and no daily or per-task counter on the PDF tools. The practical limit is your browser memory, so a very large file can still be too much for a small device.',
+      },
+      {
+        q: 'Do my PDFs get uploaded?',
+        a: 'No. The PDF tools open, change and save the file inside your browser tab. You can check it: load a tool, switch your connection off, and the job still works.',
+      },
+      {
+        q: 'Can toolspace convert a PDF to Word, or Word to PDF?',
+        a: 'No. It extracts text, Markdown and images from a PDF, and builds a PDF from images, but it does not convert between PDF and Word, Excel or PowerPoint. For that, iLovePDF or Smallpdf is the better tool.',
+      },
+      {
+        q: 'Are iLovePDF and Smallpdf safe to use?',
+        a: 'By their own published policies, yes for ordinary documents: uploads are encrypted, iLovePDF says files are deleted within two hours and Smallpdf says free-tool files are deleted after one hour. The difference here is not safety effort, it is that the file never leaves your device at all.',
+      },
+    ],
   },
   'changelog': {
     h1: 'Changelog',

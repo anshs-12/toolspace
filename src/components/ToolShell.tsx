@@ -149,6 +149,7 @@ export const TOOL_ICONS: Record<ToolPageId, typeof Columns2> = {
   'guide-diffchecker': BookOpen,
   'guide-it-tools': BookOpen,
   'guide-vs-diffchecker': BookOpen,
+  'guide-ilovepdf': BookOpen,
   changelog: History,
   'case-converter': CaseSensitive,
   'title-case': Heading,
