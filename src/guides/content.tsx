@@ -1098,7 +1098,7 @@ const user = JSON.parse(body);`}</Code>
           <a href="https://www.diffchecker.com/pricing/" target="_blank" rel="noopener noreferrer">
             pricing page
           </a>{' '}
-          on 25 December 2026, and may have changed since.
+          on 29 December 2026, and may have changed since.
         </p>
         <p>
           In short: to compare text, code or JSON, toolspace gives you without a limit what Diffchecker's free plan gives you a few times a month,
