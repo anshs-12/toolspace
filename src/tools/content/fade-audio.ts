@@ -31,7 +31,7 @@ const content: ToolContent = {
   ],
   sources: [
     { title: 'Web Audio API, W3C specification', url: 'https://www.w3.org/TR/webaudio/', about: 'the browser decoding a file into samples' },
-    { title: 'WAVE file format (Microsoft RIFF/WAVE)', url: 'https://learn.microsoft.com/en-us/windows/win32/xmtaudio/wave-format', about: 'the WAV this page writes' },
+    { title: 'WAVEFORMATEX structure (Microsoft)', url: 'https://learn.microsoft.com/en-us/windows/win32/api/mmreg/ns-mmreg-waveformatex', about: 'the WAV this page writes' },
   ],
   related: ['trim-audio', 'normalise-audio', 'audio-speed'],
 };

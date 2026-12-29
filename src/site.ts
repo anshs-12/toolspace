@@ -1281,7 +1281,7 @@ export const PAGES: Page[] = [
     name: 'PDF metadata',
     blurb: 'See and change what a PDF says about itself.',
     priority: 0.85,
-    lastmod: '2026-12-11',
+    lastmod: '2026-12-29',
   },
   {
     id: 'pdf-to-text',
@@ -1358,7 +1358,7 @@ export const PAGES: Page[] = [
     name: 'Pages per sheet',
     blurb: 'Two or four pages on one sheet.',
     priority: 0.85,
-    lastmod: '2026-12-13',
+    lastmod: '2026-12-29',
   },
   {
     id: 'extract-images-pdf',
@@ -1523,7 +1523,7 @@ export const PAGES: Page[] = [
     name: 'Trim audio',
     blurb: 'Cut a clip out of an audio file.',
     priority: 0.9,
-    lastmod: '2026-12-11',
+    lastmod: '2026-12-29',
   },
   {
     id: 'audio-waveform',
@@ -1600,7 +1600,7 @@ export const PAGES: Page[] = [
     name: 'Fade audio',
     blurb: 'Give a track a gentle start and ending.',
     priority: 0.9,
-    lastmod: '2026-12-13',
+    lastmod: '2026-12-29',
   },
   {
     id: 'normalise-audio',
@@ -1633,7 +1633,7 @@ export const PAGES: Page[] = [
     name: 'Audio to WAV',
     blurb: 'Convert any audio file to a plain WAV.',
     priority: 0.9,
-    lastmod: '2026-12-13',
+    lastmod: '2026-12-29',
   },
   {
     id: 'json-tools',

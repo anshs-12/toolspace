@@ -36,7 +36,7 @@ const content: ToolContent = {
       url: 'https://opensource.adobe.com/dc-acrobat-sdk-docs/pdfstandards/PDF32000_2008.pdf',
       about: 'the document information dictionary and the metadata stream',
     },
-    { title: 'XMP specification part 1 (ISO 16684-1), Adobe copy', url: 'https://www.adobe.com/content/dam/acom/en/devnet/xmp/pdfs/XMP%20SDK%20Release%20cc-2016-08/XMPSpecificationPart1.pdf', about: 'the XML block that duplicates the document properties' },
+    { title: 'XMP specification part 1 (ISO 16684-1), Adobe copy', url: 'https://github.com/adobe/XMP-Toolkit-SDK/blob/main/docs/XMPSpecificationPart1.pdf', about: 'the XML block that duplicates the document properties' },
     { title: 'pdf-lib documentation', url: 'https://pdf-lib.js.org/', about: 'the library that reads and writes the document properties' },
   ],
   related: ['crop-pdf', 'watermark-pdf', 'delete-pdf-pages'],

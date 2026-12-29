@@ -32,7 +32,7 @@ const content: ToolContent = {
   ],
   sources: [
     { title: 'pdf-lib, embedding pages', url: 'https://pdf-lib.js.org/docs/api/classes/pdfdocument', about: 'copying pages from one PDF into another' },
-    { title: 'Booklet printing, Wikipedia', url: 'https://en.wikipedia.org/wiki/Booklet_(printing)', about: 'the page order a folded booklet needs' },
+    { title: 'Booklet, Wikipedia', url: 'https://en.wikipedia.org/wiki/Booklet', about: 'the page order a folded booklet needs' },
   ],
   related: ['organize-pdf', 'merge-pdf', 'pdf-page-counter'],
 };
