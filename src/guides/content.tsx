@@ -1556,7 +1556,7 @@ const user = JSON.parse(body);`}</Code>
             <ToolLink id="ocr-pdf">OCR</ToolLink> on a scan, both without an account.
           </li>
           <li>
-            The whole list, grouped by job, is on <a href="/guides/pdf-tools/">the PDF tools page</a>; the code is{' '}
+            The whole list, grouped by job, is on <a href="/pdf-tools-guide/">the PDF tools page</a>; the code is{' '}
             <a href={REPO_URL} target="_blank" rel="noopener noreferrer">
               open source, MIT
             </a>
@@ -1675,7 +1675,7 @@ const user = JSON.parse(body);`}</Code>
           </li>
           <li>
             Getting a file under an upload limit <ToolLink id="resize-pdf-to-size">by target size</ToolLink>, and the whole list grouped by job on{' '}
-            <a href="/guides/pdf-tools/">the PDF tools page</a>. The code is{' '}
+            <a href="/pdf-tools-guide/">the PDF tools page</a>. The code is{' '}
             <a href={REPO_URL} target="_blank" rel="noopener noreferrer">
               open source, MIT
             </a>
@@ -1780,7 +1780,7 @@ const user = JSON.parse(body);`}</Code>
           <li>Mac, Linux, Chromebook or phone, where PDF24's desktop app does not run and its online tools upload.</li>
           <li>No advertising, and the code is open source (MIT) if you want to check the no-upload claim rather than trust it.</li>
           <li>
-            The everyday page jobs as often as you need them; the whole list is on <a href="/guides/pdf-tools/">the PDF tools page</a>.
+            The everyday page jobs as often as you need them; the whole list is on <a href="/pdf-tools-guide/">the PDF tools page</a>.
           </li>
         </ul>
         <ToolLink id="merge-pdf" />
