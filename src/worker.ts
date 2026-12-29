@@ -184,6 +184,15 @@ export default {
     // and must reach it directly, because a client that does not follow a redirect never sends its
     // call at all. Only a browser reading the page is sent on to /mcp/.
     if (pathname === MCP_PATH && request.method !== 'POST') return Response.redirect(`${SITE_URL}${MCP_PATH}/${url.search}`, 308);
+    // A page opened by its file name is the same page: the asset layer answers /x/index.html with a
+    // temporary redirect, which tells a search engine nothing about which URL is the page.
+    if (pathname.endsWith('/index.html')) return Response.redirect(`${SITE_URL}${pathname.slice(0, -'index.html'.length)}${url.search}`, 308);
+    // A repeated slash is the same path, and the asset layer answers it temporarily too. Only
+    // collapse it where the result is a page we serve, so a mistyped URL still 404s.
+    if (pathname.includes('//')) {
+      const collapsed = pathname.replace(/\/{2,}/g, '/');
+      if (PAGE_PATHS.has(collapsed)) return Response.redirect(`${SITE_URL}${collapsed}${url.search}`, 308);
+    }
     // One address per page: a page's path without its trailing slash goes there permanently.
     // The asset layer's own answer is a temporary (307) redirect, which tells a search engine
     // nothing about which URL is the page, so it is answered here instead. The MCP path is left

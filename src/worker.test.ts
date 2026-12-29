@@ -91,6 +91,24 @@ describe('worker: one address per page, and caching by file name', () => {
     expect(await notAPage.text()).toBe('asset /not-a-page');
   });
 
+  it('sends a page opened by its file name to the page address, permanently, keeping the query', async () => {
+    const root = await worker.fetch(new Request(`${SITE_URL}/index.html?x=1`), env);
+    expect(root.status).toBe(308);
+    expect(root.headers.get('location')).toBe(`${SITE_URL}/?x=1`);
+    const page = await worker.fetch(new Request(`${SITE_URL}/json-formatter/index.html`), env);
+    expect(page.status).toBe(308);
+    expect(page.headers.get('location')).toBe(`${SITE_URL}/json-formatter/`);
+  });
+
+  it('collapses a repeated slash in a page path, and leaves an unknown path to the asset layer', async () => {
+    const res = await worker.fetch(new Request(`${SITE_URL}//json-formatter/`), env);
+    expect(res.status).toBe(308);
+    expect(res.headers.get('location')).toBe(`${SITE_URL}/json-formatter/`);
+    const unknown = await worker.fetch(new Request(`${SITE_URL}//not-a-page/`), env);
+    expect(unknown.status).toBe(200);
+    expect(await unknown.text()).toBe('asset //not-a-page/');
+  });
+
   it('sends a POST to the MCP endpoint itself, never a redirect, and still sends a reader to the page', async () => {
     const call = JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'tools/list', params: {} });
     const post = await worker.fetch(
