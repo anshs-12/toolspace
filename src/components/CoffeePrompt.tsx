@@ -1,77 +1,74 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Coffee, X } from 'lucide-react';
 import { COFFEE_URL } from '@/site';
+import { COFFEE_DELAY_MS, coffeeAllowed, coffeeSnoozeState } from '@/lib/coffeePrompt';
 
 const KEY = 'toolspace-coffee';
-/** "Later" hides it for this long. */
-const SNOOZE_MS = 3 * 24 * 60 * 60 * 1000;
-/** Shown after this long on a page, or after the visitor scrolls a little, whichever comes first. */
-const DELAY_MS = 6000;
+const VISITS_KEY = 'toolspace-visits';
+const SESSION_KEY = 'toolspace-visit-counted';
 
-function readState(): string | null {
+function read(key: string): string | null {
   try {
-    return localStorage.getItem(KEY);
+    return localStorage.getItem(key);
   } catch {
     return null;
   }
 }
 
-function writeState(value: string) {
+function write(key: string, value: string) {
   try {
-    localStorage.setItem(KEY, value);
+    localStorage.setItem(key, value);
   } catch {
     /* storage blocked: it simply shows again next visit */
   }
 }
 
-/** Whether the prompt may show now: not after a coffee, not while a "Later" is running. An old "No thanks" ('never') is still honoured. */
-function allowed(): boolean {
-  // Automated browsers (tests, crawlers) never get it
-  if (typeof navigator !== 'undefined' && navigator.webdriver) return false;
-  const s = readState();
-  if (s === 'never' || s === 'gave') return false;
-  if (s && /^\d+$/.test(s) && Date.now() < Number(s)) return false;
-  return true;
+/**
+ * Count this browser session as one visit (page loads within it are not new
+ * visits) and return the running total. Falls back to 1 when storage is blocked.
+ */
+function countVisit(): number {
+  try {
+    const visits = Number(localStorage.getItem(VISITS_KEY)) || 0;
+    if (sessionStorage.getItem(SESSION_KEY)) return Math.max(visits, 1);
+    sessionStorage.setItem(SESSION_KEY, '1');
+    const next = visits + 1;
+    localStorage.setItem(VISITS_KEY, String(next));
+    return next;
+  } catch {
+    return 1;
+  }
 }
 
 /**
- * A small card in the corner asking for a coffee. It waits a few seconds or for a
- * scroll, stays out of the tool's way, and remembers the answer in this browser only.
+ * A small card in the corner asking for a coffee. It appears only after 15
+ * seconds on the page, and "Later" puts it away for the next 5 visits.
+ * The answer is remembered in this browser only.
  */
 export function CoffeePrompt() {
   const [show, setShow] = useState(false);
+  const visit = useRef(1);
 
   useEffect(() => {
-    if (!allowed()) return;
-    let done = false;
-    const open = () => {
-      if (done) return;
-      done = true;
-      setShow(true);
-      cleanup();
-    };
-    const onScroll = () => {
-      if (window.scrollY > 600) open();
-    };
-    const timer = window.setTimeout(open, DELAY_MS);
-    window.addEventListener('scroll', onScroll, { passive: true });
-    function cleanup() {
-      window.clearTimeout(timer);
-      window.removeEventListener('scroll', onScroll);
-    }
-    return cleanup;
+    // Automated browsers (tests, crawlers) never get it
+    if (typeof navigator !== 'undefined' && navigator.webdriver) return;
+    visit.current = countVisit();
+    if (!coffeeAllowed(read(KEY), visit.current, Date.now())) return;
+    const timer = window.setTimeout(() => setShow(true), COFFEE_DELAY_MS);
+    return () => window.clearTimeout(timer);
   }, []);
 
   if (!show) return null;
 
   const close = (value: string) => {
-    writeState(value);
+    write(KEY, value);
     setShow(false);
   };
+  const later = () => close(coffeeSnoozeState(visit.current));
 
   return (
     <div role="dialog" aria-labelledby="coffee-title" aria-describedby="coffee-body" className="coffee-prompt" data-clarity-unmask="True">
-      <button type="button" onClick={() => close(String(Date.now() + SNOOZE_MS))} aria-label="Close" className="coffee-prompt-x">
+      <button type="button" onClick={later} aria-label="Close" className="coffee-prompt-x">
         <X className="size-4" aria-hidden="true" />
       </button>
       <div className="flex items-start gap-3">
@@ -92,7 +89,7 @@ export function CoffeePrompt() {
           <Coffee className="size-4" aria-hidden="true" />
           Buy me a coffee
         </a>
-        <button type="button" onClick={() => close(String(Date.now() + SNOOZE_MS))} className="coffee-prompt-btn">
+        <button type="button" onClick={later} className="coffee-prompt-btn">
           Later
         </button>
       </div>

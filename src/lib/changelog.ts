@@ -22,6 +22,7 @@ export const CHANGES: Change[] = [
     date: '2026-12-29',
     label: '29 December 2026',
     items: [
+      'The coffee prompt waits 15 seconds before asking, and "Later" puts it away for the next 5 visits.',
       'Video to audio: the sound track of an MP4, WebM or MOV saved as a WAV.',
       'TOML converter: TOML to JSON and back, tables and arrays of tables included.',
       'Exam photo and signature resizer: exact pixels and a file size inside the range the form asks for, too small included.',
