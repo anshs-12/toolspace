@@ -31,4 +31,5 @@ export const BADGES: Badge[] = [
   { name: 'Peerlist', href: 'https://peerlist.io/asyncneuron/project/toolspace', logo: '/badges/peerlist.png', more: true },
   { name: 'AllMCPs', href: 'https://allmcps.com/mcp/toolspace', logo: '/badges/allmcps.png', more: true },
   { name: 'Twelve Tools', href: 'https://www.twelve.tools/toolspace-tech', logo: '/badges/twelvetools.png', more: true },
+  { name: 'ShowMySites', href: 'https://www.showmysites.com/anshtoolspace/toolspace/', logo: '/badges/showmysites.png', more: true },
 ];
