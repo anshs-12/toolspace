@@ -91,8 +91,8 @@ export const GUIDE_META: Record<GuideId, { h1: string; lede: string; published: 
     kind: 'about',
   },
   mcp: {
-    h1: 'Connect an AI client to toolspace',
-    lede: 'toolspace publishes its tools as an MCP endpoint: one URL, Streamable HTTP, no key, no account and no session.',
+    h1: 'toolspace MCP server: 34 dev tools for your AI client',
+    lede: 'One URL gives Claude Code, Cursor, VS Code or any MCP client 34 free developer tools: JSON, diff, encoding, text, regex, cron and more. Streamable HTTP, no key, no account, no session.',
     published: '2026-12-10',
     kind: 'about',
   },

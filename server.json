@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "tech.toolspace/toolspace",
+  "title": "toolspace - free developer tools",
+  "description": "34 free developer tools for AI clients: JSON, diff, encoding, text, regex, cron. No key.",
+  "version": "1.0.0",
+  "websiteUrl": "https://toolspace.tech/mcp/",
+  "repository": {
+    "url": "https://github.com/Anshs-12/toolspace",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://toolspace.tech/mcp"
+    }
+  ]
+}

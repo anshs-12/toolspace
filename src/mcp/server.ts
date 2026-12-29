@@ -20,7 +20,18 @@ export const MCP_PATH = '/mcp';
 export const PROTOCOL_VERSION = '2025-06-18';
 const SUPPORTED_VERSIONS = [PROTOCOL_VERSION, '2025-03-26', '2024-11-05'];
 
-const SERVER_INFO = { name: 'toolspace', version: '1.0.0' } as const;
+/**
+ * How clients and directories present this server. `title`, `websiteUrl` and
+ * `icons` are the optional display fields of the protocol's Implementation
+ * type; the icon is the site's own 512px mark, served from the same domain.
+ */
+const SERVER_INFO = {
+  name: 'toolspace',
+  title: 'toolspace - free developer tools',
+  version: '1.0.0',
+  websiteUrl: `${SITE_URL}/mcp/`,
+  icons: [{ src: `${SITE_URL}/icon-512.png`, mimeType: 'image/png', sizes: ['512x512'] }],
+} as const;
 
 const INSTRUCTIONS =
   'toolspace runs developer tools in the browser. These MCP tools do the same work on the server, with the same code ' +

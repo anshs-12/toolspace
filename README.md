@@ -27,9 +27,73 @@ JavaScript runs.
   servers.
 - **Readable by agents.** Every page is also served as Markdown
   (`/json-formatter.md`, or `Accept: text/markdown` on the page URL), plus
-  `llms.txt`, `llms-full.txt` and `ai.txt` at the root.
+  `llms.txt`, `llms-full.txt`, `ai.txt` and `mcp.txt` at the root.
+- **Callable by agents.** The same tools are published as an MCP server at
+  `https://toolspace.tech/mcp` — 34 tools over Streamable HTTP, no key and no
+  account. See [MCP server](#mcp-server) below.
 - **Per-page sitemap dates.** `sitemap.xml` carries a `<lastmod>` per page, recorded
   from when that page's own content last changed, not the build date.
+
+## MCP server
+
+toolspace is also a free MCP server: an AI client can call 34 developer tools
+(JSON validate/format/convert/diff, Base64 and URL encoding, text cleanup,
+word count, regex, cron, timestamps, UUIDs and more) without opening the
+site. The endpoint is `https://toolspace.tech/mcp`, Streamable HTTP,
+stateless, with no key, account or session. Input is processed for that one
+request and never stored or logged; each call is counted only as tool name,
+ok or fail and a duration bucket. Tools that need a secret
+(`password_generate`, `jwt_verify`) are handoff entries: they take no
+arguments and return the link to the page that does the work in the browser.
+
+Claude Code:
+
+```sh
+claude mcp add --transport http toolspace https://toolspace.tech/mcp
+```
+
+Cursor (`~/.cursor/mcp.json`, or `.cursor/mcp.json` in a project):
+
+```json
+{
+  "mcpServers": {
+    "toolspace": {
+      "url": "https://toolspace.tech/mcp"
+    }
+  }
+}
+```
+
+VS Code (`.vscode/mcp.json` in a workspace, or run **MCP: Add Server** and
+choose HTTP):
+
+```json
+{
+  "servers": {
+    "toolspace": {
+      "type": "http",
+      "url": "https://toolspace.tech/mcp"
+    }
+  }
+}
+```
+
+Claude Desktop and other clients that only launch a local command reach the
+same endpoint through a bridge: `npx mcp-remote https://toolspace.tech/mcp`.
+
+The full tool list with arguments is at
+[toolspace.tech/mcp.txt](https://toolspace.tech/mcp.txt), and the setup page
+is [toolspace.tech/mcp](https://toolspace.tech/mcp/). The registry listing
+metadata lives in [`server.json`](server.json)
+(`tech.toolspace/toolspace`).
+
+## Support
+
+toolspace is free, with no ads, no accounts and no paid plan. If it saved you
+time, you can support it at
+[buymeacoffee.com/anshx12](https://buymeacoffee.com/anshx12). Bug reports and
+tool ideas are just as welcome as
+[GitHub issues](https://github.com/Anshs-12/toolspace/issues).
 
 ## Privacy
 

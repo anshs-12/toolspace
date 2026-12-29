@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { JSON_MESSAGES } from '@/guides/content';
+import { JSON_MESSAGES, MCP_TOOL_LIST } from '@/guides/content';
+import { TOOLS } from '@/mcp/tools';
 import { htmlToMarkdown } from './md/html';
 
 describe('the JSON error guide', () => {
@@ -11,6 +12,12 @@ describe('the JSON error guide', () => {
       message = (e as Error).message;
     }
     expect(message.startsWith(chrome)).toBe(true);
+  });
+});
+
+describe('the MCP page tool list', () => {
+  it('names exactly the tools the endpoint publishes', () => {
+    expect(MCP_TOOL_LIST.map(([name]) => name).sort()).toEqual(TOOLS.map((t) => t.name).sort());
   });
 });
 

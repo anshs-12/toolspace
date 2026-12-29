@@ -75,7 +75,7 @@ ${tools}
 
 Tools whose description says they run in the browser are handoff entries: they need a key, a password or a file, so /mcp does not process them. Handoff tools take no arguments; calling one returns the link to the page that does the work on the visitor's device, and nothing is read, used or stored.
 
-A client that only launches a local command, such as Claude Desktop, reaches the same endpoint through a small bridge: npx mcp-remote ${SITE_URL}${MCP_PATH}. The page at ${SITE_URL}/mcp/ walks through connecting a client and one worked call.
+To add it to a client: Claude Code takes one command, \`claude mcp add --transport http toolspace ${SITE_URL}${MCP_PATH}\`. Cursor takes an entry in ~/.cursor/mcp.json (or .cursor/mcp.json in a project): {"mcpServers": {"toolspace": {"url": "${SITE_URL}${MCP_PATH}"}}}. VS Code takes an entry in .vscode/mcp.json: {"servers": {"toolspace": {"type": "http", "url": "${SITE_URL}${MCP_PATH}"}}}, or the MCP: Add Server command with HTTP and the same URL. A client that only launches a local command, such as Claude Desktop, reaches the same endpoint through a small bridge: npx mcp-remote ${SITE_URL}${MCP_PATH}. The page at ${SITE_URL}/mcp/ walks through connecting each client and one worked call.
 
 One call, Base64-decoding aGVsbG8= to "hello":
 curl -s ${SITE_URL}${MCP_PATH} -H 'content-type: application/json' -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"base64_decode","arguments":{"text":"aGVsbG8="}}}'
@@ -121,6 +121,9 @@ Privacy: input is processed for that one request and never stored or logged. Eac
 
 ## Connect
 - Clients that take a URL: add ${SITE_URL}${MCP_PATH} as a remote (Streamable HTTP) MCP server.
+- Claude Code: claude mcp add --transport http toolspace ${SITE_URL}${MCP_PATH}
+- Cursor (~/.cursor/mcp.json, or .cursor/mcp.json in a project): {"mcpServers": {"toolspace": {"url": "${SITE_URL}${MCP_PATH}"}}}
+- VS Code (.vscode/mcp.json, or the MCP: Add Server command with HTTP): {"servers": {"toolspace": {"type": "http", "url": "${SITE_URL}${MCP_PATH}"}}}
 - Clients that only launch a local command (for example Claude Desktop): npx mcp-remote ${SITE_URL}${MCP_PATH}
 - Step-by-step setup: ${SITE_URL}/mcp/
 

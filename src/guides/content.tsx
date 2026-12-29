@@ -79,6 +79,49 @@ const VS_ROWS: [what: string, ours: string, theirs: string][] = [
 ];
 
 /**
+ * Every tool the MCP endpoint publishes, as the /mcp/ page lists them. Written out
+ * here instead of imported from src/mcp/tools.ts so the guide bundle stays small;
+ * a test (src/lib/guideFacts.test.ts) checks these names against the server's own
+ * registry, so the page cannot quietly drift from what tools/list returns.
+ */
+export const MCP_TOOL_LIST: [name: string, what: string][] = [
+  ['json_validate', 'Check whether text is valid JSON, with the error’s line and column'],
+  ['json_format', 'Pretty-print JSON, optionally sorting keys'],
+  ['json_convert', 'Convert between JSON, CSV and YAML'],
+  ['json_to_typescript', 'Turn a JSON sample into TypeScript types or a Zod schema'],
+  ['jsonpath_query', 'Run a JSONPath expression and list every match with its path'],
+  ['json_diff', 'Compare two JSON documents by path, ignoring key order'],
+  ['text_diff', 'Compare two texts line by line, as a unified-style diff'],
+  ['yaml_validate', 'Check YAML syntax and return the parsed JSON'],
+  ['base64_encode', 'Encode UTF-8 text as Base64, standard or URL-safe'],
+  ['base64_decode', 'Decode Base64 back to text'],
+  ['url_encode', 'Percent-encode text for a URL'],
+  ['url_decode', 'Decode percent-encoded text'],
+  ['text_cleanup', 'Trim, de-duplicate and sort a list of lines'],
+  ['word_count', 'Count words, characters, sentences and reading time'],
+  ['case_convert', 'Convert text between upper, camel, snake, kebab and other cases'],
+  ['title_case', 'Capitalize a title in AP, Chicago, APA, MLA or NYT style'],
+  ['slug_generate', 'Turn titles into clean URL slugs'],
+  ['list_to_sql_in', 'Turn lines of values into a SQL IN (...) list'],
+  ['email_extract', 'Pull email addresses out of any text'],
+  ['lorem_ipsum', 'Generate placeholder text'],
+  ['timestamp_convert', 'Convert between Unix timestamps, ISO 8601, RFC 2822 and relative time'],
+  ['regex_test', 'Test a regular expression: matches, positions, groups, replace'],
+  ['cron_explain', 'Explain a cron expression and list its next runs in UTC'],
+  ['chmod_calc', 'Explain a chmod mode such as 755'],
+  ['http_status', 'Look up an HTTP status code by number or name'],
+  ['user_agent_parse', 'Parse a User-Agent string into browser, OS and device'],
+  ['markdown_to_html', 'Render Markdown to HTML'],
+  ['subnet_calc', 'Work out network, broadcast and host range for an IPv4 CIDR block'],
+  ['ab_test', 'Check whether an A/B test difference is significant'],
+  ['startup_metrics', 'Runway, MRR, churn, LTV and break-even from your numbers'],
+  ['uuid_generate', 'Generate random (v4) or time-ordered (v7) UUIDs'],
+  ['mock_json', 'Generate fake JSON rows for testing'],
+  ['password_generate', 'Hands back the password generator page; never makes a password on the server'],
+  ['jwt_verify', 'Hands back the JWT decoder page; never takes your key'],
+];
+
+/**
  * The PDF hub page: every PDF tool in one place, grouped by the job the reader
  * has. Entries are page ids so names, paths and one-line blurbs stay the ones
  * the tool pages already publish; nothing here restates a tool's behaviour.
@@ -1649,39 +1692,84 @@ const user = JSON.parse(body);`}</Code>
     body: (
       <>
         <p>
-          toolspace has an MCP endpoint. An AI client that speaks the Model Context Protocol can list the tools and call them
-          without opening the site: the work happens on the server for that one request and nothing is stored.
+          toolspace is a free MCP server for developer tools. An AI client that speaks the Model Context Protocol can list
+          34 tools and call them without opening the site: validate and format JSON, diff two texts, decode Base64, test a
+          regex, explain a cron expression and more. The work happens on the server for that one request and nothing is
+          stored. The same tools run in your browser on this site, with nothing uploaded, if you would rather do it by hand.
         </p>
 
         <h2>The endpoint</h2>
         <p>
           <code>https://toolspace.tech/mcp</code>, over Streamable HTTP. There is no key, no account and no session: POST one
           JSON-RPC 2.0 message with <code>Content-Type: application/json</code> and read the answer from the same response. GET
-          is refused, there is no event stream to keep open, and every response is <code>Cache-Control: no-store</code>.
+          is refused, there is no event stream to keep open, and every response is <code>Cache-Control: no-store</code>. One
+          call takes at most 200,000 characters of input and returns at most 400,000.
         </p>
 
-        <h2>Connect a client</h2>
+        <h2>Add it to Claude Code</h2>
+        <p>One command, then run <code>/mcp</code> inside Claude Code to check it connected:</p>
+        <Code>{'claude mcp add --transport http toolspace https://toolspace.tech/mcp'}</Code>
+
+        <h2>Add it to Cursor</h2>
         <p>
-          Any client that accepts a remote MCP URL, including MCP Inspector, Cursor, VS Code and connector screens that take a
-          server URL, needs three things and nothing else:
+          Put this in <code>~/.cursor/mcp.json</code> for every project, or <code>.cursor/mcp.json</code> in one project, then
+          check the server is switched on under Customize, then MCPs:
+        </p>
+        <Code>{`{
+  "mcpServers": {
+    "toolspace": {
+      "url": "https://toolspace.tech/mcp"
+    }
+  }
+}`}</Code>
+
+        <h2>Add it to VS Code</h2>
+        <p>
+          Run <strong>MCP: Add Server</strong> from the Command Palette, choose HTTP, and paste{' '}
+          <code>https://toolspace.tech/mcp</code>. Or write it into <code>.vscode/mcp.json</code> in your workspace:
+        </p>
+        <Code>{`{
+  "servers": {
+    "toolspace": {
+      "type": "http",
+      "url": "https://toolspace.tech/mcp"
+    }
+  }
+}`}</Code>
+
+        <h2>Claude Desktop and other local-command clients</h2>
+        <p>
+          A client that only launches a local command reaches the same endpoint through a small bridge. In Claude
+          Desktop's config file, that is:
+        </p>
+        <Code>{`{
+  "mcpServers": {
+    "toolspace": {
+      "command": "npx",
+      "args": ["mcp-remote", "https://toolspace.tech/mcp"]
+    }
+  }
+}`}</Code>
+        <p>
+          Any other client that accepts a remote MCP URL, including MCP Inspector and connector screens that take a server
+          URL, needs three things and nothing else: the URL above, transport Streamable HTTP, authentication none.
+        </p>
+
+        <h2>The 34 tools</h2>
+        <p>
+          Every tool below is callable today. The machine-readable list, with each tool's arguments, is in{' '}
+          <a href="/mcp.txt">mcp.txt</a>; your client also gets it from <code>tools/list</code>.
         </p>
         <ul>
-          <li>
-            the URL: <code>https://toolspace.tech/mcp</code>
-          </li>
-          <li>transport: Streamable HTTP</li>
-          <li>authentication: none</li>
+          {MCP_TOOL_LIST.map(([name, what]) => (
+            <li key={name}>
+              <code>{name}</code>: {what}
+            </li>
+          ))}
         </ul>
-        <p>
-          A client that only launches a local command, such as Claude Desktop, reaches the same endpoint through a small
-          bridge:
-        </p>
-        <Code>{'npx mcp-remote https://toolspace.tech/mcp'}</Code>
 
         <h2>One example call</h2>
-        <p>
-          Counting the words in a sentence, straight from a shell:
-        </p>
+        <p>Counting the words in a sentence, straight from a shell:</p>
         <Code>{`curl -s https://toolspace.tech/mcp \\
   -H 'content-type: application/json' \\
   -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"word_count","arguments":{"text":"hello world"}}}'`}</Code>
@@ -1700,19 +1788,39 @@ Most frequent: hello (1), world (1)`}</Code>
 
         <h2>Tools that need a secret</h2>
         <p>
-          Some pages need something an endpoint should never receive: a password, an API key or a file. Those are registered as
-          handoff tools. They take no arguments, they process nothing, and calling one returns a line pointing at the page that
-          does the work on the visitor's device. Nothing sent with such a call is read, used or stored.
+          Some pages need something an endpoint should never receive: a password, an API key or a file. Those are registered
+          as handoff tools (<code>password_generate</code> and <code>jwt_verify</code>). They take no arguments, they process
+          nothing, and calling one returns a line pointing at the page that does the work on the visitor's device. Nothing
+          sent with such a call is read, used or stored.
         </p>
 
-        <h2>What is recorded</h2>
+        <h2>Questions</h2>
+        <h3>Is the MCP server free?</h3>
+        <p>
+          Yes. There is no key, account, paid plan or sign-up. The code is MIT licensed and public{' '}
+          <a href={REPO_URL} target="_blank" rel="noopener noreferrer">
+            on GitHub
+          </a>
+          , so you can also read it or run your own copy.
+        </p>
+        <h3>What is recorded when my client calls a tool?</h3>
         <p>
           Each call is counted as the tool name, whether it worked and how long it took. The input, the output and anything
           about the caller, such as an IP address, are not recorded. The endpoint is the one place where text leaves the
-          visitor's browser: it is processed for that request only.
+          visitor's browser: it is processed for that request only. The <a href="/privacy/">privacy policy</a> says the same
+          in full.
         </p>
+        <h3>Why did a call come back as an error?</h3>
         <p>
-          The full tool list, with one line per tool, is in <a href="/llms.txt">llms.txt</a>.
+          Usually the input broke the tool's own rules, such as invalid JSON, or it was over the size limits above. The
+          error message says which, with a line and column where the tool knows them, so your client can fix the input and
+          retry.
+        </p>
+        <h3>Can an agent read the site without MCP?</h3>
+        <p>
+          Yes. <a href="/llms.txt">llms.txt</a> maps the whole site, every page is available as markdown by adding{' '}
+          <code>.md</code> to its URL, and <a href="/mcp.txt">mcp.txt</a> describes this endpoint and every tool's arguments
+          in one file.
         </p>
       </>
     ),

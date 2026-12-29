@@ -1770,13 +1770,15 @@ export const PAGES: Page[] = [
   {
     id: 'mcp',
     path: '/mcp/',
-    title: 'MCP server for toolspace - connect an AI client to the tools',
+    title: 'toolspace MCP server - 34 free dev tools for AI clients',
     description:
-      'The toolspace MCP endpoint: one URL over Streamable HTTP, no key, no account, no session, and one worked example call from any MCP client.',
+      'Add the toolspace MCP server to Claude Code, Cursor or VS Code: 34 free dev tools over Streamable HTTP, no key, no account. Copy-paste setup included.',
     name: 'MCP server',
-    blurb: 'The MCP endpoint: one URL, Streamable HTTP, no key, and one example call.',
-    priority: 0.5,
-    lastmod: '2026-12-10',
+    blurb: '34 dev tools an AI client can call: one URL, Streamable HTTP, no key.',
+    priority: 0.8,
+    lastmod: '2026-12-29',
+    aiSummary:
+      'The toolspace MCP server at https://toolspace.tech/mcp: 34 free developer tools (JSON, diff, encoding, text, regex, cron and more) callable by an AI client over Streamable HTTP, with no key, no account and no session. Setup snippets for Claude Code, Cursor, VS Code and Claude Desktop are on this page; the machine-readable tool list with arguments is at https://toolspace.tech/mcp.txt.',
   },
   {
     id: 'privacy',
@@ -1835,6 +1837,7 @@ export const TOOL_PAGES = PAGES.filter((p) => p.id !== 'home');
 
 /** Search words per page, for the command palette. */
 export const KEYWORDS: Partial<Record<PageId, string[]>> = {
+  'mcp': ['mcp server', 'add mcp server to cursor', 'claude code mcp add', 'vs code mcp server', 'free mcp tools', 'model context protocol dev tools'],
   'guide-pdf-tools': ['pdf tools', 'free pdf tools', 'online pdf tools', 'all pdf tools', 'pdf tools list'],
   'image-to-size': ['compress image to 50kb', 'compress image to 20kb', 'compress jpeg to 100kb', 'reduce photo size in kb', 'photo and signature size for form', 'image size limit'],
   'guide-json-errors-list': ['unexpected token in json', 'unexpected end of json input', 'json parse error', 'is not valid json', 'doctype is not valid json'],
