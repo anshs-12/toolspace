@@ -338,8 +338,10 @@ export default function HomeApp({ preview }: { preview?: HomePreview } = {}) {
             <section className="mt-20 flex flex-col items-center gap-3" aria-label="Featured on sites">
               <p className="kicker">Featured on</p>
               <ul className="mt-2 flex flex-wrap items-center justify-center gap-3" aria-label="Featured on">
-                {BADGES.filter((b) => !b.more || showMoreBadges).map((b) => (
-                  <li key={b.name}>
+                {/* Every badge is in the server HTML so the links are crawlable; the
+                    overflow set is hidden with CSS until More is pressed. */}
+                {BADGES.map((b) => (
+                  <li key={b.name} style={b.more && !showMoreBadges ? { display: 'none' } : undefined}>
                     <a
                       href={b.href}
                       target="_blank"
