@@ -31,7 +31,7 @@ export const JSON_MESSAGES: [wrote: string, chrome: string, safari: string, fix:
   ['{"a": 01}', 'Unexpected number in JSON at position 7', "Expected '}'", 'Drop the leading zero, or make it a string.'],
 ];
 
-/** From diffchecker.com/pricing on 28 December 2026, beside what the diff checker here does. */
+/** From diffchecker.com/pricing on 29 December 2026, beside what the diff checker here does. */
 const DIFF_FEATURES: [feature: string, theirs: string, ours: string][] = [
   ['Side-by-side view', 'Included', 'Included'],
   ['Unified view', '5 tries a month', 'Included'],
@@ -47,7 +47,7 @@ const DIFF_FEATURES: [feature: string, theirs: string, ours: string][] = [
 
 /**
  * IT-Tools' own tool list against this site's, by category, from it-tools.tech and
- * github.com/CorentinTh/it-tools on 28 December 2026. Only what both sites publish.
+ * github.com/CorentinTh/it-tools on 29 December 2026. Only what both sites publish.
  */
 const IT_TOOLS_COMPARISON: [category: string, theirs: string, ours: string][] = [
   ['Hash, HMAC, bcrypt, RSA keys', 'Yes, several', 'Hash generator only'],
@@ -64,7 +64,7 @@ const IT_TOOLS_COMPARISON: [category: string, theirs: string, ours: string][] = 
   ['Account needed', 'No', 'No'],
 ];
 
-/** The rows that decide it, from both sites' own pages on 28 December 2026. */
+/** The rows that decide it, from both sites' own pages on 29 December 2026. */
 const VS_ROWS: [what: string, ours: string, theirs: string][] = [
   ['Where the comparison runs', 'In your browser tab, works offline', 'On their servers; offline only in the paid desktop app'],
   ['Unified view', 'Included', '5 tries a month on the free plan'],
@@ -1212,7 +1212,7 @@ const user = JSON.parse(body);`}</Code>
           <a href="https://github.com/CorentinTh/it-tools" target="_blank" rel="noopener noreferrer">
             repository
           </a>{' '}
-          as they read on 28 December 2026.
+          as they read on 29 December 2026.
         </p>
 
         <h2>The difference in one line</h2>
@@ -1309,7 +1309,7 @@ const user = JSON.parse(body);`}</Code>
           <a href="https://www.diffchecker.com/" target="_blank" rel="noopener noreferrer">
             text comparison page
           </a>{' '}
-          as they read on 28 December 2026.
+          as they read on 29 December 2026.
         </p>
 
         <h2>The short version</h2>

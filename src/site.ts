@@ -487,7 +487,7 @@ export const PAGES: Page[] = [
     name: 'Diffchecker alternative',
     blurb: 'The limits, the differences, who wins when.',
     priority: 0.7,
-    lastmod: '2026-12-28',
+    lastmod: '2026-12-29',
   },
   {
     id: 'guide-vs-diffchecker',
@@ -498,7 +498,7 @@ export const PAGES: Page[] = [
     name: 'toolspace vs Diffchecker',
     blurb: 'Which of the two to open, and why.',
     priority: 0.7,
-    lastmod: '2026-12-28',
+    lastmod: '2026-12-29',
   },
   {
     id: 'guide-it-tools',
@@ -509,7 +509,7 @@ export const PAGES: Page[] = [
     name: 'IT-Tools alternative',
     blurb: 'A fair comparison, including where IT-Tools wins.',
     priority: 0.7,
-    lastmod: '2026-12-28',
+    lastmod: '2026-12-29',
   },
   {
     id: 'case-converter',
