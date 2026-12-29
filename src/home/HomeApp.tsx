@@ -369,6 +369,14 @@ export default function HomeApp({ preview }: { preview?: HomePreview } = {}) {
                   More
                 </button>
               )}
+              {/* Wordmark badges from directories whose free tier asks for one on our site */}
+              <ul className="mt-6 flex flex-wrap items-center justify-center gap-4" aria-label="Listed on">
+                <li>
+                  <a href="https://turbo0.com" target="_blank" rel="noopener noreferrer">
+                    <img src="/badges/turbo0.svg" alt="Listed on Turbo0" width={144} height={48} loading="lazy" decoding="async" />
+                  </a>
+                </li>
+              </ul>
             </section>
           )}
         <Footer current="home" />
