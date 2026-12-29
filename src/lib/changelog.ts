@@ -22,6 +22,8 @@ export const CHANGES: Change[] = [
     date: '2026-12-29',
     label: '29 December 2026',
     items: [
+      'Mask Aadhaar and PAN: hide the first 8 digits with boxes burnt into the picture, in the browser, plus passport photo maker with print sheet and ID front-and-back on one A4 page.',
+      'Two more fair comparisons: Sejda alternative and PDF24 alternative, with limits read from their own pages.',
       'The coffee prompt waits 15 seconds before asking, and "Later" puts it away for the next 5 visits.',
       'Video to audio: the sound track of an MP4, WebM or MOV saved as a WAV.',
       'TOML converter: TOML to JSON and back, tables and arrays of tables included.',

@@ -273,8 +273,9 @@ export const GUIDES: Record<GuideId, Guide> = {
           tool above works on an unprotected file, and each one says so where it matters.
         </p>
         <p>
-          If you arrived here from a free-plan limit elsewhere, <a href="/guides/ilovepdf-alternative/">the iLovePDF and Smallpdf comparison</a>{' '}
-          sets out what those limits are and which jobs this site does not do.
+          If you arrived here from a free-plan limit elsewhere, <a href="/guides/ilovepdf-alternative/">the iLovePDF and Smallpdf comparison</a>,{' '}
+          <a href="/guides/sejda-alternative/">the Sejda comparison</a> and <a href="/guides/pdf24-alternative/">the PDF24 comparison</a>{' '}
+          set out what those limits are and which jobs this site does not do.
         </p>
         <p>
           Nothing here edits the text that is already on a page either: these tools add to pages, move them, turn them, or take
@@ -1572,7 +1573,228 @@ const user = JSON.parse(body);`}</Code>
           </React.Fragment>
         ))}
         <p>
-          The same pattern, for text instead of PDFs, is on <a href="/guides/diffchecker-alternative/">the Diffchecker alternative page</a>.
+          The same comparison for the other big PDF sites is on <a href="/guides/sejda-alternative/">the Sejda alternative page</a> and{' '}
+          <a href="/guides/pdf24-alternative/">the PDF24 alternative page</a>; for text instead of PDFs,{' '}
+          <a href="/guides/diffchecker-alternative/">the Diffchecker alternative page</a>.
+        </p>
+      </>
+    ),
+  },
+  'guide-sejda': {
+    ...GUIDE_META['guide-sejda'],
+    body: (
+      <>
+        <p>
+          We make toolspace, so read this knowing that. The Sejda details come from its own{' '}
+          <a href="https://www.sejda.com/upgrade" target="_blank" rel="noopener noreferrer">
+            pricing page
+          </a>
+          , its tool pages, its{' '}
+          <a href="https://www.sejda.com/privacy" target="_blank" rel="noopener noreferrer">
+            privacy policy
+          </a>{' '}
+          and{' '}
+          <a href="https://www.sejda.com/security" target="_blank" rel="noopener noreferrer">
+            security page
+          </a>
+          , all read on 29 December 2026. Prices are the US dollar figures its page showed; taxes can change the checkout total.
+        </p>
+        <p>
+          In short: Sejda Web is free with no sign-up, but metered at 3 tasks per hour with page and size caps that differ per tool, and the work happens
+          on Sejda's servers. Here there is no meter and no upload. Sejda's real edge is editing the text already inside a PDF and converting to Word or
+          Excel, which this site does not do.
+        </p>
+
+        <h2>Free plan against free tool</h2>
+        <div className="table-box" tabIndex={0} role="region" aria-label="Sejda free plan and toolspace compared">
+          <table>
+            <thead>
+              <tr>
+                <th>Job</th>
+                <th>Sejda Web, free</th>
+                <th>toolspace</th>
+              </tr>
+            </thead>
+            <tbody>
+              {[
+                ['Tasks', '3 per hour', 'No counter'],
+                ['Edit PDF', 'Up to 200 pages or 50 MB', 'Add text and sign; cannot retype existing text'],
+                ['Compress', 'Up to 200 pages or 100 MB', 'No page cap; browser memory is the limit'],
+                ['Merge', 'Up to 50 pages or 50 MB', 'No page cap'],
+                ['PDF to Excel', 'Up to 10 pages or 50 MB', 'Not available; CSV from JSON, not PDF'],
+                ['Where the file goes', 'Uploaded to Sejda servers; tool pages say deleted after 2 hours', 'Nowhere: opened, changed and saved in the tab'],
+                ['Paid relief', '$5 week pass, $7.50/month, $63/year with desktop', 'Free; optional Pro pass planned for batch features'],
+              ].map(([job, theirs, ours]) => (
+                <tr key={job}>
+                  <td>{job}</td>
+                  <td>{theirs}</td>
+                  <td>{ours}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p>
+          The caps are per tool, printed on each Sejda tool page, and the hourly meter is the one people meet first: the fourth job in an hour waits, or
+          costs a week pass. Sejda Desktop is a separate installed app with a daily meter instead, 3 tasks a day free, processing files on your own
+          computer.
+        </p>
+
+        <h2>What "no upload" means here</h2>
+        <p>
+          Sejda is plain about the upload: its pricing page describes Sejda Web as the service where you upload documents and process them on its servers,
+          encrypted in transit and at rest, with tool pages stating files are automatically deleted after 2 hours and its privacy policy adding that no
+          backups are made. For an ordinary document that is a reasonable arrangement. Its terms also tell users not to submit sensitive personal
+          information, including government ID numbers, to the hosted products.
+        </p>
+        <p>
+          Here the file is opened, changed and saved inside the tab, and the tools keep working with the network off. That matters when the document is a
+          contract, a payslip or an identity scan. You do not have to take it on trust: load a tool, switch your connection off, and run the job. The same
+          check is written out in <a href="/guides/safe-to-paste-online/">how to tell whether an online tool sends your data away</a>.
+        </p>
+
+        <h2>Where Sejda is better</h2>
+        <ul>
+          <li>Editing the text already on a page: click a sentence and retype it, with fonts, find-and-replace and whiteout. Not on scans, even paid.</li>
+          <li>Converting between PDF and Word, Excel or PowerPoint. This site extracts text, Markdown and images, and builds PDFs from images, only.</li>
+          <li>OCR to a searchable PDF with a language selector; here OCR is English only.</li>
+          <li>A desktop app for Windows, macOS and Linux that processes locally, plus cloud pickers for Drive and Dropbox and share links.</li>
+          <li>Paid capacity: 500 MB uploads and 21-minute tasks, beyond what a browser tab on a small device will hold.</li>
+        </ul>
+
+        <h2>Where toolspace is the better fit</h2>
+        <ul>
+          <li>
+            The everyday page jobs, as often as you need them, with no hourly meter: <ToolLink id="merge-pdf">merge</ToolLink>,{' '}
+            <ToolLink id="split-pdf">split</ToolLink>, <ToolLink id="compress-pdf">compress</ToolLink>,{' '}
+            <ToolLink id="organize-pdf">organize</ToolLink>, <ToolLink id="rotate-pdf">rotate</ToolLink>.
+          </li>
+          <li>
+            Identity documents that should not be uploaded at all: <ToolLink id="mask-aadhaar">mask an Aadhaar</ToolLink>,{' '}
+            <ToolLink id="redact-pdf">redact a PDF</ToolLink>, or put <ToolLink id="id-card-front-back">both sides of a card on one page</ToolLink>.
+          </li>
+          <li>
+            Getting a file under an upload limit <ToolLink id="resize-pdf-to-size">by target size</ToolLink>, and the whole list grouped by job on{' '}
+            <a href="/guides/pdf-tools/">the PDF tools page</a>. The code is{' '}
+            <a href={REPO_URL} target="_blank" rel="noopener noreferrer">
+              open source, MIT
+            </a>
+            .
+          </li>
+        </ul>
+        <ToolLink id="merge-pdf" />
+
+        <h2>Questions</h2>
+        {GUIDE_META['guide-sejda'].faq?.map(({ q, a }) => (
+          <React.Fragment key={q}>
+            <h3>{q}</h3>
+            <p>{a}</p>
+          </React.Fragment>
+        ))}
+        <p>
+          The same comparison for the other big PDF sites is on <a href="/guides/ilovepdf-alternative/">the iLovePDF alternative page</a> and{' '}
+          <a href="/guides/pdf24-alternative/">the PDF24 alternative page</a>.
+        </p>
+      </>
+    ),
+  },
+  'guide-pdf24': {
+    ...GUIDE_META['guide-pdf24'],
+    body: (
+      <>
+        <p>
+          We make toolspace, so read this knowing that. The PDF24 details come from its own{' '}
+          <a href="https://tools.pdf24.org" target="_blank" rel="noopener noreferrer">
+            tools homepage
+          </a>
+          , its{' '}
+          <a href="https://help.pdf24.org/en/edit-pdf-without-uploading/" target="_blank" rel="noopener noreferrer">
+            guide to editing without uploading
+          </a>
+          , its{' '}
+          <a href="https://tools.pdf24.org/en/creator" target="_blank" rel="noopener noreferrer">
+            Creator page
+          </a>{' '}
+          and its{' '}
+          <a href="https://www.pdf24.org/en/privacy.html" target="_blank" rel="noopener noreferrer">
+            privacy policy
+          </a>
+          , all read on 29 December 2026. PDF24 is unusually open about how it works, which makes this comparison easy to check.
+        </p>
+        <p>
+          In short: PDF24 is genuinely free, with no Premium tier for its PDF tools that its pages mention, paid for by advertising online. The catch is
+          the upload. Most of its online tools send your file to its servers in Germany, and transfer starts when you add the file. Here, every tool runs
+          in your tab, with no advertising and no upload, on any operating system.
+        </p>
+
+        <h2>Free against free</h2>
+        <div className="table-box" tabIndex={0} role="region" aria-label="PDF24 and toolspace compared">
+          <table>
+            <thead>
+              <tr>
+                <th>Question</th>
+                <th>PDF24 online</th>
+                <th>toolspace</th>
+              </tr>
+            </thead>
+            <tbody>
+              {[
+                ['Price', 'Free, no sign-up, advertising on the pages', 'Free, no sign-up, no advertising'],
+                ['Daily or task limits', 'None found; technical caps such as 1,000 MB per file', 'None; your browser memory is the limit'],
+                ['Where the file goes', 'Most tools upload to servers in Germany; deleted about an hour after use', 'Nowhere: opened, changed and saved in the tab'],
+                ['Works offline', 'A minority of tools; the Windows desktop app does', 'Yes, once the page has loaded'],
+                ['Desktop app', 'Free Windows suite with a virtual PDF printer', 'None; the browser is the app'],
+                ['OCR', 'Yes, more than 100 languages, online and offline', 'English only, in the browser'],
+                ['PDF to Word and back', 'Yes, on its servers', 'No'],
+                ['Editing existing PDF text', 'Not yet, by its own guide', 'No'],
+              ].map(([job, theirs, ours]) => (
+                <tr key={job}>
+                  <td>{job}</td>
+                  <td>{theirs}</td>
+                  <td>{ours}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p>
+          The upload numbers are PDF24's own: in its December 2026 test of its tool pages, 85 uploaded as soon as a file was added, 12 uploaded on save,
+          and 14 worked in the browser only. Merge, compress, split, OCR and conversions are in the upload group. Its privacy policy says files are
+          usually deleted an hour after uploading, are not looked at, and are processed within the EU.
+        </p>
+
+        <h2>Where PDF24 is better</h2>
+        <ul>
+          <li>OCR in more than 100 languages, including offline batch OCR with hot folders and a command line.</li>
+          <li>A free Windows desktop suite: virtual PDF printer, Explorer right-click tools, scanner import, screen capture, company deployment.</li>
+          <li>Converting between PDF and Word, Excel or PowerPoint, and files up to 1,000 MB that a browser tab may not hold.</li>
+          <li>EU e-invoice tools (ZUGFeRD, XRechnung, Peppol) and internet fax, if you are in that world.</li>
+        </ul>
+
+        <h2>Where toolspace is the better fit</h2>
+        <ul>
+          <li>
+            Documents that must not be uploaded at all: contracts, payslips, identity scans. <ToolLink id="mask-aadhaar">Mask an Aadhaar</ToolLink>,{' '}
+            <ToolLink id="redact-pdf">redact a PDF</ToolLink> or <ToolLink id="merge-pdf">merge</ToolLink> with the network switched off.
+          </li>
+          <li>Mac, Linux, Chromebook or phone, where PDF24's desktop app does not run and its online tools upload.</li>
+          <li>No advertising, and the code is open source (MIT) if you want to check the no-upload claim rather than trust it.</li>
+          <li>
+            The everyday page jobs as often as you need them; the whole list is on <a href="/guides/pdf-tools/">the PDF tools page</a>.
+          </li>
+        </ul>
+        <ToolLink id="merge-pdf" />
+
+        <h2>Questions</h2>
+        {GUIDE_META['guide-pdf24'].faq?.map(({ q, a }) => (
+          <React.Fragment key={q}>
+            <h3>{q}</h3>
+            <p>{a}</p>
+          </React.Fragment>
+        ))}
+        <p>
+          The same comparison for the other big PDF sites is on <a href="/guides/ilovepdf-alternative/">the iLovePDF alternative page</a> and{' '}
+          <a href="/guides/sejda-alternative/">the Sejda alternative page</a>.
         </p>
       </>
     ),

@@ -29,7 +29,7 @@ const content: ToolContent = {
   sources: [
     { title: 'HTMLCanvasElement.toBlob() on MDN', url: 'https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/toBlob', about: 'the browser function that saves the picture at a chosen quality' },
   ],
-  related: ['exam-photo-resizer', 'compress-image-to-20kb', 'image-to-size', 'signature-resizer', 'guide-upload-limits'],
+  related: ['passport-photo', 'exam-photo-resizer', 'compress-image-to-20kb', 'image-to-size', 'signature-resizer', 'guide-upload-limits'],
 };
 
 export default content;

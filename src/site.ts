@@ -182,6 +182,11 @@ export type PageId =
   | 'signature-resizer'
   | 'toml-converter'
   | 'video-to-audio'
+  | 'mask-aadhaar'
+  | 'passport-photo'
+  | 'id-card-front-back'
+  | 'guide-sejda'
+  | 'guide-pdf24'
   | 'pricing'
   | 'refund'
   | 'about'
@@ -530,6 +535,28 @@ export const PAGES: Page[] = [
       'An iLovePDF and Smallpdf alternative that never uploads your PDF: free-plan limits compared, 35 PDF tools in the browser, and where they still win.',
     name: 'iLovePDF alternative',
     blurb: 'No upload, no daily counter, and where they win.',
+    priority: 0.7,
+    lastmod: '2026-12-29',
+  },
+  {
+    id: 'guide-sejda',
+    path: '/guides/sejda-alternative/',
+    title: 'Sejda alternative with no upload, free | toolspace',
+    description:
+      'A Sejda alternative that never uploads your PDF: free-plan limits compared, PDF tools in the browser, and the jobs where Sejda still wins.',
+    name: 'Sejda alternative',
+    blurb: 'No upload, no hourly limit, and where Sejda wins.',
+    priority: 0.7,
+    lastmod: '2026-12-29',
+  },
+  {
+    id: 'guide-pdf24',
+    path: '/guides/pdf24-alternative/',
+    title: 'PDF24 alternative that runs in your browser | toolspace',
+    description:
+      'A PDF24 alternative with no upload and no ads: what PDF24 does free, where its tools upload your file, and where its desktop app still wins.',
+    name: 'PDF24 alternative',
+    blurb: 'No upload, no ads, and where PDF24 wins.',
     priority: 0.7,
     lastmod: '2026-12-29',
   },
@@ -1867,6 +1894,39 @@ export const PAGES: Page[] = [
     lastmod: '2026-12-29',
   },
   {
+    id: 'mask-aadhaar',
+    path: '/mask-aadhaar/',
+    title: 'Mask Aadhaar number online, nothing uploaded | toolspace',
+    description:
+      'Mask your Aadhaar number online: hide the first 8 digits, VID and PAN with boxes burnt into the picture. Free, in your browser, nothing uploaded.',
+    name: 'Mask Aadhaar & PAN',
+    blurb: 'Hide the first 8 digits before sharing.',
+    priority: 0.95,
+    lastmod: '2026-12-29',
+  },
+  {
+    id: 'passport-photo',
+    path: '/passport-photo/',
+    title: 'Passport size photo maker: 35x45 mm, 20-50 KB | toolspace',
+    description:
+      'Make a passport size photo, 35 x 45 mm and 20 to 50 KB, with a printable A4 or 4x6 sheet. Free, in your browser, nothing uploaded.',
+    name: 'Passport photo maker',
+    blurb: '35x45 mm photo and print sheet.',
+    priority: 0.9,
+    lastmod: '2026-12-29',
+  },
+  {
+    id: 'id-card-front-back',
+    path: '/id-card-front-back/',
+    title: 'Aadhaar front and back on one page, under 200 KB | toolspace',
+    description:
+      'Put Aadhaar or ID card front and back on one A4 page, saved as a JPG under 200 KB or a PDF. Free, in your browser, nothing uploaded.',
+    name: 'ID front & back on one page',
+    blurb: 'Both card sides on one A4 page.',
+    priority: 0.9,
+    lastmod: '2026-12-29',
+  },
+  {
     id: 'pricing',
     path: '/pricing/',
     title: 'Pricing: free tools, Pro coming | toolspace',
@@ -1977,6 +2037,11 @@ export const KEYWORDS: Partial<Record<PageId, string[]>> = {
   'signature-resizer': ['signature resizer', 'signature resize 10kb', '140x60 signature', 'signature crop for form'],
   'toml-converter': ['toml to json', 'json to toml', 'toml converter', 'cargo toml to json', 'pyproject toml parser'],
   'video-to-audio': ['video to audio', 'mp4 to wav', 'extract audio from video', 'video to mp3 alternative'],
+  'mask-aadhaar': ['mask aadhaar', 'masked aadhaar', 'hide aadhaar number', 'mask aadhaar card online', 'mask pan card'],
+  'passport-photo': ['passport size photo maker', 'passport photo 35x45mm', 'passport photo 20kb to 50kb', 'passport photo print sheet'],
+  'id-card-front-back': ['aadhaar front and back on one page', 'id card front back pdf', 'merge aadhaar front back under 200kb'],
+  'guide-sejda': ['sejda alternative', 'sejda free limit', 'pdf tools no upload', 'sejda vs toolspace'],
+  'guide-pdf24': ['pdf24 alternative', 'pdf24 free', 'pdf tools without upload', 'pdf24 vs toolspace'],
   'pricing': ['toolspace pricing', 'toolspace pro', 'pro pass'],
   'refund': ['refund policy', 'cancellation policy'],
   'mcp': ['mcp server', 'add mcp server to cursor', 'claude code mcp add', 'vs code mcp server', 'free mcp tools', 'model context protocol dev tools'],

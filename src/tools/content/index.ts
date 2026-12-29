@@ -102,6 +102,9 @@ import exam_photo_resizer from './exam-photo-resizer';
 import signature_resizer from './signature-resizer';
 import toml_converter from './toml-converter';
 import video_to_audio from './video-to-audio';
+import mask_aadhaar from './mask-aadhaar';
+import passport_photo from './passport-photo';
+import id_card_front_back from './id-card-front-back';
 
 export const NEW_TOOL_CONTENT = {
   'uuid-generator': uuid_generator,
@@ -205,4 +208,7 @@ export const NEW_TOOL_CONTENT = {
   'signature-resizer': signature_resizer,
   'toml-converter': toml_converter,
   'video-to-audio': video_to_audio,
+  'mask-aadhaar': mask_aadhaar,
+  'passport-photo': passport_photo,
+  'id-card-front-back': id_card_front_back,
 } satisfies Record<string, ToolContent>;

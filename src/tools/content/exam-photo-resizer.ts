@@ -31,7 +31,7 @@ const content: ToolContent = {
   sources: [
     { title: 'HTMLCanvasElement.toBlob() on MDN', url: 'https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/toBlob', about: 'the browser function that saves the picture at a chosen quality' },
   ],
-  related: ['signature-resizer', 'compress-image-to-50kb', 'compress-image-to-20kb', 'image-to-size', 'guide-upload-limits'],
+  related: ['passport-photo', 'signature-resizer', 'compress-image-to-50kb', 'mask-aadhaar', 'id-card-front-back', 'guide-upload-limits'],
 };
 
 export default content;

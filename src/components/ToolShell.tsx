@@ -49,6 +49,8 @@ import {
   ListTree,
   Sheet,
   ShieldCheck,
+  IdCard,
+  ContactRound,
   WandSparkles,
   Ampersand,
   AppWindow,
@@ -249,6 +251,11 @@ export const TOOL_ICONS: Record<ToolPageId, typeof Columns2> = {
   'signature-resizer': PenLine,
   'toml-converter': FileCode,
   'video-to-audio': FileAudio,
+  'mask-aadhaar': EyeOff,
+  'passport-photo': ContactRound,
+  'id-card-front-back': IdCard,
+  'guide-sejda': BookOpen,
+  'guide-pdf24': BookOpen,
   pricing: Coffee,
   refund: FileText,
   'rotate-pages': RotateCw,
@@ -653,6 +660,7 @@ export function ToolGuide({
   mistakes,
   related,
   sources,
+  privacyProof,
 }: {
   steps: { title: string; body: string }[];
   faq: { q: string; a: string }[];
@@ -661,6 +669,7 @@ export function ToolGuide({
   example?: { intro: string; inputLabel: string; input: string; outputLabel: string; output: string; note?: string };
   mistakes?: { title: string; body: string }[];
   sources?: { title: string; url: string; about: string }[];
+  privacyProof?: boolean;
 }) {
   return (
     <div className="mt-14 flex flex-col gap-12">
@@ -737,6 +746,32 @@ export function ToolGuide({
           <FaqList faq={faq} className="mt-5" />
         </div>
       </section>
+      {privacyProof && (
+        <section id="privacy-proof" aria-labelledby="privacy-proof-heading">
+          <p className="kicker">Privacy</p>
+          <h2 id="privacy-proof-heading" className="mt-2 text-[22px] font-bold tracking-[-0.03em]">
+            Check the no-upload claim yourself
+          </h2>
+          <ol className="ruled mt-5">
+            {[
+              ['Switch your connection off', 'Load this page, turn on aeroplane mode or switch Wi-Fi off, then run the tool. It still works, because the file never leaves the tab. A tool that uploads cannot do the job offline.'],
+              ['Watch the Network tab', 'Open your browser developer tools, Network tab, and add your file. No request carries it anywhere; the only traffic is the page itself and cookieless usage counts that never include your input.'],
+              ['Read the code', 'toolspace is open source (MIT). The tool you are using is in the public repository, so the claim can be checked line by line rather than taken on trust.'],
+            ].map(([title, body], i) => (
+              <li key={title} className="flex gap-4 py-4">
+                <span className="w-7 shrink-0 pt-px font-mono text-[13px] font-semibold text-[var(--sky-ink)]">{String(i + 1).padStart(2, '0')}</span>
+                <div>
+                  <h3 className="text-[15px] font-semibold">{title}</h3>
+                  <p className="mt-0.5 max-w-[80ch] text-[14px] leading-relaxed text-muted-foreground">{body}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+          <p className="mt-3 max-w-[80ch] text-[14px] text-muted-foreground">
+            Upload tools are not automatically unsafe: the big ones encrypt the transfer and delete files within an hour or two. The difference is that here there is no copy on anyone else's machine at all, which matters most for identity documents.
+          </p>
+        </section>
+      )}
       {sources && sources.length > 0 && (
         <section id="sources" aria-labelledby="sources-heading">
           <p className="kicker">References</p>

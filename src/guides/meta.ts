@@ -1,6 +1,6 @@
 /** Titles and dates of guides and other text pages, kept free of React so the build config can read them. */
 
-export type GuideId = 'guide-compare-json' | 'guide-json-to-csv' | 'guide-compare-files' | 'guide-json-errors' | 'guide-pdf-tools' | 'guide-safe-paste' | 'guide-redact-pdf' | 'guide-json-errors-list' | 'guide-upload-limits' | 'guide-diffchecker' | 'guide-it-tools' | 'guide-vs-diffchecker' | 'guide-ilovepdf' | 'changelog' | 'about' | 'contact' | 'mcp' | 'privacy' | 'terms' | 'pricing' | 'refund';
+export type GuideId = 'guide-compare-json' | 'guide-json-to-csv' | 'guide-compare-files' | 'guide-json-errors' | 'guide-pdf-tools' | 'guide-safe-paste' | 'guide-redact-pdf' | 'guide-json-errors-list' | 'guide-upload-limits' | 'guide-diffchecker' | 'guide-it-tools' | 'guide-vs-diffchecker' | 'guide-ilovepdf' | 'guide-sejda' | 'guide-pdf24' | 'changelog' | 'about' | 'contact' | 'mcp' | 'privacy' | 'terms' | 'pricing' | 'refund';
 
 export { CONTACT_EMAIL } from '../site';
 import { SITE_IDENTITY } from '../site';
@@ -99,6 +99,46 @@ export const GUIDE_META: Record<GuideId, { h1: string; lede: string; published: 
       {
         q: 'Are iLovePDF and Smallpdf safe to use?',
         a: 'By their own published policies, yes for ordinary documents: uploads are encrypted, iLovePDF says files are deleted within two hours and Smallpdf says free-tool files are deleted after one hour. The difference here is not safety effort, it is that the file never leaves your device at all.',
+      },
+    ],
+  },
+  'guide-sejda': {
+    h1: 'A Sejda alternative that never uploads your PDF',
+    lede: 'Sejda is a capable PDF editor whose free plan meters tasks by the hour and does the work on its servers. This is the comparison: what the free limits are, what runs in your tab here instead, and the jobs where Sejda is still the better tool.',
+    published: '2026-12-29',
+    kind: 'guide',
+    faq: [
+      {
+        q: 'Is there really no hourly or daily limit here?',
+        a: 'Yes. There is no account and no task counter on the PDF tools; an optional Pro pass for batch features is planned, and nothing free today moves behind it. The practical limit is your browser memory.',
+      },
+      {
+        q: 'Do my PDFs get uploaded?',
+        a: 'No. The PDF tools open, change and save the file inside your browser tab. Load a tool, switch your connection off, and the job still works.',
+      },
+      {
+        q: 'Can toolspace edit the text inside a PDF?',
+        a: 'No. It adds text, signatures and page numbers, and removes text by redaction, but it does not retype the words already on a page. For that, Sejda or a desktop editor is the better tool.',
+      },
+    ],
+  },
+  'guide-pdf24': {
+    h1: 'A PDF24 alternative that runs in your browser',
+    lede: 'PDF24 gives its tools away free and pays for them with advertising, and most of its online tools upload your file to its servers in Germany. This is the comparison: what is genuinely free there, what uploads, and where its desktop app still wins.',
+    published: '2026-12-29',
+    kind: 'guide',
+    faq: [
+      {
+        q: 'Is PDF24 really free?',
+        a: 'By its own pages, yes: the online tools and the Windows desktop app are free with no sign-up, funded by advertising online. Technical caps still apply online, such as 1,000 MB per file. Details read on PDF24 pages on 29 December 2026.',
+      },
+      {
+        q: 'Does PDF24 upload my files?',
+        a: 'Mostly, yes. In the December 2026 test PDF24 published of its tool pages, 85 uploaded as soon as a file was added and 14 worked in the browser only. Its desktop app works offline and does not upload.',
+      },
+      {
+        q: 'Why use toolspace instead?',
+        a: 'No upload on any tool, no advertising, and it works on any operating system in the browser. For OCR in many languages, Office conversions or a Windows desktop suite with a PDF printer, PDF24 is the better tool.',
       },
     ],
   },

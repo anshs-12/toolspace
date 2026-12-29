@@ -169,6 +169,9 @@ const TOOL_LOADERS = {
   'exam-photo-resizer': () => import('./ExamPhotoTool'),
   'toml-converter': () => import('./TomlTool'),
   'video-to-audio': () => import('./VideoToAudioTool'),
+  'mask-aadhaar': () => import('./MaskIdTool'),
+  'passport-photo': () => import('./PassportPhotoTool'),
+  'id-card-front-back': () => import('./IdFrontBackTool'),
   'signature-resizer': (() => import('./ExamPhotoTool').then((m) => ({ default: () => <m.default preset="signature" /> }))) as () => Promise<{ default: ComponentType }>,
 } satisfies Record<ToolId, () => Promise<{ default: ComponentType }>>;
 
@@ -254,7 +257,7 @@ export default function ToolApp({ page, content, PdfWorkspace }: {
           )
         }
       >
-        <ToolGuide steps={content.steps} faq={content.faq} example={content.example} mistakes={content.mistakes} related={content.related} sources={content.sources} />
+        <ToolGuide steps={content.steps} faq={content.faq} example={content.example} mistakes={content.mistakes} related={content.related} sources={content.sources} privacyProof={content.privacyProof} />
         <Footer current={page} />
       </ToolShell>
       <Toaster theme={resolved} position="bottom-center" />

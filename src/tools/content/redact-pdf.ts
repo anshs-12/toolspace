@@ -40,7 +40,7 @@ const content: ToolContent = {
     },
     { title: 'pdf.js', url: 'https://mozilla.github.io/pdf.js/', about: 'the second PDF reader, which checks the finished file' },
   ],
-  related: ['guide-redact-pdf', 'pdf-metadata', 'flatten-pdf', 'compare-pdf', 'pdf-to-text'],
+  related: ['mask-aadhaar', 'guide-redact-pdf', 'pdf-metadata', 'flatten-pdf', 'compare-pdf', 'pdf-to-text'],
 };
 
 export default content;

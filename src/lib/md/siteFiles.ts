@@ -146,7 +146,7 @@ Last updated: ${today}
 }
 
 export function llmsTxt(): string {
-  const guides: PageId[] = ['guide-compare-json', 'guide-json-to-csv', 'guide-compare-files', 'guide-json-errors', 'guide-pdf-tools', 'guide-safe-paste', 'guide-redact-pdf', 'guide-json-errors-list', 'guide-upload-limits', 'guide-diffchecker', 'guide-it-tools', 'guide-vs-diffchecker', 'guide-ilovepdf', 'mcp', 'changelog'];
+  const guides: PageId[] = ['guide-compare-json', 'guide-json-to-csv', 'guide-compare-files', 'guide-json-errors', 'guide-pdf-tools', 'guide-safe-paste', 'guide-redact-pdf', 'guide-json-errors-list', 'guide-upload-limits', 'guide-diffchecker', 'guide-it-tools', 'guide-vs-diffchecker', 'guide-ilovepdf', 'guide-sejda', 'guide-pdf24', 'mcp', 'changelog'];
   return `# ${SITE_NAME}
 
 > ${SITE_DESCRIPTION}
@@ -191,7 +191,7 @@ ${mcpSection()}
 }
 
 /** Core and guide pages, carried in full by llms-full.txt itself. */
-const FULL_CORE: PageId[] = ['home', 'tic-tac-toe', 'pdf-tools', 'image-tools', 'web-tools', 'json-tools', 'text-tools', 'encode-tools', 'formatters-tools', 'design-tools', 'audio-tools', 'video-tools', 'code-tools', 'generate-tools', 'about', 'contact', 'pricing', 'privacy', 'terms', 'refund', 'guide-compare-json', 'guide-json-to-csv', 'guide-compare-files', 'guide-json-errors', 'guide-pdf-tools', 'guide-safe-paste', 'guide-redact-pdf', 'guide-json-errors-list', 'guide-upload-limits', 'guide-diffchecker', 'guide-it-tools', 'guide-vs-diffchecker', 'guide-ilovepdf', 'mcp', 'changelog'];
+const FULL_CORE: PageId[] = ['home', 'tic-tac-toe', 'pdf-tools', 'image-tools', 'web-tools', 'json-tools', 'text-tools', 'encode-tools', 'formatters-tools', 'design-tools', 'audio-tools', 'video-tools', 'code-tools', 'generate-tools', 'about', 'contact', 'pricing', 'privacy', 'terms', 'refund', 'guide-compare-json', 'guide-json-to-csv', 'guide-compare-files', 'guide-json-errors', 'guide-pdf-tools', 'guide-safe-paste', 'guide-redact-pdf', 'guide-json-errors-list', 'guide-upload-limits', 'guide-diffchecker', 'guide-it-tools', 'guide-vs-diffchecker', 'guide-ilovepdf', 'guide-sejda', 'guide-pdf24', 'mcp', 'changelog'];
 
 /**
  * A guardrail, not a target: past this a single file stops being something an

@@ -15,6 +15,8 @@ export interface ToolContent {
   example?: WorkedExample;
   /** Mistakes people commonly make with this kind of task. */
   mistakes?: { title: string; body: string }[];
+  /** Show the check-it-yourself privacy proof block under the tool. */
+  privacyProof?: boolean;
   /** Other pages worth linking from this one ("Related tools"). */
   related?: PageId[];
   /** Standards and references behind the page's claims, shown under "Sources" (a test checks they're https and unique). */
@@ -38,7 +40,7 @@ export interface WorkedExample {
   note?: string;
 }
 
-export type ToolId = Exclude<PageId, 'home' | 'diff-checker' | 'json-diff' | 'guide-compare-json' | 'guide-json-to-csv' | 'guide-compare-files' | 'guide-json-errors' | 'guide-pdf-tools' | 'guide-safe-paste' | 'guide-redact-pdf' | 'guide-json-errors-list' | 'guide-upload-limits' | 'guide-diffchecker' | 'guide-it-tools' | 'guide-vs-diffchecker' | 'guide-ilovepdf' | 'changelog' | 'about' | 'contact' | 'mcp' | 'privacy' | 'terms' | 'pricing' | 'refund' | 'tic-tac-toe' | 'pdf-tools' | 'image-tools' | 'web-tools' | 'json-tools' | 'text-tools' | 'encode-tools' | 'formatters-tools' | 'design-tools' | 'audio-tools' | 'video-tools' | 'code-tools' | 'generate-tools'>;
+export type ToolId = Exclude<PageId, 'home' | 'diff-checker' | 'json-diff' | 'guide-compare-json' | 'guide-json-to-csv' | 'guide-compare-files' | 'guide-json-errors' | 'guide-pdf-tools' | 'guide-safe-paste' | 'guide-redact-pdf' | 'guide-json-errors-list' | 'guide-upload-limits' | 'guide-diffchecker' | 'guide-it-tools' | 'guide-vs-diffchecker' | 'guide-ilovepdf' | 'guide-sejda' | 'guide-pdf24' | 'changelog' | 'about' | 'contact' | 'mcp' | 'privacy' | 'terms' | 'pricing' | 'refund' | 'tic-tac-toe' | 'pdf-tools' | 'image-tools' | 'web-tools' | 'json-tools' | 'text-tools' | 'encode-tools' | 'formatters-tools' | 'design-tools' | 'audio-tools' | 'video-tools' | 'code-tools' | 'generate-tools'>;
 
 export const TOOL_CONTENT: Record<ToolId, ToolContent> = {
   ...NEW_TOOL_CONTENT,
