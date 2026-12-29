@@ -53,7 +53,7 @@ export const DIFF_CONTENT: Record<Variant, DiffPageContent> = {
       { title: 'Diffing minified or reordered JSON as text', body: 'One long line, or the same keys in a different order, hides the real change. Use the JSON diff, which formats both sides and sorts keys first.' },
       { title: 'Sharing a link with private text', body: 'A share link carries both texts inside it. Anyone with the link can read them, so don’t share links to passwords, keys or private data.' },
     ],
-    related: ['json-diff', 'guide-compare-files', 'guide-diffchecker', 'code-beautifier', 'line-cleaner'],
+    related: ['json-diff', 'guide-compare-files', 'guide-diffchecker', 'guide-vs-diffchecker', 'code-beautifier', 'line-cleaner'],
     sources: [
       { title: 'An O(ND) Difference Algorithm and Its Variations (Myers, 1986)', url: 'https://doi.org/10.1007/BF01840446', about: 'the algorithm the diff checker uses to find the shortest set of changes' },
       { title: 'git diff documentation', url: 'https://git-scm.com/docs/git-diff', about: 'the unified diff format used by Download .patch' },
@@ -87,7 +87,7 @@ export const DIFF_CONTENT: Record<Variant, DiffPageContent> = {
       { title: 'Missing type changes', body: '1 and "1" look alike but are a number and a string. The diff marks the quotes, so check changed values closely.' },
       { title: 'Comparing invalid JSON', body: 'A trailing comma or single quotes make the file invalid, and it can’t be formatted. Fix it in the JSON validator first; the error shows the exact line.' },
     ],
-    related: ['guide-compare-json', 'diff-checker', 'json-formatter', 'json-validator'],
+    related: ['guide-compare-json', 'guide-diffchecker', 'diff-checker', 'json-formatter', 'json-validator'],
     sources: [
       { title: 'RFC 8259: The JSON Data Interchange Format', url: 'https://datatracker.ietf.org/doc/html/rfc8259', about: 'the JSON standard, including why object key order carries no meaning' },
       { title: 'An O(ND) Difference Algorithm and Its Variations (Myers, 1986)', url: 'https://doi.org/10.1007/BF01840446', about: 'the algorithm used to find the shortest set of changes' },

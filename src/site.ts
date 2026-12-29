@@ -250,7 +250,7 @@ export const PAGES: Page[] = [
     name: 'Diff checker',
     blurb: 'Compare two texts or files, line by line and word by word.',
     priority: 0.9,
-    lastmod: '2026-12-25',
+    lastmod: '2026-12-29',
   },
   {
     id: 'json-diff',
@@ -261,7 +261,7 @@ export const PAGES: Page[] = [
     name: 'JSON diff',
     blurb: 'Compare two JSON files, ignoring key order and formatting.',
     priority: 0.8,
-    lastmod: '2026-10-13',
+    lastmod: '2026-12-29',
   },
   {
     id: 'json-formatter',
@@ -338,7 +338,7 @@ export const PAGES: Page[] = [
     name: 'JSON viewer',
     blurb: 'Explore JSON as a collapsible tree and copy paths.',
     priority: 0.8,
-    lastmod: '2026-11-04',
+    lastmod: '2026-12-29',
   },
   {
     id: 'base64',
@@ -657,7 +657,7 @@ export const PAGES: Page[] = [
     name: 'Code beautifier',
     blurb: 'Format Python, Java, C++, C#, Go, JS, PHP and more.',
     priority: 0.8,
-    lastmod: '2026-11-04',
+    lastmod: '2026-12-29',
   },
   {
     id: 'markdown-preview',

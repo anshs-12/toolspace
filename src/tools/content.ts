@@ -248,7 +248,7 @@ export const TOOL_CONTENT: Record<ToolId, ToolContent> = {
       { title: 'Mixing path styles', body: 'Paths here are JavaScript style ($.a[0].b). jq writes the same path as .a[0].b: drop the $.' },
       { title: 'Searching with one letter', body: 'Search starts at two characters, so a single letter doesn’t filter the tree.' },
     ],
-    related: ['json-formatter', 'json-to-csv', 'json-diff', 'json-to-typescript', 'csv-to-json'],
+    related: ['json-formatter', 'json-to-csv', 'json-diff', 'json-to-typescript', 'csv-to-json', 'guide-json-to-csv'],
   },
   base64: {
     h1: 'Base64 encode and decode',
@@ -607,7 +607,7 @@ export const TOOL_CONTENT: Record<ToolId, ToolContent> = {
       { q: 'What about Rust, Kotlin, Swift or Ruby?', a: 'Their formatters can’t run in a browser yet. They’ll be added as browser builds become available.' },
       { q: 'Is my code uploaded?', a: 'No. Formatting happens in this tab, so it’s safe for private and proprietary code.' },
     ],
-    related: ['python-formatter', 'java-beautifier', 'sql-formatter', 'json-formatter', 'javascript-beautifier'],
+    related: ['python-formatter', 'java-beautifier', 'sql-formatter', 'json-formatter', 'javascript-beautifier', 'guide-compare-files'],
   },
   'markdown-preview': {
     h1: 'Markdown preview',
