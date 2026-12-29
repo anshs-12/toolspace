@@ -1,5 +1,5 @@
 import React from 'react';
-import { REPO_URL, pageById, type PageId } from '@/site';
+import { COFFEE_URL, CONTACT_EMAIL, REPO_URL, pageById, type PageId } from '@/site';
 import ToolLink from './ToolLink';
 import ContactCard from './ContactCard';
 import { CHANGES } from '@/lib/changelog';
@@ -1089,6 +1089,12 @@ const user = JSON.parse(body);`}</Code>
         </ol>
         <ToolLink id="image-to-size" />
         <p>
+          Common caps have their own pages, already aimed: <ToolLink id="compress-image-to-20kb">compress an image to 20 KB</ToolLink> for
+          signatures and <ToolLink id="compress-image-to-50kb">compress an image to 50 KB</ToolLink> for photos. When the form also fixes the
+          pixels and a minimum size, the <ToolLink id="exam-photo-resizer">exam photo resizer</ToolLink> and{' '}
+          <ToolLink id="signature-resizer">signature resizer</ToolLink> do pixels and the size range in one step.
+        </p>
+        <p>
           As a guide, in Chrome our detailed 2400 × 1600 test photo came out at 1653 × 1102 pixels for 100 KB, 1169 × 779 for 50 KB and 739
           × 493 for 20 KB, which is still plenty for a passport-style photo. Safari’s JPG files are bigger, so if a small limit costs too much detail there, try Chrome.
         </p>
@@ -1132,6 +1138,11 @@ const user = JSON.parse(body);`}</Code>
           </table>
         </div>
         <ToolLink id="resize-pdf-to-size" />
+        <p>
+          The two caps forms use most have their own pages, already aimed:{' '}
+          <ToolLink id="compress-pdf-to-100kb">compress a PDF to 100 KB</ToolLink> and{' '}
+          <ToolLink id="compress-pdf-to-200kb">compress a PDF to 200 KB</ToolLink>.
+        </p>
         <p>
           More pages mean fewer kilobytes for each. If ten pages will not fit under 200 KB, send only the ones the form asks for:{' '}
           <ToolLink id="extract-pages">extract the pages</ToolLink> first.
@@ -1196,7 +1207,7 @@ const user = JSON.parse(body);`}</Code>
           </table>
         </div>
         <p>
-          Diffchecker’s Pro + Desktop plan removes those limits for $15 per user a month. toolspace has no paid plan and no account.
+          Diffchecker’s Pro + Desktop plan removes those limits for $15 per user a month. toolspace has no account, and its core tools are free; an optional Pro pass is planned (see pricing).
         </p>
 
         <h2>What “no upload” means on this site</h2>
@@ -1702,7 +1713,7 @@ const user = JSON.parse(body);`}</Code>
           <summary>How can it be free?</summary>
           <p>
             Because the work happens on your device, there are no servers doing it and no per-use cost to recover. The site is
-            a set of static files, so running it costs very little, and every tool stays free with no paid plan.
+            a set of static files, so running it costs very little. Every core tool stays free; an optional Pro pass for batch and power features is planned, and nothing free today moves behind it. See the pricing page.
           </p>
         </details>
 
@@ -1788,13 +1799,13 @@ const user = JSON.parse(body);`}</Code>
     body: (
       <>
         <p>
-          toolspace is free to use, with no account, no paid plan and no usage limits. Using the site means you accept these
+          toolspace is free to use, with no account and no usage limits on the core tools. An optional paid Pro pass is planned; if you buy it, the pricing and refund pages apply as well. Using the site means you accept these
           terms.
         </p>
 
         <h2>Using the tools</h2>
         <ul>
-          <li>Use the tools for anything lawful. There is nothing to sign up for and nothing to pay.</li>
+          <li>Use the tools for anything lawful. There is nothing to sign up for; the core tools cost nothing.</li>
           <li>
             What you put into a tool and what it produces are yours. toolspace does not receive them, so it claims nothing
             over them.
@@ -1912,6 +1923,14 @@ const user = JSON.parse(body);`}</Code>
           ))}
         </ul>
 
+        <h2>Listed on Glama</h2>
+        <p>
+          This server is listed in the{' '}
+          <a href="https://glama.ai/mcp/connectors/tech.toolspace/toolspace" target="_blank" rel="noopener noreferrer">
+            Glama MCP directory
+          </a>{' '}
+          and the official MCP registry as <code>tech.toolspace/toolspace</code>.
+        </p>
         <h2>One example call</h2>
         <p>Counting the words in a sentence, straight from a shell:</p>
         <Code>{`curl -s https://toolspace.tech/mcp \\
@@ -1965,6 +1984,85 @@ Most frequent: hello (1), world (1)`}</Code>
           Yes. <a href="/llms.txt">llms.txt</a> maps the whole site, every page is available as markdown by adding{' '}
           <code>.md</code> to its URL, and <a href="/mcp.txt">mcp.txt</a> describes this endpoint and every tool's arguments
           in one file.
+        </p>
+      </>
+    ),
+  },
+  pricing: {
+    ...GUIDE_META.pricing,
+    body: (
+      <>
+        <h2>Free, for every tool</h2>
+        <p>
+          Every tool on toolspace is free to use: no account, no ads, no daily counter, and nothing uploaded. That is not a
+          trial. The core tools stay free, and nothing that is free today will move behind a paywall later.
+        </p>
+        <h2>Pro pass, coming</h2>
+        <p>
+          An optional Pro pass is being built for capacity and convenience: batch processing across the PDF, image, audio
+          and video tools, saved presets and chained pipelines, and higher limits with an API key on the MCP endpoint. It
+          will work with a licence key sent by email, still with no account.
+        </p>
+        <p>Planned launch pricing, shown now so there are no surprises. There is no checkout yet and nothing to buy today:</p>
+        <ul>
+          <li>7-day pass: $2.99 one-time, no renewal (India: ₹149)</li>
+          <li>Pro monthly: $4.99 a month (India: ₹299 a month)</li>
+          <li>Pro annual: $39 a year (India: ₹1,499 a year)</li>
+          <li>MCP Pro: $9 a month for higher MCP limits and an API key (India: ₹599 a month)</li>
+        </ul>
+        <p>
+          Prices may vary by country, and the final price, including taxes where they apply, will be shown at checkout
+          before anyone is charged. Refunds and cancellation are covered by the <a href="/refund/">refund policy</a>.
+        </p>
+        <h2>Support the site today</h2>
+        <p>
+          If a tool saved you time, you can{' '}
+          <a href={COFFEE_URL} target="_blank" rel="noopener noreferrer">
+            buy the maker a coffee
+          </a>
+          . That is optional, it unlocks nothing, and the tools work the same either way.
+        </p>
+        <h2>Questions</h2>
+        {GUIDE_META.pricing.faq?.map(({ q, a }) => (
+          <div key={q}>
+            <h3>{q}</h3>
+            <p>{a}</p>
+          </div>
+        ))}
+      </>
+    ),
+  },
+  refund: {
+    ...GUIDE_META.refund,
+    body: (
+      <>
+        <p>
+          Nothing on toolspace can be bought yet, so there is nothing to refund today. This policy is published ahead of
+          the planned Pro pass (see <a href="/pricing/">pricing</a>) so the terms are clear before anyone pays.
+        </p>
+        <h2>Refunds</h2>
+        <ul>
+          <li>
+            If Pro does not work for you, email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> within 14 days of
+            purchase for a full refund, no questions asked.
+          </li>
+          <li>Refunds go back to the original payment method through the payment provider, and can take several business days to appear depending on your bank.</li>
+          <li>A refunded licence key stops working once the refund is processed.</li>
+        </ul>
+        <h2>Cancellation</h2>
+        <ul>
+          <li>The 7-day pass is one-time and never renews, so there is nothing to cancel.</li>
+          <li>Monthly and annual plans can be cancelled at any time; access continues until the end of the paid period and no further charge is made.</li>
+          <li>Cancelling does not by itself refund the current period; ask within 14 days of purchase for that, as above.</li>
+        </ul>
+        <h2>Support purchases</h2>
+        <p>
+          Optional support through Buy Me a Coffee is a gift, not a purchase of features, and is handled under that
+          service's own terms.
+        </p>
+        <h2>Questions</h2>
+        <p>
+          Email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> or use the <a href="/contact/">contact page</a>.
         </p>
       </>
     ),

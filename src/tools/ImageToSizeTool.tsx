@@ -26,8 +26,12 @@ interface Result {
   untouched: boolean;
 }
 
-export default function ImageToSizeTool() {
-  const [limitText, setLimitText] = useSaved<string>('limit', '50 KB', (v) => typeof v === 'string');
+export default function ImageToSizeTool({ preset }: { preset?: string } = {}) {
+  const [savedLimit, setSavedLimit] = useSaved<string>('limit', '50 KB', (v) => typeof v === 'string');
+  // A variant page (compress-image-to-20kb) opens already aimed at its limit, whatever was saved here before
+  const [presetLimit, setPresetLimit] = useState(preset ?? '');
+  const limitText = preset ? presetLimit : savedLimit;
+  const setLimitText = preset ? setPresetLimit : setSavedLimit;
   const [output, setOutput] = useSaved<Output>('format', 'jpeg', (v) => v === 'jpeg' || v === 'webp');
   const [source, setSource] = useState<{ file: File; bitmap: ImageBitmap } | null>(null);
   const [result, setResult] = useState<Result | null>(null);

@@ -174,6 +174,16 @@ export type PageId =
   | 'split-pdf-bookmarks'
   | 'resize-pdf-to-size'
   | 'rotate-pages'
+  | 'compress-pdf-to-100kb'
+  | 'compress-pdf-to-200kb'
+  | 'compress-image-to-20kb'
+  | 'compress-image-to-50kb'
+  | 'exam-photo-resizer'
+  | 'signature-resizer'
+  | 'toml-converter'
+  | 'video-to-audio'
+  | 'pricing'
+  | 'refund'
   | 'about'
   | 'mcp'
   | 'privacy'
@@ -1769,6 +1779,116 @@ export const PAGES: Page[] = [
     lastmod: '2026-12-15',
   },
   {
+    id: 'compress-pdf-to-100kb',
+    path: '/compress-pdf-to-100kb/',
+    title: 'Compress PDF to 100 KB, no upload | toolspace',
+    description:
+      'Get a PDF under 100 KB for SSC, UPSC, IBPS and scholarship forms. Pages are redrawn until it fits, in your browser; nothing is uploaded.',
+    name: 'Compress PDF to 100 KB',
+    blurb: 'Fit a document under a 100 KB form cap.',
+    priority: 0.9,
+    lastmod: '2026-12-29',
+  },
+  {
+    id: 'compress-pdf-to-200kb',
+    path: '/compress-pdf-to-200kb/',
+    title: 'Compress PDF to 200 KB, no upload | toolspace',
+    description:
+      'Get a PDF under 200 KB for bank, state PSC and university forms. Pages are redrawn until it fits, in your browser; nothing is uploaded.',
+    name: 'Compress PDF to 200 KB',
+    blurb: 'Fit a document under a 200 KB form cap.',
+    priority: 0.9,
+    lastmod: '2026-12-29',
+  },
+  {
+    id: 'compress-image-to-20kb',
+    path: '/compress-image-to-20kb/',
+    title: 'Compress image to 20 KB, no upload | toolspace',
+    description:
+      'Compress a photo or signature to 20 KB for exam and bank forms, at the best quality that fits. Runs in your browser; nothing is uploaded.',
+    name: 'Compress image to 20 KB',
+    blurb: 'Fit a signature under a 20 KB cap.',
+    priority: 0.9,
+    lastmod: '2026-12-29',
+  },
+  {
+    id: 'compress-image-to-50kb',
+    path: '/compress-image-to-50kb/',
+    title: 'Compress image to 50 KB, no upload | toolspace',
+    description:
+      'Compress a photo to 50 KB for exam and job forms, at the best quality that fits. Runs in your browser; nothing is uploaded, no sign-up.',
+    name: 'Compress image to 50 KB',
+    blurb: 'Fit a photo under a 50 KB cap.',
+    priority: 0.9,
+    lastmod: '2026-12-29',
+  },
+  {
+    id: 'exam-photo-resizer',
+    path: '/exam-photo-resizer/',
+    title: 'Exam photo resizer: 200x230, 20-50 KB | toolspace',
+    description:
+      'Resize an exam photo to 200 x 230 pixels and 20 to 50 KB, or a signature to 140 x 60 and 10 to 20 KB. In your browser, nothing uploaded.',
+    name: 'Exam photo resizer',
+    blurb: 'Exact pixels and KB range for exam forms.',
+    priority: 0.9,
+    lastmod: '2026-12-29',
+  },
+  {
+    id: 'signature-resizer',
+    path: '/signature-resizer/',
+    title: 'Signature resizer: 140x60, 10-20 KB | toolspace',
+    description:
+      'Crop a signature to 140 x 60 pixels and 10 to 20 KB for exam and bank forms, paper whitened and ink darkened. Nothing is uploaded.',
+    name: 'Signature resizer',
+    blurb: 'Signature at form size, cleaned up.',
+    priority: 0.9,
+    lastmod: '2026-12-29',
+  },
+  {
+    id: 'toml-converter',
+    path: '/toml-converter/',
+    title: 'TOML to JSON converter, no sign-up | toolspace',
+    description:
+      'Convert TOML to JSON and JSON to TOML online: tables, arrays of tables, dotted keys and dates. Free, in your browser, nothing uploaded.',
+    name: 'TOML converter',
+    blurb: 'TOML to JSON and back.',
+    priority: 0.8,
+    lastmod: '2026-12-29',
+  },
+  {
+    id: 'video-to-audio',
+    path: '/video-to-audio/',
+    title: 'Video to audio: MP4 to WAV, no upload | toolspace',
+    description:
+      'Extract the sound from an MP4, WebM or MOV and save it as a WAV, in your browser. No upload, no sign-up, no conversion queue.',
+    name: 'Video to audio',
+    blurb: 'The sound track of a video, as a WAV.',
+    priority: 0.85,
+    lastmod: '2026-12-29',
+  },
+  {
+    id: 'pricing',
+    path: '/pricing/',
+    title: 'Pricing: free tools, Pro coming | toolspace',
+    description:
+      'Every toolspace tool is free with no account. An optional Pro pass for batch and power features is coming; nothing free today moves behind it.',
+    name: 'Pricing',
+    blurb: 'Free core tools; optional Pro pass coming.',
+    priority: 0.4,
+    lastmod: '2026-12-29',
+  },
+  {
+    id: 'refund',
+    path: '/refund/',
+    title: 'Refund and cancellation policy | toolspace',
+    description:
+      'How refunds and cancellations work for toolspace: the planned Pro pass, subscription cancellation, and how to ask for a refund by email.',
+    name: 'Refunds',
+    blurb: 'Refund and cancellation policy.',
+    priority: 0.2,
+    lastmod: '2026-12-29',
+  },
+  {
     id: 'about',
     path: '/about/',
     title: 'About toolspace - free, open source developer tools',
@@ -1849,6 +1969,16 @@ export const TOOL_PAGES = PAGES.filter((p) => p.id !== 'home');
 
 /** Search words per page, for the command palette. */
 export const KEYWORDS: Partial<Record<PageId, string[]>> = {
+  'compress-pdf-to-100kb': ['compress pdf to 100kb', 'pdf to 100kb', 'reduce pdf size to 100kb', 'ssc pdf size 100kb'],
+  'compress-pdf-to-200kb': ['compress pdf to 200kb', 'pdf to 200kb', 'reduce pdf size to 200kb', 'ibps pdf size'],
+  'compress-image-to-20kb': ['compress image to 20kb', 'photo size 20kb', 'signature size 20kb', 'reduce image to 20kb'],
+  'compress-image-to-50kb': ['compress image to 50kb', 'photo size 50kb', 'reduce photo size to 50kb', 'image to 50kb'],
+  'exam-photo-resizer': ['exam photo resizer', 'photo resize 20kb to 50kb', '200x230 photo', 'ibps photo size', 'ssc photo signature size'],
+  'signature-resizer': ['signature resizer', 'signature resize 10kb', '140x60 signature', 'signature crop for form'],
+  'toml-converter': ['toml to json', 'json to toml', 'toml converter', 'cargo toml to json', 'pyproject toml parser'],
+  'video-to-audio': ['video to audio', 'mp4 to wav', 'extract audio from video', 'video to mp3 alternative'],
+  'pricing': ['toolspace pricing', 'toolspace pro', 'pro pass'],
+  'refund': ['refund policy', 'cancellation policy'],
   'mcp': ['mcp server', 'add mcp server to cursor', 'claude code mcp add', 'vs code mcp server', 'free mcp tools', 'model context protocol dev tools'],
   'guide-pdf-tools': ['pdf tools', 'free pdf tools', 'online pdf tools', 'all pdf tools', 'pdf tools list'],
   'image-to-size': ['compress image to 50kb', 'compress image to 20kb', 'compress jpeg to 100kb', 'reduce photo size in kb', 'photo and signature size for form', 'image size limit'],

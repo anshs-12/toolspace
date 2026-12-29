@@ -33,7 +33,7 @@ const content: ToolContent = {
     { title: 'HTMLCanvasElement.toBlob() on MDN', url: 'https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/toBlob', about: 'the browser function that saves the picture at a chosen quality' },
     { title: 'Image file type and format guide on MDN', url: 'https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Image_types', about: 'how JPG, PNG and WebP store a picture' },
   ],
-  related: ['guide-upload-limits', 'image-resizer', 'image-compressor', 'resize-pdf-to-size'],
+  related: ['compress-image-to-20kb', 'compress-image-to-50kb', 'exam-photo-resizer', 'guide-upload-limits', 'image-resizer', 'image-compressor', 'resize-pdf-to-size'],
 };
 
 export default content;

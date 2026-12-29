@@ -148,6 +148,9 @@ describe('tools/list', () => {
     for (const tool of body.result.tools) {
       expect(tool.inputSchema.type).toBe('object');
       expect(tool.run).toBeUndefined();
+      // Directories (Claude Connectors, Glama) require a title and hints on every tool
+      expect(tool.title).toBeTruthy();
+      expect(tool.annotations).toMatchObject({ readOnlyHint: true, destructiveHint: false, openWorldHint: false });
     }
   });
 });

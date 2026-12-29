@@ -1,6 +1,6 @@
 /** Titles and dates of guides and other text pages, kept free of React so the build config can read them. */
 
-export type GuideId = 'guide-compare-json' | 'guide-json-to-csv' | 'guide-compare-files' | 'guide-json-errors' | 'guide-pdf-tools' | 'guide-safe-paste' | 'guide-redact-pdf' | 'guide-json-errors-list' | 'guide-upload-limits' | 'guide-diffchecker' | 'guide-it-tools' | 'guide-vs-diffchecker' | 'guide-ilovepdf' | 'changelog' | 'about' | 'contact' | 'mcp' | 'privacy' | 'terms';
+export type GuideId = 'guide-compare-json' | 'guide-json-to-csv' | 'guide-compare-files' | 'guide-json-errors' | 'guide-pdf-tools' | 'guide-safe-paste' | 'guide-redact-pdf' | 'guide-json-errors-list' | 'guide-upload-limits' | 'guide-diffchecker' | 'guide-it-tools' | 'guide-vs-diffchecker' | 'guide-ilovepdf' | 'changelog' | 'about' | 'contact' | 'mcp' | 'privacy' | 'terms' | 'pricing' | 'refund';
 
 export { CONTACT_EMAIL } from '../site';
 import { SITE_IDENTITY } from '../site';
@@ -86,7 +86,7 @@ export const GUIDE_META: Record<GuideId, { h1: string; lede: string; published: 
     faq: [
       {
         q: 'Is toolspace really free, with no daily limit?',
-        a: 'Yes. There is no account, no paid plan and no daily or per-task counter on the PDF tools. The practical limit is your browser memory, so a very large file can still be too much for a small device.',
+        a: 'Yes. There is no account and no daily or per-task counter on the PDF tools; an optional Pro pass for batch features is planned, and nothing free today moves behind it. The practical limit is your browser memory, so a very large file can still be too much for a small device.',
       },
       {
         q: 'Do my PDFs get uploaded?',
@@ -130,6 +130,23 @@ export const GUIDE_META: Record<GuideId, { h1: string; lede: string; published: 
     h1: 'Terms of use',
     lede: 'The plain terms for using toolspace: free, open source, and provided as it is.',
     published: '2026-12-16',
+    kind: 'about',
+  },
+  pricing: {
+    h1: 'Pricing',
+    lede: 'Every tool is free, with no account. An optional Pro pass for batch and power features is coming, and nothing free today moves behind it.',
+    published: '2026-12-29',
+    kind: 'about',
+    faq: [
+      { q: 'Is toolspace free?', a: 'Yes. Every tool on the site is free to use with no account, no ads and no daily counter. The practical limit is your browser memory.' },
+      { q: 'What will Pro add?', a: 'Capacity and convenience: batch processing, saved presets and pipelines, and higher limits with an API key on the MCP endpoint. It will not lock away anything that is free today.' },
+      { q: 'When can I buy Pro?', a: 'Not yet. There is no checkout on this page because Pro is still being built. Planned launch prices are listed so there are no surprises; the final prices will be shown here before anyone is charged.' },
+    ],
+  },
+  refund: {
+    h1: 'Refund and cancellation policy',
+    lede: 'How refunds and cancellations will work for the planned Pro pass, in plain words.',
+    published: '2026-12-29',
     kind: 'about',
   },
   contact: {

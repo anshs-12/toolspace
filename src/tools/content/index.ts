@@ -94,6 +94,15 @@ import trim_video from './trim-video';
 import compress_video from './compress-video';
 import video_to_gif from './video-to-gif';
 
+import compress_pdf_to_100kb from './compress-pdf-to-100kb';
+import compress_pdf_to_200kb from './compress-pdf-to-200kb';
+import compress_image_to_20kb from './compress-image-to-20kb';
+import compress_image_to_50kb from './compress-image-to-50kb';
+import exam_photo_resizer from './exam-photo-resizer';
+import signature_resizer from './signature-resizer';
+import toml_converter from './toml-converter';
+import video_to_audio from './video-to-audio';
+
 export const NEW_TOOL_CONTENT = {
   'uuid-generator': uuid_generator,
   'hash-generator': hash_generator,
@@ -188,4 +197,12 @@ export const NEW_TOOL_CONTENT = {
   'compress-video': compress_video,
   'video-to-gif': video_to_gif,
   'latex-editor': latex_editor,
+  'compress-pdf-to-100kb': compress_pdf_to_100kb,
+  'compress-pdf-to-200kb': compress_pdf_to_200kb,
+  'compress-image-to-20kb': compress_image_to_20kb,
+  'compress-image-to-50kb': compress_image_to_50kb,
+  'exam-photo-resizer': exam_photo_resizer,
+  'signature-resizer': signature_resizer,
+  'toml-converter': toml_converter,
+  'video-to-audio': video_to_audio,
 } satisfies Record<string, ToolContent>;

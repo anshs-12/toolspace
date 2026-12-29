@@ -19,7 +19,7 @@ export const POPULAR: ToolPageId[] = ['diff-checker', 'json-formatter', 'base64'
 
 export const PROMISES = [
   { Icon: Lock, title: 'Nothing is uploaded', lead: 'Nothing gets', accent: 'uploaded.', body: 'Every tool runs in your browser. What you paste or open never leaves this tab.' },
-  { Icon: UserX, title: 'No sign-up, no limits', lead: 'No sign-up.', accent: 'No limits.', body: 'No accounts, no daily caps, no "pro" plan. Use anything as often as you like.' },
+  { Icon: UserX, title: 'No sign-up, no limits', lead: 'No sign-up.', accent: 'No limits.', body: 'No accounts, no daily caps. Every core tool is free, as often as you like — an optional Pro pass for batch and power features is coming, and nothing free today moves behind it.' },
   { Icon: Scale, title: 'Open source', lead: 'Open source,', accent: 'MIT.', body: 'Read the code, run it yourself, or help improve it.' },
 ];
 

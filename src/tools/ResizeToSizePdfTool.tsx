@@ -15,11 +15,15 @@ import { sampleScanPdf } from './pdfSample';
 
 const LIMITS = ['100 KB', '200 KB', '500 KB', '1 MB', '2 MB'];
 
-export default function ResizeToSizePdfTool() {
+export default function ResizeToSizePdfTool({ preset }: { preset?: string } = {}) {
   const [file, setFile] = useState<File | null>(null);
   const [bytes, setBytes] = useState<Uint8Array | null>(null);
   const [pages, setPages] = useState(0);
-  const [target, setTarget] = useSaved<string>('target', '500 KB', (v) => typeof v === 'string');
+  const [savedTarget, setSavedTarget] = useSaved<string>('target', '500 KB', (v) => typeof v === 'string');
+  // A variant page (compress-pdf-to-100kb) opens already aimed at its limit, whatever was saved here before
+  const [presetTarget, setPresetTarget] = useState(preset ?? '');
+  const target = preset ? presetTarget : savedTarget;
+  const setTarget = preset ? setPresetTarget : setSavedTarget;
   const [result, setResult] = useState<{ best: Attempt; bytes: Uint8Array } | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);

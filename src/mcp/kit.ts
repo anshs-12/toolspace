@@ -29,6 +29,13 @@ export interface ToolDefinition {
    * llms.txt marks these, so an agent knows before calling.
    */
   handoff?: boolean;
+  /**
+   * MCP tool annotations published by tools/list. Every tool here is a pure
+   * function of its arguments (handoff tools process nothing), so the default
+   * in the server is read-only, non-destructive, idempotent, closed-world;
+   * a tool that ever breaks that must say so here.
+   */
+  annotations?: { readOnlyHint?: boolean; destructiveHint?: boolean; idempotentHint?: boolean; openWorldHint?: boolean };
   run(args: ToolArgs): ToolResult;
 }
 

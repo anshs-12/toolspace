@@ -19,6 +19,18 @@ export interface Change {
 
 export const CHANGES: Change[] = [
   {
+    date: '2026-12-29',
+    label: '29 December 2026',
+    items: [
+      'Video to audio: the sound track of an MP4, WebM or MOV saved as a WAV.',
+      'TOML converter: TOML to JSON and back, tables and arrays of tables included.',
+      'Exam photo and signature resizer: exact pixels and a file size inside the range the form asks for, too small included.',
+      'Pages already aimed at common form caps: compress a PDF to 100 KB or 200 KB, compress an image to 20 KB or 50 KB.',
+      'A pricing page that says plainly what is free and what an optional Pro pass will add, and a refund policy published before anything can be bought.',
+      'The MCP server lists its tools with titles and read-only hints, and the full-content files for agents are split by section.',
+    ],
+  },
+  {
     date: '2026-12-25',
     label: '25 December 2026',
     items: [

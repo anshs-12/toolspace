@@ -6,7 +6,7 @@ import { htmlToMarkdown } from './html';
 import { codeBlock, link } from './format';
 import { listMarkdownRoutes, MARKDOWN_SKIP, RENDERERS, renderMarkdown } from './registry';
 import { TOOLS } from '@/mcp/tools';
-import { aiTxt, LLMS_FULL_LIMIT, llmsFullTxt, llmsTxt, mcpTxt, robotsTxt, siteFiles } from './siteFiles';
+import { aiTxt, LLMS_FULL_LIMIT, llmsFullSections, llmsFullTxt, llmsTxt, mcpTxt, robotsTxt, siteFiles } from './siteFiles';
 
 const TODAY = '2026-10-26';
 
@@ -152,12 +152,19 @@ describe('site files for agents', () => {
     expect(txt).toContain('"method":"tools/call"');
   });
 
-  it('llms-full.txt holds every page, under the size limit', () => {
+  it('llms-full.txt plus its section files hold every page, each under the size limit', () => {
     const full = llmsFullTxt(TODAY);
     expect(full).toMatch(/^# toolspace - full content\n\n> .+\n\nGenerated: 2026-10-26\n/);
-    for (const p of PAGES) expect(full, p.id).toContain(`<!-- source: ${SITE_URL}${p.path} -->\n# `);
     expect(full.length).toBeLessThan(LLMS_FULL_LIMIT);
     expect(full).toContain('## MCP endpoint');
+    const sections = llmsFullSections(TODAY);
+    const everything = [full, ...Object.values(sections)].join('\n');
+    for (const p of PAGES) expect(everything, p.id).toContain(`<!-- source: ${SITE_URL}${p.path} -->\n# `);
+    for (const [name, body] of Object.entries(sections)) {
+      expect(body.length, name).toBeLessThan(LLMS_FULL_LIMIT);
+      expect(full, name).toContain(`(${SITE_URL}/${name})`);
+      expect(siteFiles(TODAY)[name], name).toBe(body);
+    }
   });
 
   it('mcp.txt names the endpoint and every tool with its arguments', () => {

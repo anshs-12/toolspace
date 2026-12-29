@@ -31,7 +31,7 @@ const content: ToolContent = {
     { title: 'pdf.js, Mozilla', url: 'https://mozilla.github.io/pdf.js/', about: 'drawing each page before it is re-encoded' },
     { title: 'JPEG, Wikipedia', url: 'https://en.wikipedia.org/wiki/JPEG', about: 'what the quality setting actually changes' },
   ],
-  related: ['guide-upload-limits', 'compress-pdf', 'grayscale-pdf', 'split-pdf'],
+  related: ['compress-pdf-to-100kb', 'compress-pdf-to-200kb', 'guide-upload-limits', 'compress-pdf', 'grayscale-pdf', 'split-pdf'],
 };
 
 export default content;

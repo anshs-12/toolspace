@@ -2,7 +2,8 @@
  * Site files for AI agents and crawlers, generated at build time (see
  * prerender() in vite.config.ts) so they never go stale:
  *   /llms.txt       what the site is and where everything is (llmstxt.org)
- *   /llms-full.txt  every page's markdown in one file
+ *   /llms-full.txt  core pages and guides in full, plus an index of per-section files
+ *   /llms-full-<section>.txt  one tool group's pages as markdown
  *   /ai.txt         how the content may be used (ai-txt spec v1.1.1)
  *   /mcp.txt        the MCP endpoint on its own: how to connect and every tool's arguments
  *   /robots.txt     crawler rules
@@ -37,7 +38,7 @@ const mdLink = (id: PageId, text = pageById(id).name) => `- ${link(text, markdow
 export function robotsTxt(): string {
   const rules = ['Allow: /', `Allow: ${MCP_PATH}`, ...PRIVATE_PATHS.map((p) => `Disallow: ${p}`)].join('\n');
   return `# robots.txt for ${SITE_NAME}. Keep in sync with /llms.txt and /ai.txt (all generated from src/site.ts).
-# For AI agents: a guide to the site is at ${SITE_URL}/llms.txt, every page as markdown at ${SITE_URL}/llms-full.txt,
+# For AI agents: a guide to the site is at ${SITE_URL}/llms.txt, full content by section from ${SITE_URL}/llms-full.txt,
 # the MCP endpoint and its tools at ${SITE_URL}/mcp.txt, and the content usage policy at ${SITE_URL}/ai.txt. Any page is also available as markdown by adding .md to its URL.
 # The MCP endpoint at ${SITE_URL}${MCP_PATH} is allowed for crawlers and agents too, and is named in every group below.
 
@@ -145,12 +146,12 @@ Last updated: ${today}
 }
 
 export function llmsTxt(): string {
-  const guides: PageId[] = ['guide-compare-json', 'guide-json-to-csv', 'guide-compare-files', 'guide-json-errors', 'guide-pdf-tools', 'guide-safe-paste', 'guide-redact-pdf', 'guide-json-errors-list', 'guide-upload-limits', 'guide-diffchecker', 'guide-it-tools', 'guide-vs-diffchecker', 'guide-ilovepdf'];
+  const guides: PageId[] = ['guide-compare-json', 'guide-json-to-csv', 'guide-compare-files', 'guide-json-errors', 'guide-pdf-tools', 'guide-safe-paste', 'guide-redact-pdf', 'guide-json-errors-list', 'guide-upload-limits', 'guide-diffchecker', 'guide-it-tools', 'guide-vs-diffchecker', 'guide-ilovepdf', 'mcp', 'changelog'];
   return `# ${SITE_NAME}
 
 > ${SITE_DESCRIPTION}
 
-${SITE_NAME} is free to use with no account, paid plan or limits, and MIT licensed (source: ${REPO_URL}). It is for developers and anyone who works with text, data or code. Each tool is a page that does its work in the visitor's browser. Contact: ${CONTACT_EMAIL}. Every link below is the markdown version of a page; drop the .md for the HTML page.
+${SITE_NAME} is free to use with no account or limits on the core tools (an optional Pro pass is planned; see /pricing/), and MIT licensed (source: ${REPO_URL}). It is for developers and anyone who works with text, data or code. Each tool is a page that does its work in the visitor's browser. Contact: ${CONTACT_EMAIL}. Every link below is the markdown version of a page; drop the .md for the HTML page.
 
 <!-- Keep in sync with /robots.txt and /ai.txt (all generated from src/site.ts). -->
 
@@ -160,7 +161,9 @@ ${mdLink('about', 'About')}
 ${mdLink('mcp', 'MCP server')}
 ${mdLink('tic-tac-toe', 'Tic tac toe (online game)')}
 ${mdLink('contact', 'Contact')}
+${mdLink('pricing', 'Pricing')}
 ${mdLink('privacy', 'Privacy policy')}
+${mdLink('refund', 'Refund policy')}
 ${mdLink('terms', 'Terms of use')}
 ${mdLink('changelog', 'Changelog')}
 
@@ -175,7 +178,7 @@ ${TOOL_ONLY_GROUPS.map((g) => `## Tools: ${g.label}\n${g.ids.map((id) => mdLink(
 ${mcpSection()}
 ## Machine-readable
 - [MCP endpoint](${SITE_URL}${MCP_PATH}): the tools above, callable by an AI agent over Streamable HTTP
-- [Full content](${SITE_URL}/llms-full.txt): every page above as markdown, in one file
+- [Full content](${SITE_URL}/llms-full.txt): core pages and guides as markdown, with an index of per-section files (llms-full-<section>.txt) holding every tool page
 - [Markdown catalog](${SITE_URL}${CATALOG_PATH}): every page with its HTML and markdown URL, as JSON
 - [Sitemap](${SITE_URL}/sitemap.xml): every HTML page
 - [MCP guide](${SITE_URL}/mcp.txt): the MCP endpoint on its own, with every tool's arguments
@@ -187,37 +190,34 @@ ${mcpSection()}
 `;
 }
 
-/** Order for llms-full.txt: core pages, guides, tools by category. */
-function fullOrder(): PageId[] {
-  const order: PageId[] = ['home', 'about', 'contact', 'privacy', 'terms', 'guide-compare-json', 'guide-json-to-csv', 'guide-compare-files', 'guide-json-errors', 'guide-pdf-tools', 'guide-safe-paste', 'guide-redact-pdf', 'guide-json-errors-list', 'guide-upload-limits', 'guide-diffchecker', 'guide-it-tools', 'guide-vs-diffchecker', 'guide-ilovepdf', ...TOOL_ONLY_GROUPS.flatMap((g) => g.ids)];
-  // Anything not placed above (a page added later) still goes in, at the end
-  for (const p of PAGES) if (!order.includes(p.id)) order.push(p.id);
-  return [...new Set(order)];
-}
+/** Core and guide pages, carried in full by llms-full.txt itself. */
+const FULL_CORE: PageId[] = ['home', 'tic-tac-toe', 'pdf-tools', 'image-tools', 'web-tools', 'json-tools', 'text-tools', 'encode-tools', 'formatters-tools', 'design-tools', 'audio-tools', 'video-tools', 'code-tools', 'generate-tools', 'about', 'contact', 'pricing', 'privacy', 'terms', 'refund', 'guide-compare-json', 'guide-json-to-csv', 'guide-compare-files', 'guide-json-errors', 'guide-pdf-tools', 'guide-safe-paste', 'guide-redact-pdf', 'guide-json-errors-list', 'guide-upload-limits', 'guide-diffchecker', 'guide-it-tools', 'guide-vs-diffchecker', 'guide-ilovepdf', 'mcp', 'changelog'];
 
-/** Above this size llms-full.txt gets too big for many agents to load whole. */
 /**
- * A guardrail, not a target: past this the single-file dump stops being something an
- * agent reads in one go. It sits a little above the current size because three
- * comparison pages were added on 28 December 2026; the real fix when it next runs
- * out is to split the file by section, which is a content decision, not a test fix.
+ * A guardrail, not a target: past this a single file stops being something an
+ * agent reads in one go. The full content split by section on 29 December 2026
+ * when it reached this size; every generated llms-full file stays under it.
  */
 export const LLMS_FULL_LIMIT = 520_000;
 
+/** The per-section full-content files: one per tool group, e.g. llms-full-pdf.txt. */
+export function llmsFullSections(today: string): Record<string, string> {
+  const files: Record<string, string> = {};
+  for (const group of TOOL_ONLY_GROUPS) {
+    const parts = group.ids.map((id) => `<!-- source: ${SITE_URL}${pageById(id).path} -->\n${compactMarkdown(id, today)}`);
+    files[`llms-full-${group.label.toLowerCase()}.txt`] =
+      `# ${SITE_NAME} - full content: ${group.label} tools\n\n> ${SITE_DESCRIPTION}\n\nGenerated: ${today}\nPages: the ${group.label} tools (${parts.length}); the index of every section is at ${SITE_URL}/llms-full.txt.\nEvery tool page is an interactive tool that runs in the browser at its canonical URL; nothing typed into it is uploaded.\n\n---\n${parts.join('\n---\n')}`;
+  }
+  return files;
+}
+
 export function llmsFullTxt(today: string): string {
-  const parts = fullOrder().map((id) => `<!-- source: ${SITE_URL}${pageById(id).path} -->\n${compactMarkdown(id, today)}`);
-  return `# ${SITE_NAME} - full content
-
-> ${SITE_DESCRIPTION}
-
-Generated: ${today}
-Pages: every page of the site (${parts.length}); the list with descriptions is at ${SITE_URL}/llms.txt.
-Every tool page is an interactive tool that runs in the browser at its canonical URL; nothing typed into it is uploaded.
-
----
-${mcpSection()}
----
-${parts.join('\n---\n')}`;
+  const sections = llmsFullSections(today);
+  const core = FULL_CORE.map((id) => `<!-- source: ${SITE_URL}${pageById(id).path} -->\n${compactMarkdown(id, today)}`);
+  const index = TOOL_ONLY_GROUPS.map(
+    (g) => `- [${g.label} tools](${SITE_URL}/llms-full-${g.label.toLowerCase()}.txt): ${g.ids.length} pages, ${sections[`llms-full-${g.label.toLowerCase()}.txt`]!.length.toLocaleString('en-US')} characters`,
+  ).join('\n');
+  return `# ${SITE_NAME} - full content\n\n> ${SITE_DESCRIPTION}\n\nGenerated: ${today}\nPages: the core pages and guides below in full, and every tool page in the per-section files listed next; the list with descriptions is at ${SITE_URL}/llms.txt.\nEvery tool page is an interactive tool that runs in the browser at its canonical URL; nothing typed into it is uploaded.\n\n## Full content by section\n${index}\n\n---\n${mcpSection()}\n---\n${core.join('\n---\n')}`;
 }
 
 export function aiTxt(today: string): string {
@@ -282,6 +282,7 @@ export function siteFiles(today: string): Record<string, string> {
     'robots.txt': robotsTxt(),
     'llms.txt': llmsTxt(),
     'llms-full.txt': llmsFullTxt(today),
+    ...llmsFullSections(today),
     'ai.txt': aiTxt(today),
     'mcp.txt': mcpTxt(today),
     '_md/_catalog.json': catalogJson(),

@@ -162,6 +162,14 @@ const TOOL_LOADERS = {
   'normalise-audio': () => import('./NormaliseAudioTool'),
   'audio-speed': () => import('./AudioSpeedTool'),
   'audio-to-wav': () => import('./AudioToWavTool'),
+  'compress-pdf-to-100kb': (() => import('./ResizeToSizePdfTool').then((m) => ({ default: () => <m.default preset="100 KB" /> }))) as () => Promise<{ default: ComponentType }>,
+  'compress-pdf-to-200kb': (() => import('./ResizeToSizePdfTool').then((m) => ({ default: () => <m.default preset="200 KB" /> }))) as () => Promise<{ default: ComponentType }>,
+  'compress-image-to-20kb': (() => import('./ImageToSizeTool').then((m) => ({ default: () => <m.default preset="20 KB" /> }))) as () => Promise<{ default: ComponentType }>,
+  'compress-image-to-50kb': (() => import('./ImageToSizeTool').then((m) => ({ default: () => <m.default preset="50 KB" /> }))) as () => Promise<{ default: ComponentType }>,
+  'exam-photo-resizer': () => import('./ExamPhotoTool'),
+  'toml-converter': () => import('./TomlTool'),
+  'video-to-audio': () => import('./VideoToAudioTool'),
+  'signature-resizer': (() => import('./ExamPhotoTool').then((m) => ({ default: () => <m.default preset="signature" /> }))) as () => Promise<{ default: ComponentType }>,
 } satisfies Record<ToolId, () => Promise<{ default: ComponentType }>>;
 
 const TOOLS = Object.fromEntries(

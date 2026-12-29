@@ -277,8 +277,10 @@ export const Footer: React.FC<{ current: PageId }> = ({ current }) => {
         { label: 'What changed', href: pageById('changelog').path, id: 'changelog' },
         { label: 'Contact', href: pageById('contact').path, id: 'contact' },
         { label: 'Play tic tac toe', href: pageById('tic-tac-toe').path, id: 'tic-tac-toe' },
+        { label: 'Pricing', href: pageById('pricing').path, id: 'pricing' },
         { label: 'Privacy policy', href: pageById('privacy').path, id: 'privacy' },
         { label: 'Terms of use', href: pageById('terms').path, id: 'terms' },
+        { label: 'Refund policy', href: pageById('refund').path, id: 'refund' },
       ],
     },
     {

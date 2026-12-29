@@ -161,6 +161,14 @@ function dispatch(message: JsonRpcRequest, env?: McpEnv, ctx?: Waiter): Response
             title: tool.title,
             description: tool.description,
             inputSchema: tool.inputSchema,
+            annotations: {
+              title: tool.title,
+              readOnlyHint: true,
+              destructiveHint: false,
+              idempotentHint: true,
+              openWorldHint: false,
+              ...tool.annotations,
+            },
           })),
         }),
       );

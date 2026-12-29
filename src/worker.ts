@@ -42,6 +42,8 @@ const PAGE_PATHS = new Set(PAGES.map((p) => p.path));
 
 /** The site files for agents, served as plain text with long caching and open CORS. */
 const AGENT_FILES = new Set(['/llms.txt', '/llms-full.txt', '/ai.txt', '/mcp.txt']);
+/** The per-section full-content files (llms-full-pdf.txt and friends), same treatment. */
+const AGENT_SECTION_FILE = /^\/llms-full-[a-z]+\.txt$/;
 
 /**
  * The Official MCP Registry's public verification token for this domain. It is not a
@@ -295,7 +297,7 @@ export default {
     }
 
     const res = await env.ASSETS.fetch(request);
-    if (AGENT_FILES.has(pathname)) {
+    if (AGENT_FILES.has(pathname) || AGENT_SECTION_FILE.test(pathname)) {
       if (request.method === 'OPTIONS') return optionsResponse();
       return withHeaders(res, { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': MARKDOWN_CACHE, ...CORS });
     }
