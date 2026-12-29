@@ -142,7 +142,7 @@ function collection(page: Page, group: string): object {
     url: `${SITE_URL}${page.path}`,
     description: page.description,
     inLanguage: 'en',
-    isPartOf: { '@type': 'WebSite', name: SITE_NAME, url: `${SITE_URL}/` },
+    isPartOf: { '@type': 'WebSite', '@id': `${SITE_URL}/#website`, name: SITE_NAME, url: `${SITE_URL}/` },
     mainEntity: {
       '@type': 'ItemList',
       itemListElement: ids.map((id, i) => {
@@ -198,7 +198,12 @@ function structuredData(page: Page): HtmlTagDescriptor {
       // markdown carry. Only when a real change to the page has been recorded.
       ...(page.lastmod ? { dateModified: `${page.lastmod}T00:00:00Z` } : {}),
       // A reference to the section hub's own CollectionPage node, which states its name, url and tool list
-      ...(sectionPage ? { isPartOf: { '@id': `${SITE_URL}${sectionPage.path}#collection` } } : {}),
+      ...(page.id === 'home'
+        ? {}
+        : {
+            // A tool outside every section hub belongs to the site itself, not to nothing
+            isPartOf: sectionPage ? { '@id': `${SITE_URL}${sectionPage.path}#collection` } : { '@id': `${SITE_URL}/#website` },
+          }),
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
       // The references listed under "Sources" on the page
       ...(sources?.length ? { citation: sources.map((s) => ({ '@type': 'CreativeWork', name: s.title, url: s.url })) } : {}),
@@ -225,7 +230,7 @@ function structuredData(page: Page): HtmlTagDescriptor {
   }
   if (page.id === 'home') {
     graph.push({ ...ORGANIZATION, '@id': `${SITE_URL}/#organization` });
-    graph.push({ '@type': 'WebSite', name: 'toolspace', alternateName: 'toolspace.tech', url: `${SITE_URL}/`, description: SITE_IDENTITY, inLanguage: 'en', publisher: { '@id': `${SITE_URL}/#organization` } });
+    graph.push({ '@type': 'WebSite', '@id': `${SITE_URL}/#website`, name: 'toolspace', alternateName: 'toolspace.tech', url: `${SITE_URL}/`, description: SITE_IDENTITY, inLanguage: 'en', publisher: { '@id': `${SITE_URL}/#organization` } });
   } else {
     graph.push(breadcrumb(page));
   }
