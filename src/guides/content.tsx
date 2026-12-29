@@ -86,7 +86,7 @@ const VS_ROWS: [what: string, ours: string, theirs: string][] = [
  */
 const PDF_COMPARISON: [job: string, ilove: string, small: string, ours: string][] = [
   ['Where the file is processed', 'Uploaded to their servers; deleted within 2 hours', 'Uploaded to their servers; free-tool files deleted after 1 hour', 'In your browser tab; never uploaded'],
-  ['Merge PDFs', '25 files, 100 MB per task', 'Limited downloads; two documents a day', 'Included, no counter'],
+  ['Merge PDFs', '25 files, 100 MB per task', 'Limited document downloads on Free', 'Included, no counter'],
   ['Compress a PDF', '2 files, 200 MB per task', 'Basic compression; strong compression is Pro', 'Included, including fit-to-a-size-limit'],
   ['Split, organize, rotate', 'Split 1 file / 100 MB; organize 5 files / 100 MB', 'Limited downloads', 'Included, no counter'],
   ['OCR a scan', '1 file, 15 MB; advanced OCR is Premium', 'Pro', 'Included, in the tab'],
@@ -1512,9 +1512,9 @@ const user = JSON.parse(body);`}</Code>
           </table>
         </div>
         <p>
-          The limits are different in shape. iLovePDF meters each task: how many files, and how large. Smallpdf meters the day: its own pages put the
-          free plan at two documents a day, with limited downloads. Here there is no meter; the practical limit is your browser's memory, which a very
-          large scan can still exhaust.
+          The limits are different in shape. iLovePDF meters each task: how many files, and how large. Smallpdf caps the free plan at "limited document
+          downloads" without publishing a number on its pricing page. Here there is no meter; the practical limit is your browser's memory, which a
+          very large scan can still exhaust.
         </p>
 
         <h2>What "no upload" means here</h2>
