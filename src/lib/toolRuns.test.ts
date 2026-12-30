@@ -49,7 +49,7 @@ describe('handleToolRuns', () => {
   });
 
   it('says umami when the share link refuses, the metrics call fails, or the answer is unreadable, and never echoes the key', async () => {
-    const cases: (() => Promise<Response>)[] = [
+    const cases: ((input: unknown) => Promise<Response>)[] = [
       umami(null, { shareStatus: 401 }),
       umami(null, { metricsStatus: 500 }),
       umami('<html>not json'),
