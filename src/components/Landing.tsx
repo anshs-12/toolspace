@@ -348,6 +348,9 @@ export const Footer: React.FC<{ current: PageId }> = ({ current }) => {
           </a>
         </span>
         <span className="flex items-center gap-4">
+          <a href="https://twelve.tools" {...external} className="underline decoration-[var(--line-strong)] underline-offset-2 hover:text-foreground">
+            Featured on Twelve Tools
+          </a>
           <a href="#top" className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap hover:text-foreground">
             Back to top <ArrowUp className="size-3.5" aria-hidden="true" />
           </a>
