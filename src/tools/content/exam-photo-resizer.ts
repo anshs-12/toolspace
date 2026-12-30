@@ -14,6 +14,8 @@ const content: ToolContent = {
     { q: 'Is my photo uploaded?', a: 'No. The picture is cropped, resized and saved inside this tab, and the saved JPG carries no EXIF or GPS metadata. An ID photo should not be sent to an upload site to be resized.' },
     { q: 'JPG or PNG?', a: 'JPG, which is what these forms ask for. A PNG you add is converted, with transparent areas turned white.' },
     { q: 'It says my picture cannot reach the minimum size. Why?', a: 'A small or blurry original at exact pixels may not contain enough detail to reach 20 KB even at top quality. Start from a sharper, larger photo. The tool says this plainly rather than padding the file with junk bytes.' },
+    { q: 'फॉर्म के लिए फोटो और सिग्नेचर का साइज़ क्या होता है?', a: 'आमतौर पर फोटो 200×230 पिक्सेल, 20–50 KB और सिग्नेचर 140×60 पिक्सेल, 10–20 KB मांगा जाता है। अपना नोटिस ज़रूर देखें; अलग नंबर हों तो Custom preset में डाल दें।' },
+    { q: 'फोटो रिजेक्ट क्यों हो जाती है?', a: 'फॉर्म में न्यूनतम और अधिकतम दोनों सीमा होती हैं। 20 KB से छोटी फोटो भी रिजेक्ट होती है। यह टूल फाइल को सीमा के अंदर रखता है, सिर्फ नीचे नहीं।' },
   ],
   example: {
     intro: 'The exam photo preset applied to a phone photo.',

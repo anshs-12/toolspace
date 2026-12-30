@@ -181,6 +181,8 @@ export type PageId =
   | 'exam-photo-resizer'
   | 'signature-resizer'
   | 'toml-converter'
+  | 'bcrypt-generator'
+  | 'gst-invoice-generator'
   | 'video-to-audio'
   | 'mask-aadhaar'
   | 'passport-photo'
@@ -244,13 +246,13 @@ export const PAGES: Page[] = [
   {
     id: 'diff-checker',
     path: '/diff-checker/',
-    title: 'Diff checker: compare text, code and files side by side',
+    title: 'Diff checker online: compare text, code and files',
     description:
       'Paste two versions and see every change line by line and word by word. Side-by-side or unified, ignore whitespace, no account, nothing uploaded.',
     name: 'Diff checker',
     blurb: 'Compare two texts or files, line by line and word by word.',
     priority: 0.9,
-    lastmod: '2026-12-29',
+    lastmod: '2026-12-30',
   },
   {
     id: 'json-diff',
@@ -651,24 +653,24 @@ export const PAGES: Page[] = [
   {
     id: 'code-beautifier',
     path: '/code-beautifier/',
-    title: 'Code beautifier - Python, Java, C++, Go and more | toolspace',
+    title: 'Code beautifier online - Python, Java, C++, Go, JS',
     description:
       'Format Python, Java, C, C++, C#, Go, PHP, JavaScript, TypeScript, SQL, HTML, CSS, JSON and YAML with each language\'s own formatter. Free, in browser.',
     name: 'Code beautifier',
     blurb: 'Format Python, Java, C++, C#, Go, JS, PHP and more.',
     priority: 0.8,
-    lastmod: '2026-12-29',
+    lastmod: '2026-12-30',
   },
   {
     id: 'markdown-preview',
     path: '/markdown-preview/',
-    title: 'Markdown preview - live editor with GitHub style | toolspace',
+    title: 'Markdown preview online - live editor, GitHub style',
     description:
       'Write Markdown and see it rendered live: tables, task lists, code blocks and links, GitHub-flavored. Export HTML. Free, private, works in your browser.',
     name: 'Markdown preview',
     blurb: 'Write Markdown and see it rendered live.',
     priority: 0.7,
-    lastmod: '2026-11-14',
+    lastmod: '2026-12-30',
   },
   {
     id: 'latex-editor',
@@ -1027,13 +1029,13 @@ export const PAGES: Page[] = [
   {
     id: 'http-status',
     path: '/http-status-codes/',
-    title: 'HTTP status codes: what 200, 301, 404 and 500 mean',
+    title: 'HTTP status codes list: 200, 301, 404, 500 explained',
     description:
-      'Every HTTP status code in one searchable list, grouped as 2xx, 3xx, 4xx and 5xx, each with what it means and when a server should send it.',
+      'The complete HTTP status codes list, 1xx to 5xx: what 200, 301, 401, 403, 404, 429 and 500 mean, when to send each, searchable, free CSV/JSON download.',
     name: 'HTTP status codes',
     blurb: 'What each HTTP status code means.',
-    priority: 0.6,
-    lastmod: '2026-12-25',
+    priority: 0.9,
+    lastmod: '2026-12-30',
   },
   {
     id: 'subnet-calculator',
@@ -1883,6 +1885,28 @@ export const PAGES: Page[] = [
     lastmod: '2026-12-29',
   },
   {
+    id: 'bcrypt-generator',
+    path: '/bcrypt-generator/',
+    title: 'Bcrypt hash generator and verifier, no upload | toolspace',
+    description:
+      'Generate a bcrypt hash or verify a password against an existing hash. Free, in your browser, the password never leaves the tab.',
+    name: 'Bcrypt generator',
+    blurb: 'Hash and verify bcrypt passwords.',
+    priority: 0.8,
+    lastmod: '2026-12-30',
+  },
+  {
+    id: 'gst-invoice-generator',
+    path: '/gst-invoice-generator/',
+    title: 'GST invoice generator - free, no sign-up | toolspace',
+    description:
+      'Create a GST tax invoice online: CGST, SGST and IGST calculated, HSN/SAC, amount in words, print or PDF. Free, no sign-up, nothing uploaded.',
+    name: 'GST invoice generator',
+    blurb: 'Make a GST invoice with CGST, SGST or IGST.',
+    priority: 0.8,
+    lastmod: '2026-12-30',
+  },
+  {
     id: 'video-to-audio',
     path: '/video-to-audio/',
     title: 'Video to audio: MP4 to WAV, no upload | toolspace',
@@ -2036,6 +2060,8 @@ export const KEYWORDS: Partial<Record<PageId, string[]>> = {
   'exam-photo-resizer': ['exam photo resizer', 'photo resize 20kb to 50kb', '200x230 photo', 'ibps photo size', 'ssc photo signature size'],
   'signature-resizer': ['signature resizer', 'signature resize 10kb', '140x60 signature', 'signature crop for form'],
   'toml-converter': ['toml to json', 'json to toml', 'toml converter', 'cargo toml to json', 'pyproject toml parser'],
+  'bcrypt-generator': ['bcrypt generator', 'bcrypt hash generator', 'bcrypt verifier', 'bcrypt checker', 'hash password online'],
+  'gst-invoice-generator': ['gst invoice generator', 'gst bill format', 'gst invoice format', 'tax invoice generator india', 'cgst sgst igst calculator'],
   'video-to-audio': ['video to audio', 'mp4 to wav', 'extract audio from video', 'video to mp3 alternative'],
   'mask-aadhaar': ['mask aadhaar', 'masked aadhaar', 'hide aadhaar number', 'mask aadhaar card online', 'mask pan card'],
   'passport-photo': ['passport size photo maker', 'passport photo 35x45mm', 'passport photo 20kb to 50kb', 'passport photo print sheet'],
@@ -2060,6 +2086,8 @@ export const KEYWORDS: Partial<Record<PageId, string[]>> = {
     'home'
   ],
   'diff-checker': [
+    'diff checker',
+    'compare code online',
     'compare text',
     'diff',
     'difference',
@@ -2195,8 +2223,10 @@ export const KEYWORDS: Partial<Record<PageId, string[]>> = {
     'linear-gradient',
     'background'
   ],
-  'code-beautifier': ['code formatter', 'prettier', 'python formatter', 'java formatter', 'c++', 'cpp', 'c#', 'csharp', 'golang', 'go fmt', 'php', 'typescript', 'sql formatter', 'clang-format', 'black', 'ruff'],
+  'code-beautifier': ['code beautifier online', 'online code formatter', 'code formatter', 'prettier', 'python formatter', 'java formatter', 'c++', 'cpp', 'c#', 'csharp', 'golang', 'go fmt', 'php', 'typescript', 'sql formatter', 'clang-format', 'black', 'ruff'],
   'markdown-preview': [
+    'markdown live preview',
+    'markdown editor online',
     'markdown editor',
     'md',
     'readme',
@@ -2233,7 +2263,7 @@ export const KEYWORDS: Partial<Record<PageId, string[]>> = {
   'serp-preview': ['serp', 'snippet preview', 'title length', 'meta description length', 'google preview'],
   'sitemap-xml': ['sitemap', 'sitemap.xml', 'xml sitemap', 'sitemap index', 'seo'],
   'llms-txt': ['llms txt', 'llms.txt', 'ai crawler', 'llmstxt', 'ai agents'],
-  'http-status': ['404', '500', '301 redirect', 'status code', 'http error'],
+  'http-status': ['http status codes', 'http status codes list', '404', '500', '301 redirect', 'status code', 'http error codes'],
   'subnet-calculator': ['cidr', 'ip calculator', 'netmask', 'ipv4', 'subnet mask'],
   'chmod-calculator': ['755', '644', 'file permissions', 'rwx', 'unix permissions'],
   'java-beautifier': ['java formatter', 'format java', 'java pretty print'],

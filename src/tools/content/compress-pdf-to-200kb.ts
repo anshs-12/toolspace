@@ -15,6 +15,7 @@ const content: ToolContent = {
     { q: 'Will the text stay readable?', a: 'At 200 KB a few scanned pages usually stay readable, including small print that 100 KB would soften. A long document still will not: past three pages, split it or remove the pages the form does not ask for before compressing.' },
     { q: 'My PDF is still over 200 KB. What now?', a: 'Drop the pages the form did not ask for, convert colour to grayscale, or rescan at a lower resolution, in that order. A text-only PDF may not shrink this way at all, because a picture of text is heavier than the text was; the tool tells you when it failed rather than handing back a file that still breaks the limit.' },
     { q: 'The portal rejected my e-Aadhaar PDF. Why?', a: 'The downloaded e-Aadhaar is password-protected, and portals refuse protected files. Open it with its password (first four letters of your name in capitals, then your birth year) and save an unprotected copy first, or upload a scan instead.' },
+    { q: 'PDF को 200 KB से छोटा कैसे करें?', a: 'अपनी PDF ऊपर डालें, यह टूल उसे 200 KB के अंदर compress करके देगा। कई सरकारी फॉर्म में दस्तावेज़ की सीमा 200 KB होती है। फाइल अपलोड नहीं होती।' },
   ],
   example: {
     intro: 'What this page does to a two-page document, in the order it tries.',

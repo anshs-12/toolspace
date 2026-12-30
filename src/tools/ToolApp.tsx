@@ -168,6 +168,8 @@ const TOOL_LOADERS = {
   'compress-image-to-50kb': (() => import('./ImageToSizeTool').then((m) => ({ default: () => <m.default preset="50 KB" /> }))) as () => Promise<{ default: ComponentType }>,
   'exam-photo-resizer': () => import('./ExamPhotoTool'),
   'toml-converter': () => import('./TomlTool'),
+  'bcrypt-generator': () => import('./BcryptTool'),
+  'gst-invoice-generator': () => import('./GstInvoiceTool'),
   'video-to-audio': () => import('./VideoToAudioTool'),
   'mask-aadhaar': () => import('./MaskIdTool'),
   'passport-photo': () => import('./PassportPhotoTool'),

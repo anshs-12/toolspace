@@ -15,6 +15,9 @@ const content: ToolContent = {
     { q: 'When should an API return 400 versus 422?', a: '400 is for requests that can’t be read at all, like broken JSON. 422 is for a well-formed request whose content fails validation, like a missing required field. Many APIs use 400 for both, which is also fine.' },
     { q: 'Can I download the whole list?', a: 'Yes. CSV downloads every code with its meaning, when to use it and the document that defines it, ready for a spreadsheet. JSON downloads the same fields as JSON. Both files are built in your browser, so nothing is uploaded.' },
     { q: 'Is 418 a real status code?', a: '418 I’m a teapot came from an April Fools’ joke RFC in 1998. It was never a real HTTP code, but RFC 9110 reserves the number so it isn’t reused.' },
+    { q: 'What do 502, 503 and 504 mean?', a: 'All three are gateway failures. 502 Bad Gateway: the upstream server sent an invalid response. 503 Service Unavailable: the server is overloaded or down for maintenance, often with a Retry-After header. 504 Gateway Timeout: the upstream took too long to answer.' },
+    { q: '404 or 410 for a deleted page?', a: '404 Not Found says the page is not there now; search engines keep checking for a while. 410 Gone says it was removed on purpose and is not coming back, so it drops out of indexes faster.' },
+    { q: '200, 201 or 204 after creating something?', a: '201 Created when a POST made a new resource, ideally with a Location header pointing at it. 204 No Content when the request worked and there is nothing to send back, like a DELETE. 200 when you return a body.' },
   ],
   example: {
     intro: 'Typing a number finds codes by how they start, so 42 lists every 42x code. Words search the names and explanations: “rate limit” finds 429.',

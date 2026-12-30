@@ -347,9 +347,14 @@ export const Footer: React.FC<{ current: PageId }> = ({ current }) => {
             Anshs-12
           </a>
         </span>
-        <a href="#top" className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap hover:text-foreground">
-          Back to top <ArrowUp className="size-3.5" aria-hidden="true" />
-        </a>
+        <span className="flex items-center gap-4">
+          <a href="https://twelve.tools" {...external} aria-label="Featured on Twelve Tools">
+            <img src="/twelve-tools-badge.svg" alt="Featured on Twelve Tools" width={148} height={40} loading="lazy" />
+          </a>
+          <a href="#top" className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap hover:text-foreground">
+            Back to top <ArrowUp className="size-3.5" aria-hidden="true" />
+          </a>
+        </span>
       </div>
       <CoffeePrompt />
     </footer>

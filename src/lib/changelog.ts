@@ -19,6 +19,16 @@ export interface Change {
 
 export const CHANGES: Change[] = [
   {
+    date: '2026-12-30',
+    label: '30 December 2026',
+    items: [
+      'GST invoice generator: CGST, SGST and IGST worked out, amount in words, print or PDF.',
+      'Bcrypt generator and verifier: hash a password or check one against an existing hash, in the browser.',
+      'The MCP convert tool now speaks TOML as well as JSON, CSV and YAML.',
+      'Hindi answers added to the Aadhaar, exam photo, passport and compress-to-size pages.',
+    ],
+  },
+  {
     date: '2026-12-29',
     label: '29 December 2026',
     items: [

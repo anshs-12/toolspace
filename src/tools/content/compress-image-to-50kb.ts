@@ -15,6 +15,7 @@ const content: ToolContent = {
     { q: 'My file came out under 20 KB and the form wants 20 to 50 KB. Now what?', a: 'Use the exam photo resizer: it aims inside the range instead of only under the ceiling, and says plainly when a picture is too small to reach the floor.' },
     { q: 'Does the background matter at 50 KB?', a: 'It matters more than the file size. These forms are usually checked by a person against your other documents, and a plain light background with even lighting reads better than a busy one, whatever the kilobytes. A patterned wall also costs more of the 50 KB than a plain wall does.' },
     { q: 'Is my photo uploaded?', a: 'No. The picture is opened, shrunk and saved inside this tab. An ID photo is exactly the kind of file that should not be sent to an upload site.' },
+    { q: 'फोटो को 50 KB से छोटा कैसे करें?', a: 'अपनी फोटो ऊपर डालें, यह टूल उसे 50 KB के अंदर करके JPG देगा। परीक्षा फॉर्म में फोटो की सीमा अक्सर 50 KB होती है।' },
   ],
   example: {
     intro: 'What this page does to a phone portrait, in order.',

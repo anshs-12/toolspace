@@ -15,6 +15,7 @@ const content: ToolContent = {
     { q: 'My file came out under 10 KB and the form wants 10 to 20 KB. Now what?', a: 'Use the signature resizer: it aims inside the range instead of only under the ceiling, and says plainly when a picture is too small to reach the floor.' },
     { q: 'Why did my signature come out smaller than 10 KB?', a: 'Because the ink is only a small part of the picture and the rest is white, which compresses to almost nothing. That is a good sign for quality and a problem only if the form sets a floor. Resize the signature larger in pixels rather than adding noise: the resizer below does that without you guessing.' },
     { q: 'Is my signature uploaded?', a: 'No. The picture is opened, shrunk and saved inside this tab. A signature is exactly the kind of file that should not be sent to an upload site.' },
+    { q: 'फोटो को 20 KB से छोटा कैसे करें?', a: 'अपनी फोटो या सिग्नेचर ऊपर डालें, यह टूल उसे 20 KB के अंदर करके JPG देगा। सिग्नेचर अपलोड में अक्सर 20 KB की सीमा होती है।' },
   ],
   example: {
     intro: 'What this page does to a photographed signature, in order.',

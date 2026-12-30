@@ -15,6 +15,8 @@ const content: ToolContent = {
     { q: 'Does it remove or whiten the background?', a: 'No, on purpose. Passport and exam offices reject edited photos, and background-removal tools leave halos around hair. Photograph against a plain light wall instead; the result is accepted more often.' },
     { q: 'Why was my photo rejected?', a: 'The usual causes: wrong millimetres, file under the KB minimum or over the maximum, a stretched face, shadows or a busy background, or glasses glare. This tool fixes the size and range; the background and lighting are yours.' },
     { q: 'Is my photo uploaded?', a: 'No. Cropping, sizing and the print sheet are made inside this tab, and the saved JPG carries no EXIF or GPS metadata.' },
+    { q: 'पासपोर्ट फोटो का साइज़ क्या होता है?', a: 'भारत में आमतौर पर 35×45 mm (413×531 पिक्सेल) फोटो मांगी जाती है। यह टूल उसी साइज़ में क्रॉप करके 20–50 KB की JPG और प्रिंट शीट बनाता है।' },
+    { q: 'क्या फोटो अपलोड होती है?', a: 'नहीं। फोटो आपके ब्राउज़र में ही क्रॉप और सेव होती है, कहीं भेजी नहीं जाती।' },
   ],
   example: {
     intro: 'A phone portrait turned into a form-ready photo.',

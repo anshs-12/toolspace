@@ -101,6 +101,8 @@ import compress_image_to_50kb from './compress-image-to-50kb';
 import exam_photo_resizer from './exam-photo-resizer';
 import signature_resizer from './signature-resizer';
 import toml_converter from './toml-converter';
+import bcrypt_generator from './bcrypt-generator';
+import gst_invoice_generator from './gst-invoice-generator';
 import video_to_audio from './video-to-audio';
 import mask_aadhaar from './mask-aadhaar';
 import passport_photo from './passport-photo';
@@ -207,6 +209,8 @@ export const NEW_TOOL_CONTENT = {
   'exam-photo-resizer': exam_photo_resizer,
   'signature-resizer': signature_resizer,
   'toml-converter': toml_converter,
+  'bcrypt-generator': bcrypt_generator,
+  'gst-invoice-generator': gst_invoice_generator,
   'video-to-audio': video_to_audio,
   'mask-aadhaar': mask_aadhaar,
   'passport-photo': passport_photo,

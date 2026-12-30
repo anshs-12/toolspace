@@ -15,6 +15,7 @@ const content: ToolContent = {
     { q: 'Will the text stay readable?', a: 'One scanned page at 100 KB usually stays readable; small print softens first, and a coloured seal or a signature can smear. The safe test is not the file size but the file: open the saved copy at 100 percent and read the smallest line on it before you upload.' },
     { q: 'My PDF is still over 100 KB. What now?', a: 'Fewer pages, a grayscale scan, or a lower-resolution rescan all help, in that order. A text-only PDF may not shrink this way at all, because a picture of text is heavier than the text was; the tool tells you when it failed instead of handing back a file that still breaks the limit. For a stubborn file, split it into single pages and upload only the one the form asks for.' },
     { q: 'The portal rejected my e-Aadhaar PDF. Why?', a: 'The downloaded e-Aadhaar is password-protected, and portals refuse protected files. Open it with its password (first four letters of your name in capitals, then your birth year) and save an unprotected copy first, or upload a scan instead.' },
+    { q: 'PDF को 100 KB से छोटा कैसे करें?', a: 'अपनी PDF ऊपर डालें, यह टूल उसे 100 KB के अंदर compress करके देगा। SSC, UPSC और IBPS जैसे फॉर्म में अक्सर 100 KB की सीमा होती है। फाइल अपलोड नहीं होती।' },
   ],
   example: {
     intro: 'What this page does to a single scanned certificate, in the order it tries.',

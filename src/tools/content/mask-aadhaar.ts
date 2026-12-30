@@ -16,6 +16,8 @@ const content: ToolContent = {
     { q: 'Can the hidden digits be recovered from the saved file?', a: 'No. The boxes are burnt into the picture itself and the saved file is a new image (or an image-only PDF) with no text layer and no metadata from the original. There is nothing underneath the black to extract.' },
     { q: 'What is the e-Aadhaar PDF password?', a: 'The first four letters of your name as printed, in capital letters, followed by your year of birth: for example RAVI1990. It is used in this tab only, never stored or sent anywhere.' },
     { q: 'Is my document uploaded?', a: 'No. The file is opened, masked and saved inside this tab. Load the page, switch your connection off, and it still works. Only mask your own documents, and check the preview before you share the result.' },
+    { q: 'आधार नंबर कैसे छिपाएं?', a: 'ऊपर अपना e-Aadhaar PDF या कार्ड की फोटो डालें। पहले 8 अंक अपने आप छिप जाएंगे, सिर्फ आखिरी 4 दिखेंगे। QR कोड पर भी बॉक्स बनाएं, फिर masked copy सेव करें। फाइल आपके ब्राउज़र में ही बनती है, कहीं अपलोड नहीं होती।' },
+    { q: 'क्या यह UIDAI का official masked Aadhaar है?', a: 'नहीं। यह आपकी बनाई हुई masked copy है। Digitally signed official masked Aadhaar के लिए myAadhaar (myaadhaar.uidai.gov.in) से डाउनलोड करें।' },
   ],
   example: {
     intro: 'A sample card with made-up numbers, masked.',

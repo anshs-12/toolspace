@@ -16,6 +16,7 @@ import { cleanLines, LINE_SORTS, type LineSort } from '../lib/lines';
 import { isoWithOffset, parseTime, relative, rfc2822, toUnits, zoneOffset, type TimeUnit } from '../lib/timestamp';
 import { urlDecode, urlEncode, type UrlMode } from '../lib/urlCodec';
 import { yamlToJson } from '../lib/yamlJson';
+import { jsonToToml, parseToml } from '../lib/toml';
 import { LIMITS } from './limits';
 
 import {
@@ -63,16 +64,20 @@ function delimiterArg(args: ToolArgs): Delimiter {
 
 const URL_MODES: readonly UrlMode[] = ['component', 'uri', 'form'];
 const TIME_UNITS: readonly (TimeUnit | 'auto')[] = ['auto', 's', 'ms', 'us', 'ns'];
-const CONVERT_FORMATS = ['json', 'csv', 'yaml'] as const;
+const CONVERT_FORMATS = ['json', 'csv', 'yaml', 'toml'] as const;
 type ConvertFormat = (typeof CONVERT_FORMATS)[number];
 
-/** Turn any of the three formats into a JS value, or report why it can't be read. */
+/** Turn any of the formats into a JS value, or report why it can't be read. */
 function toValue(text: string, from: ConvertFormat, delimiter: Delimiter): { ok: true; value: unknown } | { ok: false; message: string } {
   if (from === 'json') return readJson(text);
   if (from === 'csv') {
     // types: numbers, true/false and null convert when they read back exactly; anything else stays text
     const read = csvToJson(text, { delimiter, header: true, types: true });
     return read.ok ? { ok: true, value: read.value } : { ok: false, message: `${read.message} at line ${read.line}, column ${read.column}` };
+  }
+  if (from === 'toml') {
+    const read = parseToml(text);
+    return read.ok ? { ok: true, value: read.value } : { ok: false, message: `${read.message} at line ${read.line}` };
   }
   const read = yamlToJson(text, 2);
   if (read.ok) return { ok: true, value: read.value };
@@ -88,6 +93,13 @@ function withFinalNewline(text: string): string {
 function fromValue(value: unknown, to: ConvertFormat, delimiter: Delimiter): ToolResult {
   if (to === 'json') return sized(withFinalNewline(stringifyJson(value, 2, false)));
   if (to === 'yaml') return sized(jsonToYaml(value));
+  if (to === 'toml') {
+    try {
+      return sized(jsonToToml(value));
+    } catch (e) {
+      return { text: `Could not write TOML: ${e instanceof Error ? e.message : 'unsupported value'}`, isError: true };
+    }
+  }
   const csv = jsonToCsv(value, { delimiter });
   if (csv.rows > LIMITS.csvRows) {
     return { text: `That would write ${csv.rows} CSV rows, over the ${LIMITS.csvRows} row limit.`, isError: true };
@@ -146,8 +158,8 @@ const CORE_TOOLS: ToolDefinition[] = [
   },
   {
     name: 'json_convert',
-    title: 'Convert between JSON, CSV and YAML',
-    description: 'Convert text between JSON, CSV and YAML. CSV reads with a header row and keeps values that a number would change as text.',
+    title: 'Convert between JSON, CSV, YAML and TOML',
+    description: 'Convert text between JSON, CSV, YAML and TOML. CSV reads with a header row and keeps values that a number would change as text.',
     inputSchema: {
       type: 'object',
       properties: {
