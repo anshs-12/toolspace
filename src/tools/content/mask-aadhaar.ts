@@ -1,7 +1,7 @@
 import type { ToolContent } from '../content';
 
 const content: ToolContent = {
-  h1: 'Mask Aadhaar and PAN before you share them',
+  h1: 'Mask Aadhaar online, before you share it',
   lede: 'Hide the first 8 digits of your Aadhaar number (last 4 stay visible), the VID and your PAN, with black boxes burnt into the picture. It runs in your browser: the document people least want to upload is never uploaded.',
   privacyProof: true,
   steps: [

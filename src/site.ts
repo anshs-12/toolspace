@@ -809,9 +809,9 @@ export const PAGES: Page[] = [
   {
     id: 'image-to-size',
     path: '/compress-image-to-size/',
-    title: 'Compress an image to any size you type | toolspace',
+    title: 'Compress an image to an exact size in KB | toolspace',
     description:
-      'Type the limit a form asks for - 30 KB, 75 KB, 250 KB - and get the best-looking JPG or WebP that fits it. Runs in your browser; no upload, no sign-up.',
+      'Type the exact size a form asks for, in KB or MB, and get the best-looking JPG or WebP that fits it. Runs in your browser; no upload, no sign-up.',
     name: 'Image to a size limit',
     blurb: 'Get a photo under 50 KB or any limit.',
     priority: 0.9,
