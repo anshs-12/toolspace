@@ -349,34 +349,36 @@ export default function HomeApp({ preview }: { preview?: HomePreview } = {}) {
                       className="flex h-[52px] w-[228px] items-center gap-3 rounded-xl border border-[#e2e2dd] bg-white px-3 text-left text-[#141413] shadow-sm transition-colors hover:border-[#b9b9b1]"
                     >
                       {/* Badges stay white in both themes, like the listing sites' own badges */}
-                      <span className="grid size-8 shrink-0 place-items-center overflow-hidden rounded-lg">
-                        <img src={b.logo} alt="" width={32} height={32} loading="lazy" decoding="async" className="size-full object-contain" />
-                      </span>
-                      <span className="min-w-0 leading-tight">
-                        <span className="block font-mono text-[9.5px] tracking-[0.08em] text-[#5c5c56] uppercase">Featured on </span>
-                        <span className="block truncate text-[15px] font-semibold tracking-[-0.01em]">{b.name}</span>
-                      </span>
+                      {b.wordmark ? (
+                        <img src={b.logo} alt={b.name} height={28} loading="lazy" decoding="async" className="mx-auto h-7 w-auto max-w-[190px] object-contain" />
+                      ) : (
+                        <>
+                          <span className="grid size-8 shrink-0 place-items-center overflow-hidden rounded-lg">
+                            <img src={b.logo} alt="" width={32} height={32} loading="lazy" decoding="async" className="size-full object-contain" />
+                          </span>
+                          <span className="min-w-0 leading-tight">
+                            <span className="block font-mono text-[9.5px] tracking-[0.08em] text-[#5c5c56] uppercase">Featured on </span>
+                            <span className="block truncate text-[15px] font-semibold tracking-[-0.01em]">{b.name}</span>
+                          </span>
+                        </>
+                      )}
                     </a>
                   </li>
                 ))}
               </ul>
-              {BADGES.some((b) => b.more) && !showMoreBadges && (
+              {BADGES.some((b) => b.more) && (
                 <button
                   type="button"
-                  onClick={() => setShowMoreBadges(true)}
-                  className="rounded-lg border px-3 py-1.5 font-mono text-[11.5px] text-muted-foreground transition-colors hover:text-foreground"
+                  onClick={() => setShowMoreBadges((open) => !open)}
+                  aria-expanded={showMoreBadges}
+                  className="flex items-center gap-1.5 rounded-lg border px-3 py-1.5 font-mono text-[11.5px] text-muted-foreground transition-colors hover:text-foreground"
                 >
-                  More
+                  {showMoreBadges ? 'Less' : 'More'}
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" className={`size-3.5 transition-transform ${showMoreBadges ? 'rotate-180' : ''}`} aria-hidden="true">
+                    <path d="m6 9 6 6 6-6" />
+                  </svg>
                 </button>
               )}
-              {/* Wordmark badges from directories that ask for one on our site */}
-              <ul className="mt-6 flex flex-wrap items-center justify-center gap-4" aria-label="Listed on">
-                <li>
-                  <a href="https://neeed.directory/products/toolspace" target="_blank" rel="noopener noreferrer">
-                    <img src="/badges/neeed.svg" alt="Featured on neeed" width={139} height={44} loading="lazy" decoding="async" />
-                  </a>
-                </li>
-              </ul>
             </section>
           )}
         <Footer current="home" />

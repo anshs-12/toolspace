@@ -13,6 +13,8 @@ export interface Badge {
   logo: string;
   /** Shown behind the "More" button: listings that are live and checked. */
   more?: boolean;
+  /** A wide wordmark rather than a square icon, drawn in place of the icon and name. */
+  wordmark?: boolean;
 }
 
 export const BADGES: Badge[] = [
@@ -32,4 +34,5 @@ export const BADGES: Badge[] = [
   { name: 'AllMCPs', href: 'https://allmcps.com/mcp/toolspace', logo: '/badges/allmcps.png', more: true },
   { name: 'Twelve Tools', href: 'https://www.twelve.tools/toolspace-tech', logo: '/badges/twelvetools.png', more: true },
   { name: 'ShowMySites', href: 'https://www.showmysites.com/anshtoolspace/toolspace/', logo: '/badges/showmysites.png', more: true },
+  { name: 'neeed', href: 'https://neeed.directory/products/toolspace', logo: '/badges/neeed.svg', more: true, wordmark: true },
 ];
