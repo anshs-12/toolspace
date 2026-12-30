@@ -369,6 +369,14 @@ export default function HomeApp({ preview }: { preview?: HomePreview } = {}) {
                   More
                 </button>
               )}
+              {/* Wordmark badges from directories that ask for one on our site */}
+              <ul className="mt-6 flex flex-wrap items-center justify-center gap-4" aria-label="Listed on">
+                <li>
+                  <a href="https://neeed.directory/products/toolspace" target="_blank" rel="noopener noreferrer">
+                    <img src="/badges/neeed.svg" alt="Featured on neeed" width={139} height={44} loading="lazy" decoding="async" />
+                  </a>
+                </li>
+              </ul>
             </section>
           )}
         <Footer current="home" />
