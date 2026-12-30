@@ -35,4 +35,5 @@ export const BADGES: Badge[] = [
   { name: 'Twelve Tools', href: 'https://www.twelve.tools/toolspace-tech', logo: '/badges/twelvetools.png', more: true },
   { name: 'ShowMySites', href: 'https://www.showmysites.com/anshtoolspace/toolspace/', logo: '/badges/showmysites.png', more: true },
   { name: 'neeed', href: 'https://neeed.directory/products/toolspace', logo: '/badges/neeed.svg', more: true, wordmark: true },
+  { name: 'SaaSHub', href: 'https://www.saashub.com/toolspace-tech', logo: '/badges/saashub.png', more: true },
 ];
