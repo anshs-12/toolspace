@@ -807,13 +807,13 @@ export const PAGES: Page[] = [
   {
     id: 'image-to-size',
     path: '/compress-image-to-size/',
-    title: 'Compress image to 20 KB, 50 KB or 100 KB | toolspace',
+    title: 'Compress an image to any size you type | toolspace',
     description:
-      'Type a limit like 50 KB and get the best-looking JPG or WebP that fits it, for forms and upload limits. Runs in your browser; no upload, no sign-up.',
+      'Type the limit a form asks for - 30 KB, 75 KB, 250 KB - and get the best-looking JPG or WebP that fits it. Runs in your browser; no upload, no sign-up.',
     name: 'Image to a size limit',
     blurb: 'Get a photo under 50 KB or any limit.',
     priority: 0.9,
-    lastmod: '2026-12-25',
+    lastmod: '2026-12-30',
   },
   {
     id: 'image-resizer',
