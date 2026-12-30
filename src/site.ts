@@ -793,7 +793,7 @@ export const PAGES: Page[] = [
     name: 'Image compressor',
     blurb: 'Shrink images without uploading them.',
     priority: 0.7,
-    lastmod: '2026-12-25',
+    lastmod: '2026-12-31',
   },
   {
     id: 'exif-remover',
@@ -1354,7 +1354,7 @@ export const PAGES: Page[] = [
     name: 'Compress PDF',
     blurb: 'Shrink a heavy PDF.',
     priority: 0.9,
-    lastmod: '2026-12-13',
+    lastmod: '2026-12-31',
   },
   {
     id: 'grayscale-pdf',

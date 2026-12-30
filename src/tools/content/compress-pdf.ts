@@ -34,7 +34,7 @@ const content: ToolContent = {
     { title: 'PDF reference, Adobe', url: 'https://opensource.adobe.com/dc-acrobat-sdk-docs/pdfstandards/PDF32000_2008.pdf', about: 'how images and text are stored inside a PDF' },
     { title: 'pdf.js, Mozilla', url: 'https://mozilla.github.io/pdf.js/', about: 'the renderer that draws each page in the browser' },
   ],
-  related: ['pdf-to-image', 'resize-pdf', 'grayscale-pdf'],
+  related: ['compress-pdf-to-100kb', 'compress-pdf-to-200kb', 'resize-pdf-to-size', 'pdf-to-image', 'resize-pdf', 'grayscale-pdf'],
 };
 
 export default content;
