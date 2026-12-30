@@ -1,3 +1,4 @@
+import { existsSync } from 'node:fs';
 import crypto from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { createRequire } from 'node:module';
@@ -265,7 +266,11 @@ const umamiTags: HtmlTagDescriptor[] = [
 
 /** Everything in a page's <head> after charset and viewport, from its PAGES entry. */
 function headTags(page: Page): HtmlTagDescriptor[] {
-  const cardUrl = `${SITE_URL}/og/${page.id}.png`;
+  // A page's own card when one has been rendered, and the site card when it has not: a page
+  // added without running scripts/og.ts would otherwise point every share at a 404. The
+  // ogCards test still says a card is missing; this only stops it being a broken image.
+  const cardFile = `public/og/${page.id}.png`;
+  const cardUrl = `${SITE_URL}/og/${existsSync(cardFile) ? page.id : 'home'}.png`;
   const url = `${SITE_URL}${page.path}`;
   const meta = (attrs: Record<string, string>): HtmlTagDescriptor => ({ tag: 'meta', attrs, injectTo: 'head' });
   // A guide is an article, and says when it was written and last changed; everything else is a page of the site.
