@@ -639,15 +639,18 @@ export default function ToolShell({
  * for whoever wants them, but they don't push the page down for everyone who came to use the tool.
  */
 export function FaqList({ faq, className }: { faq: { q: string; a: string }[]; className?: string }) {
+  // Some answers are written in Hindi for the people who fill these forms. Saying so in the
+  // markup lets a screen reader switch voice instead of reading Devanagari as English.
+  const hindi = /[\u0900-\u097F]/;
   return (
     <div className={cn('ruled', className)}>
       {faq.map(({ q, a }) => (
         <details key={q} className="group">
-          <summary className="flex cursor-pointer list-none items-center justify-between gap-3 py-4 text-[15px] font-semibold transition-colors marker:content-none hover:text-[var(--sky-ink)] [&::-webkit-details-marker]:hidden">
+          <summary lang={hindi.test(q) ? 'hi' : undefined} className="flex cursor-pointer list-none items-center justify-between gap-3 py-4 text-[15px] font-semibold transition-colors marker:content-none hover:text-[var(--sky-ink)] [&::-webkit-details-marker]:hidden">
             {q}
             <ChevronDown className="size-4 shrink-0 text-muted-foreground transition-transform duration-200 group-open:rotate-180" aria-hidden="true" />
           </summary>
-          <p className="max-w-[80ch] pb-4 text-[14px] leading-relaxed text-muted-foreground">{a}</p>
+          <p lang={hindi.test(a) ? 'hi' : undefined} className="max-w-[80ch] pb-4 text-[14px] leading-relaxed text-muted-foreground">{a}</p>
         </details>
       ))}
     </div>

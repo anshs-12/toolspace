@@ -220,11 +220,14 @@ function structuredData(page: Page): HtmlTagDescriptor {
           ? GAME_FAQ
           : (GUIDE_META[page.id as keyof typeof GUIDE_META]?.faq ?? null);
   if (faq) {
+    // A Hindi question says so, so an engine knows which language it is quoting
+    const hindi = /[\u0900-\u097F]/;
     graph.push({
       '@type': 'FAQPage',
       mainEntity: faq.map(({ q, a }) => ({
         '@type': 'Question',
         name: q,
+        ...(hindi.test(q) ? { inLanguage: 'hi' } : {}),
         acceptedAnswer: { '@type': 'Answer', text: a },
       })),
     });
