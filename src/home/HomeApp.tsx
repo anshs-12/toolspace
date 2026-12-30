@@ -350,7 +350,7 @@ export default function HomeApp({ preview }: { preview?: HomePreview } = {}) {
                     >
                       {/* Badges stay white in both themes, like the listing sites' own badges */}
                       {b.wordmark ? (
-                        <img src={b.logo} alt={b.name} height={28} loading="lazy" decoding="async" className="mx-auto h-7 w-auto max-w-[190px] object-contain" />
+                        <img src={b.logo} alt={b.name} height={36} loading="lazy" decoding="async" className="mx-auto h-9 w-auto max-w-[190px] object-contain" />
                       ) : (
                         <>
                           <span className="grid size-8 shrink-0 place-items-center overflow-hidden rounded-lg">
