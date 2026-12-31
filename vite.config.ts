@@ -115,7 +115,29 @@ const ORGANIZATION = {
   logo: { '@type': 'ImageObject', url: `${SITE_URL}/icon-512.png`, width: 512, height: 512 },
   email: CONTACT_EMAIL,
   founder: AUTHOR,
-  sameAs: [REPO_URL, AUTHOR_URL],
+  // The site's own pages elsewhere: the repository and the author, then the directory
+  // listings it is on. Each was opened on 30 December 2026 and answered 200, so the
+  // graph points at pages that exist rather than at the badge images on the home page.
+  sameAs: [
+    REPO_URL,
+    AUTHOR_URL,
+    'https://devhunt.org/tool/toolspace',
+    'https://www.codehype.ai/product/toolspace',
+    'https://www.findalternate.com/toolspace',
+    'https://startupbenchmarks.com/product/toolspace',
+    'https://milliondothomepage.com/product/toolspace',
+    'https://shinylaunch.com/product/toolspace',
+    'https://launchclash.com/product/toolspace',
+    'https://whatisnew.today/p/toolspace',
+    'https://postyourbuildideas.com/launches/toolspace-7295',
+    'https://mcpshelf.co/community/toolspace',
+    'https://allmcps.com/mcp/toolspace',
+    'https://peerlist.io/asyncneuron/project/toolspace',
+    'https://www.twelve.tools/toolspace-tech',
+    'https://www.showmysites.com/anshtoolspace/toolspace/',
+    'https://neeed.directory/products/toolspace',
+    'https://www.saashub.com/toolspace-tech',
+  ],
 };
 
 /** Home → section → page, the same trail the page shows, for the breadcrumb under a search result. */
