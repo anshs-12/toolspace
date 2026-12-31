@@ -28,6 +28,8 @@
       h1 { margin: 0; font-size: 28px; letter-spacing: -0.03em; }
       p { color: var(--muted); }
       a { display: inline-block; margin-top: 8px; padding: 9px 18px; border-radius: 999px; background: var(--text); color: var(--bg); text-decoration: none; font-weight: 500; }
+      nav { margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 15px; }
+      nav a { display: inline; margin: 0; padding: 0; border-radius: 0; background: none; color: var(--text); text-decoration: underline; text-underline-offset: 3px; font-weight: 500; }
     </style>
     <!-- Same analytics as every other page. The allowlist in umami-config.js reports this page's path, so a broken
          link shows up in the stats; nothing else about the visitor is sent. -->
@@ -50,6 +52,14 @@
       <h1>This page doesn't exist</h1>
       <p>The link may be mistyped or out of date. The diff checker itself is one click away.</p>
       <a href="/">Go to toolspace</a>
+      <nav aria-label="Popular tools">
+        Or start from one of these:
+        <a href="/diff-checker/">diff checker</a>,
+        <a href="/json-formatter/">JSON formatter</a>,
+        <a href="/image-compressor/">image compressor</a>,
+        <a href="/merge-pdf/">merge PDF</a>,
+        <a href="/word-counter/">word counter</a>.
+      </nav>
     </main>
   </body>
 </html>
