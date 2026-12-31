@@ -36,4 +36,5 @@ export const BADGES: Badge[] = [
   { name: 'ShowMySites', href: 'https://www.showmysites.com/anshtoolspace/toolspace/', logo: '/badges/showmysites.png', more: true },
   { name: 'neeed', href: 'https://neeed.directory/products/toolspace', logo: '/badges/neeed.svg', more: true, wordmark: true },
   { name: 'SaaSHub', href: 'https://www.saashub.com/toolspace-tech', logo: '/badges/saashub.png', more: true },
+  { name: 'MCP Rush', href: 'https://mcprush.com/toolspace/toolspace-mcp', logo: '/badges/mcprush.png', more: true },
 ];
